@@ -7,3 +7,7 @@ $border-color-translucent: rgba(255, 255, 255, 0.15);
 // Inline code sits on a lighter background than the page, where Julia green
 // is 3.5:1.
 $code-color: lighten($julia-green, 8%);
+// Added and removed lines in a diff block, on the code panel. The green is
+// about 6.5:1 and the red about 5.5:1.
+$diff-added-color: lighten($julia-green, 8%);
+$diff-removed-color: lighten($julia-red, 15%);

@@ -6,6 +6,10 @@ $body-color: #1A1A2E;
 $link-color: darken($julia-green, 6%);
 // Inline code sits on a grey background, where the link green is 4.4:1.
 $code-color: darken($julia-green, 8%);
+// Added and removed lines in a diff block, on the white code panel. The green
+// is about 5.6:1 and the red about 5.9:1.
+$diff-added-color: darken($julia-green, 8%);
+$diff-removed-color: darken($julia-red, 5%);
 
 $accent-card-bg: #fff;
 $tint-strength: 0.05;

@@ -12,4 +12,5 @@ WrenDists = "2ad4af40-d7c9-42b2-92b0-e09d37d1e75a"
 [sources]
 MLDatasets = {rev = "master", url = "https://github.com/penelopeysm/MLDatasets.jl"}
 Wren = {path = "/Users/pysm/jl/w/Wren"}
+WrenCore = {path = "/Users/pysm/jl/w/WrenCore"}
 WrenDists = {path = "/Users/pysm/jl/w/WrenDists"}

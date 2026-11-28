@@ -122,14 +122,21 @@ import Enzyme
 There are several fields here, but for NUTS we are most interested in the `lp_and_grad` field, which tells us the minimum time taken to evaluate the log-density and its gradient.
 One can profile this further, but it shouldn't be a huge spoiler if I tell you that the bulk of the time is spent on the likelihood evaluation, because of the large dataset.
 
-## Optimisation, part 1: handwritten likelihood
+## Handwritten likelihood
 
 Traditionally, when faced with performance issues, one of the biggest tools that people reach for is to directly write out a mathematical expression for the likelihood, in the hope of stripping away the overhead of the PPL machinery.
-We can do that with the `@addloglikelihood` macro:
+In particular, we might want to write a vectorised version of the likelihood so that we don't loop over slices of `probabilities` one at a time.
+In Wren, we can do that with the `@addloglikelihood` macro:
+
+```diff
+-    for i in 1:N
+-        y[i] ~ Categorical(probabilities[:, i])
+-    end
++    @addloglikelihood sum(log.(probabilities[y .+ C .* (0:(N-1))]))
+```
 
 ```{julia}
-using LogExpFunctions: logsumexp
-
+#| echo: false
 @wren function mnist_manual(X, y, C)
     N, D = size(X)
     @iid W ~ Normal() size=(C-1, D)
@@ -137,7 +144,8 @@ using LogExpFunctions: logsumexp
     ref_logits = zeros(1, N)
     nonref_logits = W * X' .+ b
     logits = vcat(ref_logits, nonref_logits)
-    @addloglikelihood sum(logits[y .+ C .* (0:(N-1))]) - sum(logsumexp(logits; dims=1))
+    probabilities = softmax(logits; dims=1)
+    @addloglikelihood sum(log.(probabilities[y .+ C .* (0:(N-1))]))
 end
 
 model_manual = mnist_manual(X, y, 10) | (; y = y)
@@ -149,17 +157,26 @@ Furthermore, the number of allocations has also decreased substantially.
 This in turn means that the garbage collector has less work to do, and reduces the spikiness in the time taken to evaluate the log-density and its gradient.
 
 This is all very good.
-Indeed, with modern LLMs it is not even very difficult to write such likelihoods out by hand.
+Indeed, with modern LLMs it is quite easy to write such likelihoods out.
 *However*, in the process of doing this optimisation, we have also made the model much less readable!
 It's hard to see at a glance that this is indeed a multinomial regression model; imagine doing a presentation and having to show this to an audience.
 This rather defeats the purpose of using a PPL in the first place: if you wanted to just write a bare mathematical expression, you could have done that in a single function without needing the abstraction of a PPL!
 
-## Optimisation, part 2: using `@batch`
+## Using `@batch`
 
 This is where one of Wren's features comes in: the `@batch` macro.
 We can simply annotate our original `for` loop with the macro, and Wren will attempt to vectorise the likelihood evaluation:
 
+```diff
+-    for i in 1:N
++    @batch for i in 1:N
+         y[i] ~ Categorical(probabilities[:, i])
+     end
+```
+
+
 ```{julia}
+#| echo: false
 @wren function mnist_batch(X, y, C)
     N, D = size(X)
     @iid W ~ Normal() size=(C-1, D)
@@ -176,7 +193,7 @@ model_batch = mnist_batch(X, y, 10) | (; y = y)
 @bmodel model_batch DEFAULT_AD
 ```
 
-The only difference between this model and the original `mnist1` model is the addition of the `@batch` macro.
+The only difference between this model and the original `mnist_naive` model is the addition of the `@batch` macro.
 We see that this allows us to gain the same performance benefits as when we handwrote our likelihood, with no loss in readability!
 
 ## Further speedups

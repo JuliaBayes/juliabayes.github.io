@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "c2e03c13b65f44a375e64141cbd6586f073b47dd"
+project_hash = "bf6ba1dcd2aeec147ce2ff6574477d9b7cb5d53d"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -2078,10 +2078,9 @@ version = "0.1.0"
 
 [[deps.WrenCore]]
 deps = ["ADTypes", "Accessors", "Chairmarks", "DensityInterface", "DifferentiationInterface", "DocStringExtensions", "EnzymeCore", "FillArrays", "LinearAlgebra", "LogDensityProblems", "Plaice", "Preferences", "Random", "RuntimeGeneratedFunctions", "Statistics", "StatsAPI", "Test", "VarNames"]
-git-tree-sha1 = "71a4ea804f936caf853a5834f98017f4871861a8"
-registries = "General"
+path = "/Users/pysm/jl/w/WrenCore"
 uuid = "008b59e7-bbda-4991-901b-b08f5cfc584d"
-version = "0.1.0"
+version = "0.2.0"
 
     [deps.WrenCore.extensions]
     WrenCoreDistributionsExt = ["Distributions"]

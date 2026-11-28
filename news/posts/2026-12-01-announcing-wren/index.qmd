@@ -36,14 +36,23 @@ If you are trying to run this code you should also use this fork.
 
 ```{julia}
 using MLDatasets: MNIST
+using LinearAlgebra: svd
 
-data = MNIST(split=:train)
+X, y = let
+  data = MNIST(split=:train)
 
-# N x 784 matrix of pixel values in [0, 1], one row per image
-X = Matrix(Float64.(reshape(data.features, 28 * 28, :))')
+  # N x 784 matrix of pixel values in [0, 1], one row per image
+  X_full = Matrix(Float64.(reshape(data.features, 28 * 28, :))')
+  # Reduce each image to its first 40 principal components
+  D = 40
+  Xc = X_full .- sum(X_full; dims=1) ./ size(X_full, 1)
+  X = Xc * svd(Xc).V[:, 1:D]
 
-# Convert labels from 0-9 to 1-10 for 1-based indexing in Julia
-y = data.targets .+ 1
+  # Convert labels from 0-9 to 1-10 for 1-based indexing in Julia
+  y = data.targets .+ 1
+
+  X, y
+end
 
 size(X), size(y)
 ```
@@ -57,7 +66,7 @@ For this example, we use the the digit '0' as the reference category.
 using Wren, Wren.Dists
 using LogExpFunctions: softmax
 
-@wren function mnist1(X, y, C)
+@wren function mnist_naive(X, y, C)
     N, D = size(X)
     @iid W ~ Normal() size=(C-1, D)  # Weights
     @iid b ~ Normal() size=(C-1)     # Biases
@@ -72,18 +81,18 @@ end
 ```
 
 We can now instantiate the model with our data.
-Note that (unlike in Turing.jl) passing `y` as an argument to `mnist1` alone does not make it an observation; it merely makes the values available to the model.
+Note that (unlike in Turing.jl) passing `y` as an argument to `mnist_naive` alone does not make it an observation; it merely makes the values available to the model.
 So, we need to additionally condition the model on `y` using the `|` operator.
 Conditioning means that any `y... ~ dist` is treated as an observation in the model.
 
 ```{julia}
-model = mnist1(X, y, 10) | (; y = y)
+model_naive = mnist_naive(X, y, 10) | (; y = y)
 ```
 
 We can draw from the prior of the model using `simulate`:
 
 ```{julia}
-simulate(model)
+simulate(model_naive)
 ```
 
 This returns a set of the parameters `W` and `b`, together with their associated log-probabilities; precisely the information we need to start performing inference.
@@ -92,7 +101,7 @@ For example, we can feed this model to NUTS, using Enzyme.jl to calculate the ne
 ```julia
 import Enzyme
 
-nuts(model, 1000, 4)
+nuts(model_naive, 1000, 4)
 ```
 
 (Wren's default AD backend is reverse-mode Enzyme, but you can also specify any AD backend you like via the `adtype` keyword as Wren uses [DifferentiationInterface.jl](https://juliadiff.org/DifferentiationInterface.jl/DifferentiationInterface/stable/) under the hood.)
@@ -107,10 +116,10 @@ To illustrate the changes in performance, we'll use Wren's benchmarking tools to
 ```{julia}
 import Enzyme
 
-@bmodel model DEFAULT_AD
+@bmodel model_naive DEFAULT_AD
 ```
 
-There are several fields here, but for NUTS we are most interested in the `lp_and_grad` field, which tells us the median time taken to evaluate the log-density and its gradient.
+There are several fields here, but for NUTS we are most interested in the `lp_and_grad` field, which tells us the minimum time taken to evaluate the log-density and its gradient.
 One can profile this further, but it shouldn't be a huge spoiler if I tell you that the bulk of the time is spent on the likelihood evaluation, because of the large dataset.
 
 ## Optimisation, part 1: handwritten likelihood
@@ -125,9 +134,9 @@ using LogExpFunctions: logsumexp
     N, D = size(X)
     @iid W ~ Normal() size=(C-1, D)
     @iid b ~ Normal() size=(C-1)
-    ref_logits = zeros(1, N)                  #     1 x N
-    nonref_logits = W * X' .+ b               # (C-1) x N
-    logits = vcat(ref_logits, nonref_logits)  #     C x N
+    ref_logits = zeros(1, N)
+    nonref_logits = W * X' .+ b
+    logits = vcat(ref_logits, nonref_logits)
     @addloglikelihood sum(logits[y .+ C .* (0:(N-1))]) - sum(logsumexp(logits; dims=1))
 end
 
@@ -135,14 +144,14 @@ model_manual = mnist_manual(X, y, 10) | (; y = y)
 @bmodel model_manual DEFAULT_AD
 ```
 
-We can see here that the median time has decreased by a small percentage, which is a good start.
-More subtly, the number of allocations has also decreased substantially.
+We can see here that there is a small decrease in the time required for the gradient.
+Furthermore, the number of allocations has also decreased substantially.
 This in turn means that the garbage collector has less work to do, and reduces the spikiness in the time taken to evaluate the log-density and its gradient.
-While this is not obvious from the summarised benchmark that `@bmodel` gives us, you can see this if you were to directly profile the `WrenCore.lp_and_grad` function.
 
 This is all very good.
-*However*, in the process of doing this optimisation, we have also made the model much less readable.
-It's hard to see at a glance that this is indeed a multinomial regression model.
+Indeed, with modern LLMs it is not even very difficult to write such likelihoods out by hand.
+*However*, in the process of doing this optimisation, we have also made the model much less readable!
+It's hard to see at a glance that this is indeed a multinomial regression model; imagine doing a presentation and having to show this to an audience.
 This rather defeats the purpose of using a PPL in the first place: if you wanted to just write a bare mathematical expression, you could have done that in a single function without needing the abstraction of a PPL!
 
 ## Optimisation, part 2: using `@batch`
@@ -153,11 +162,11 @@ We can simply annotate our original `for` loop with the macro, and Wren will att
 ```{julia}
 @wren function mnist_batch(X, y, C)
     N, D = size(X)
-    @iid W ~ Normal() size=(C-1, D)  # Weights
-    @iid b ~ Normal() size=(C-1)     # Biases
-    ref_logits = zeros(1, N)                  #     1 x N
-    nonref_logits = W * X' .+ b               # (C-1) x N
-    logits = vcat(ref_logits, nonref_logits)  #     C x N
+    @iid W ~ Normal() size=(C-1, D)
+    @iid b ~ Normal() size=(C-1)
+    ref_logits = zeros(1, N)
+    nonref_logits = W * X' .+ b
+    logits = vcat(ref_logits, nonref_logits)
     probabilities = softmax(logits; dims=1)
     @batch for i in 1:N
         y[i] ~ Categorical(probabilities[:, i])
@@ -170,11 +179,27 @@ model_batch = mnist_batch(X, y, 10) | (; y = y)
 The only difference between this model and the original `mnist1` model is the addition of the `@batch` macro.
 We see that this allows us to gain the same performance benefits as when we handwrote our likelihood, with no loss in readability!
 
-Hand-written likelihoods, like the one we wrote above, can have a significant impact if it allows us to reduce the number of redundant computations.
-For example, if we have `y[i] ~ Normal(mu[i], sigma)` for a large dataset `y`, the `log(sigma)` term does not need to be computed `N` times, and can be factored out of the likelihood.
-Just like in our present example, `@batch` _also_ does such optimisations automatically for you, without you having to write out the likelihood by hand!
+## Further speedups
 
-- Vectorising the observations with `@batch`
+Now, the small performance gain above may seem slightly underwhelming.
+In fact, this is mainly because the bulk of the model's work is in the large matrix multiplication `W * X'`;
+optimising the likelihood does not help us escape that bottleneck.
+
+::: {.callout-note}
+
+## Cases where `@batch` is more impressive
+
+There are numerous cases where sprinkling a `@batch` can indeed have a much more dramatic effect on performance.
+
+For example, if we have `y[i] ~ Normal(mu[i], sigma)` for a large dataset `y`, the `log(sigma)` term does not need to be computed `N` times, and can be factored out of the likelihood.
+`@batch` _also_ does such optimisations automatically for you, without you having to write out the likelihood by hand.
+
+In the present case, notice that the cost of calculating likelihood scales as $O(C\cdot N)$, and the matrix multiplication scales as $O(C \cdot D \cdot N)$.
+If we decreased the number of features $D$, then the matrix multiplication would take up a smaller proportion of the model's runtime, and optimising the likelihood would thus lead to a much larger improvement in performance.
+
+:::
+
+
 - Running it with Reactant
 - Running it with Reactant but on GPU
 - Brief intro to compilation model, tracked quantities

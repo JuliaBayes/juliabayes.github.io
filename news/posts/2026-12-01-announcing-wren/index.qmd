@@ -249,8 +249,8 @@ Reactant.devices()
 @bmodel model_batch AutoReactant(DEFAULT_AD)
 ```
 
-We see here that the time for a gradient evaluation has dropped by a factor of 4, which is a *massive* improvement!
-
+We see here that the time for a gradient evaluation has dropped by a factor of 4, which is a *massive* improvement.
+However, we can do even better!
 I separately took the above model and ran it on an NVIDIA A100 GPU.
 The results here are hardcoded because they're on a different system:
 

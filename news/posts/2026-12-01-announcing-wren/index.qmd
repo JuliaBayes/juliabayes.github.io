@@ -10,7 +10,7 @@ We are very excited to announce [Wren.jl](https://juliabayes.org/Wren.jl), a new
 If you're not familiar with probabilistic programming in general, the Wren docs contain [a thorough introduction to the underlying concepts](https://juliabayes.org/Wren.jl/dev/tutorials/beginner/), which you can read before coming back to this!
 
 On the surface, Wren's syntax looks and feels similar to typical PPLs.
-Many of the underlying machinery has come directly from ideas which my colleagues and I wrote for the [Turing.jl ecosystem](https://turinglang.org).
+Much of the underlying machinery has come directly from ideas which my colleagues and I came up with for the [Turing.jl ecosystem](https://turinglang.org).
 However, many of its components have been (re)built with the aim of improving performance, including AD via [Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl), and potential acceleration on GPUs via [Reactant.jl](https://github.com/EnzymeAD/Reactant.jl).
 Wren also utilises a two-stage compilation process, heavily inspired by [Tilde.jl](https://github.com/cscherrer/Tilde.jl), that enables some level of introspection and static analysis of models.
 
@@ -60,7 +60,7 @@ size(X), size(y)
 We can define our model in Wren with a function wrapped in the `@wren` macro.
 Random variables are written with `~`, like most other PPLs.
 In multinomial regression, we need to have a 'reference' category against which the other categories are compared, whose logits (i.e. unnormalised 'probabilities') are set to zero.
-For this example, we use the the digit '0' as the reference category.
+For this example, we use the digit '0' as the reference category.
 
 ```{julia}
 using Wren, Wren.Dists
@@ -70,9 +70,9 @@ using LogExpFunctions: softmax
     N, D = size(X)
     @iid W ~ Normal() size=(C-1, D)  # Weights
     @iid b ~ Normal() size=(C-1)     # Biases
-    ref_logits = zeros(1, N)                  #     1 x N
-    nonref_logits = W * X' .+ b               # (C-1) x N
-    logits = vcat(ref_logits, nonref_logits)  #     C x N
+    nonref_logits = W * X' .+ b                      # (C-1) x N
+    ref_logits = zeros(eltype(nonref_logits), 1, N)  #     1 x N
+    logits = vcat(ref_logits, nonref_logits)         #     C x N
     probabilities = softmax(logits; dims=1)
     for i in 1:N
         y[i] ~ Categorical(probabilities[:, i])
@@ -104,9 +104,7 @@ import Enzyme
 nuts(model_naive, 1000, 4)
 ```
 
-(Wren's default AD backend is reverse-mode Enzyme, but you can also specify any AD backend you like via the `adtype` keyword as Wren uses [DifferentiationInterface.jl](https://juliadiff.org/DifferentiationInterface.jl/DifferentiationInterface/stable/) under the hood.)
-
-Wren returns [a `FlexiChain`](https://juliabayes.org/FlexiChains.jl) from its sampling routines, which has many useful tools for analysis and visualisation of the resulting data.
+Wren returns [a `FlexiChain`](https://github.com/JuliaBayes/FlexiChains.jl) from its sampling routines, which has many useful tools for analysis and visualisation of the resulting data.
 Unfortunately, running this will almost certainly take a long time, if only because the model is very large!
 (We've omitted this output from the post because of this.)
 Of course, the question is then how can we make this faster!
@@ -115,24 +113,35 @@ To illustrate the changes in performance, we'll use Wren's benchmarking tools to
 
 ```{julia}
 import Enzyme
-
 @bmodel model_naive DEFAULT_AD
 ```
 
-There are several fields here, but for NUTS we are most interested in the `lp_and_grad` field, which tells us the minimum time taken to evaluate the log-density and its gradient.
-One can profile this further, but it shouldn't be a huge spoiler if I tell you that the bulk of the time is spent on the likelihood evaluation, because of the large dataset.
+Wren's `DEFAULT_AD` is reverse-mode Enzyme, but you can also specify any AD backend you like as Wren uses [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) under the hood.
+For example, to use [Mooncake.jl](https://github.com/chalk-lab/Mooncake.jl):
+
+```{julia}
+import Mooncake
+@bmodel model_naive AutoMooncake()
+```
+
+Anyway, for NUTS we are most interested in the `lp_and_grad` field, which tells us the minimum time taken to evaluate the log-density and its gradient.
+One can profile this further, but it shouldn't be a huge spoiler if I tell you that the bulk of the time is spent on the likelihood evaluation, because of the large dataset!
 
 ## Handwritten likelihood
 
 Traditionally, when faced with performance issues, one of the biggest tools that people reach for is to directly write out a mathematical expression for the likelihood, in the hope of stripping away the overhead of the PPL machinery.
 In particular, we might want to write a vectorised version of the likelihood so that we don't loop over slices of `probabilities` one at a time.
+
 In Wren, we can do that with the `@addloglikelihood` macro:
 
 ```diff
+ @wren function mnist_manual(X, y, C)
+     # The rest of the model is unchanged
 -    for i in 1:N
 -        y[i] ~ Categorical(probabilities[:, i])
 -    end
-+    @addloglikelihood sum(log.(probabilities[y .+ C .* (0:(N-1))]))
++    @addloglikelihood sum(log, probabilities[y .+ C .* (0:(N-1))])
+ end
 ```
 
 ```{julia}
@@ -141,11 +150,11 @@ In Wren, we can do that with the `@addloglikelihood` macro:
     N, D = size(X)
     @iid W ~ Normal() size=(C-1, D)
     @iid b ~ Normal() size=(C-1)
-    ref_logits = zeros(1, N)
     nonref_logits = W * X' .+ b
+    ref_logits = zeros(eltype(nonref_logits), 1, N)
     logits = vcat(ref_logits, nonref_logits)
     probabilities = softmax(logits; dims=1)
-    @addloglikelihood sum(log.(probabilities[y .+ C .* (0:(N-1))]))
+    @addloglikelihood sum(log, probabilities[y .+ C .* (0:(N-1))])
 end
 
 model_manual = mnist_manual(X, y, 10) | (; y = y)
@@ -158,7 +167,7 @@ This in turn means that the garbage collector has less work to do, and reduces t
 
 This is all very good.
 Indeed, with modern LLMs it is quite easy to write such likelihoods out.
-*However*, in the process of doing this optimisation, we have also made the model much less readable!
+*However*, in the process of doing this optimisation, we have also made the model less readable.
 It's hard to see at a glance that this is indeed a multinomial regression model; imagine doing a presentation and having to show this to an audience.
 This rather defeats the purpose of using a PPL in the first place: if you wanted to just write a bare mathematical expression, you could have done that in a single function without needing the abstraction of a PPL!
 
@@ -168,12 +177,14 @@ This is where one of Wren's features comes in: the `@batch` macro.
 We can simply annotate our original `for` loop with the macro, and Wren will attempt to vectorise the likelihood evaluation:
 
 ```diff
+ @wren function mnist_batch(X, y, C)
+     # The rest of the model is unchanged
 -    for i in 1:N
 +    @batch for i in 1:N
          y[i] ~ Categorical(probabilities[:, i])
      end
+ end
 ```
-
 
 ```{julia}
 #| echo: false
@@ -181,8 +192,8 @@ We can simply annotate our original `for` loop with the macro, and Wren will att
     N, D = size(X)
     @iid W ~ Normal() size=(C-1, D)
     @iid b ~ Normal() size=(C-1)
-    ref_logits = zeros(1, N)
     nonref_logits = W * X' .+ b
+    ref_logits = zeros(eltype(nonref_logits), 1, N)
     logits = vcat(ref_logits, nonref_logits)
     probabilities = softmax(logits; dims=1)
     @batch for i in 1:N
@@ -193,32 +204,84 @@ model_batch = mnist_batch(X, y, 10) | (; y = y)
 @bmodel model_batch DEFAULT_AD
 ```
 
-The only difference between this model and the original `mnist_naive` model is the addition of the `@batch` macro.
 We see that this allows us to gain the same performance benefits as when we handwrote our likelihood, with no loss in readability!
 
-## Further speedups
+In this case, the only gains really come from avoiding materialising intermediate arrays along with vectorisation.
+However, the `@batch` macro can also be used to automatically avoid redundant calculations.
+For example, if we instead had observations of the form `y[i] ~ Normal(mu[i], sigma)`, the `log(sigma)` term can be calculated once and reused for all `i`, instead of being recomputed once per observation.
+`@batch` _also_ does such optimisations automatically for you.
 
-Now, the small performance gain above may seem slightly underwhelming.
+## Further acceleration with Reactant
+
+Now, the small performance gain of ca. 10% above may seem slightly underwhelming.
 In fact, this is mainly because the bulk of the model's work is in the large matrix multiplication `W * X'`;
 optimising the likelihood does not help us escape that bottleneck.
 
+This is where [Reactant.jl](https://github.com/EnzymeAD/Reactant.jl) comes in!
+Reactant is a very powerful tool that takes a Julia function and generates highly optimised machine code which can be run on CPUs, GPUs, or TPUs.
+Wren provides a high-level interface to Reactant, so that you can use it without worrying too much about the details.
+On top of that, Wren's own distributions (in the `Wren.Dists` submodule) are tested for compatibility with Reactant; this was a specific design goal because Distributions.jl is very much *in*compatible with Reactant.
+
+To run a Wren model with Reactant, we just pass the `AutoReactant` AD type;
+this must itself wrap an Enzyme AD type, which controls whether the gradient is calculated using forward- or reverse-mode AD within Reactant.
+
 ::: {.callout-note}
 
-## Cases where `@batch` is more impressive
+## Making models compatible with Reactant
 
-There are numerous cases where sprinkling a `@batch` can indeed have a much more dramatic effect on performance.
-
-For example, if we have `y[i] ~ Normal(mu[i], sigma)` for a large dataset `y`, the `log(sigma)` term does not need to be computed `N` times, and can be factored out of the likelihood.
-`@batch` _also_ does such optimisations automatically for you, without you having to write out the likelihood by hand.
-
-In the present case, notice that the cost of calculating likelihood scales as $O(C\cdot N)$, and the matrix multiplication scales as $O(C \cdot D \cdot N)$.
-If we decreased the number of features $D$, then the matrix multiplication would take up a smaller proportion of the model's runtime, and optimising the likelihood would thus lead to a much larger improvement in performance.
+Although Reactant is very impressive and is being actively improved on a daily basis, there are still a number of cases where Reactant either struggles to compile the model or produces code that is suboptimal.
+Much care has been put into Wren's distributions to try to avoid these, but since Wren models may contain arbitrary user-defined code, Wren cannot make that work with Reactant automatically.
+Therefore you (or your LLM) should still be prepared to do some debugging to use Reactant effectively.
+For example, in the model above, passing `eltype(nonref_logits)` to `zeros` avoids triggering [a scalar-indexing error](https://github.com/EnzymeAD/Reactant.jl/issues/3852).
 
 :::
 
+We'll now time our `@batch` model with Reactant.
+This blog post was rendered on a MacBook Pro, and Reactant is currently unable to work with Apple GPUs, so the following benchmark is actually being run on the CPU.
 
-- Running it with Reactant
-- Running it with Reactant but on GPU
-- Brief intro to compilation model, tracked quantities
-- Docs are artisan
-- How you can contribute
+```{julia}
+import Reactant
+
+Reactant.devices()
+```
+
+```{julia}
+@bmodel model_batch AutoReactant(DEFAULT_AD)
+```
+
+We see here that the time for a gradient evaluation has dropped by a factor of 4, which is a *massive* improvement!
+
+I separately took the above model and ran it on an NVIDIA A100 GPU.
+The results here are hardcoded because they're on a different system:
+
+```julia
+julia> Reactant.devices()
+1-element Vector{Reactant.XLA.PJRT.Device}:
+ Reactant.XLA.PJRT.Device(Ptr{Nothing}(0x00000000294ff570), "CUDA:0 NVIDIA A100-SXM4-40GB")
+
+julia> @bmodel model_batch AutoReactant(DEFAULT_AD)
+BenchmarkResult
+  ├ model       : mnist_batch
+  ├ backend     : ADTypes.AutoReactant(mode=AutoEnzyme(mode=ReverseMode{false, false, false, FFIABI, false, false}()))
+  ├ n_params    : 369
+  ├ lp          : 379.749 μs (21 allocs: 576 bytes)
+  ├ lp_and_grad : 686.908 μs (28 allocs: 3.680 KiB)
+  └ grad / lp   : 1.809
+```
+
+which is a further 4x improvement, for very little effort on our part.
+
+We've only been demonstrating single evaluations of the model's log-density and gradient here.
+In fact, each of these evaluations includes transferring the model parameters to the GPU, and transferring the results back to the CPU, which adds some non-trivial overhead.
+In particular, this overhead can actually make small models much slower.
+
+However, in theory, it should eventually also be possible to use Reactant to accelerate the entire NUTS sampling process so as to (almost) entirely cut out this overhead.
+While we are not yet at that stage, this is a very exciting prospect for the future!
+
+## Compilation model
+
+Brief demonstration of tracked quantities
+
+## How you can contribute
+
+Docs are artisan. Help do things. Report issues. You are making the world better.

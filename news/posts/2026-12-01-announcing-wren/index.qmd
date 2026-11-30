@@ -322,7 +322,7 @@ flowchart LR
 ```
 
 Wren doesn't yet have the ability to do such optimisations (implementing this is very non-trivial!), but we can showcase a simpler version of this in the context of *derived quantities*.
-Derived quantities are not themselves random variables, but are instead some other value that we might be interested in tracking as part of our probabilistic model.
+Derived quantities are not themselves model parameters, but are instead some other value that we might be interested in tracking as part of our probabilistic model.
 For example, we might be interested in calculating the accuracy of our predictions on the training data, i.e., the proportion of data points for which the largest probability matches the observed label:
 
 ```julia

@@ -48,3 +48,15 @@ main div.cell-output:has(> pre) {
     }
   }
 }
+
+main div.sourceCode pre.sourceCode.diff code span {
+  // In a diff block, Pandoc marks each removed line as a string (st) and each
+  // added line as a variable (va)
+  &.st {
+    color: $diff-removed-color;
+  }
+
+  &.va {
+    color: $diff-added-color;
+  }
+}

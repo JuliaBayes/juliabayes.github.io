@@ -3,7 +3,16 @@ title: "Announcing Wren.jl"
 date: 2026-12-01
 categories: [packages]
 author: Penelope Yong
+execute:
+  eval: false
 ---
+
+```{julia}
+#| eval: true
+#| include: false
+# Placeholders so that inline values work while evaluation is turned off.
+batch_gain_pct = reactant_speedup = gpu_speedup = batch_grad_ms = "??"
+```
 
 We are very excited to announce [Wren.jl](https://juliabayes.org/Wren.jl), a new library for probabilistic programming in Julia.
 
@@ -113,7 +122,7 @@ To illustrate the changes in performance, we'll use Wren's benchmarking tools to
 
 ```{julia}
 import Enzyme
-@bmodel model_naive DEFAULT_AD
+bench_naive = @bmodel model_naive DEFAULT_AD
 ```
 
 Wren's `DEFAULT_AD` is reverse-mode Enzyme, but you can also specify any AD backend you like as Wren uses [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) under the hood.
@@ -201,7 +210,7 @@ We can simply annotate our original `for` loop with the macro, and Wren will att
     end
 end
 model_batch = mnist_batch(X, y, 10) | (; y = y)
-@bmodel model_batch DEFAULT_AD
+bench_batch = @bmodel model_batch DEFAULT_AD
 ```
 
 We see that this allows us to gain the same performance benefits as when we handwrote our likelihood, with no loss in readability!
@@ -213,7 +222,13 @@ For example, if we instead had observations of the form `y[i] ~ Normal(mu[i], si
 
 ## Further acceleration with Reactant
 
-Now, the small performance gain of ca. 10% above may seem slightly underwhelming.
+```{julia}
+#| include: false
+batch_gain_pct = round(Int, 100 * (1 - bench_batch.lp_and_grad_bench.time / bench_naive.lp_and_grad_bench.time))
+batch_grad_ms = round(bench_batch.lp_and_grad_bench.time * 1e3; digits=2)
+```
+
+Now, the small performance gain of ca. `{julia} batch_gain_pct`% above may seem slightly underwhelming.
 In fact, this is mainly because the bulk of the model's work is in the large matrix multiplication `W * X'`;
 optimising the likelihood does not help us escape that bottleneck.
 
@@ -246,10 +261,15 @@ Reactant.devices()
 ```
 
 ```{julia}
-@bmodel model_batch AutoReactant(DEFAULT_AD)
+bench_reactant = @bmodel model_batch AutoReactant(DEFAULT_AD)
 ```
 
-We see here that the time for a gradient evaluation has dropped by a factor of 4, which is a *massive* improvement.
+```{julia}
+#| include: false
+reactant_speedup = round(bench_batch.lp_and_grad_bench.time / bench_reactant.lp_and_grad_bench.time; digits=1)
+```
+
+We see here that the time for a gradient evaluation has dropped by `{julia} reactant_speedup`x, which is a *massive* improvement.
 However, we can do even better!
 I separately took the above model and ran it on an NVIDIA A100 GPU.
 The results here are hardcoded because they're on a different system:
@@ -269,7 +289,13 @@ BenchmarkResult
   └ grad / lp   : 1.809
 ```
 
-which is a further 4x improvement, for very little effort on our part.
+```{julia}
+#| include: false
+gpu_lp_and_grad_time = 686.908e-6
+gpu_speedup = round(bench_reactant.lp_and_grad_bench.time / gpu_lp_and_grad_time; digits=1)
+```
+
+which is a further `{julia} gpu_speedup`x improvement, for very little effort on our part.
 
 We've only been demonstrating single evaluations of the model's log-density and gradient here.
 In fact, each of these evaluations includes transferring the model parameters to the GPU, and transferring the results back to the CPU, which adds some non-trivial overhead.
@@ -278,9 +304,80 @@ In particular, this overhead can actually make small models much slower.
 However, in theory, it should eventually also be possible to use Reactant to accelerate the entire NUTS sampling process so as to (almost) entirely cut out this overhead.
 While we are not yet at that stage, this is a very exciting prospect for the future!
 
-## Compilation model
+## Static model analysis
 
-Brief demonstration of tracked quantities
+While much of the post so far has focused on performance, another thing that I mentioned at the very beginning was Wren's two-stage compilation process.
+To be precise, Wren first takes the model that you write and generates an intermediate representation: for example, `x ~ dist` is lowered to a struct that is conceptually like `Sample(:x, :dist)`.
+The model itself stores this information and uses it to generate the actual evaluation function which contains calls to `rand` or `logdensityof`.
+
+This is a very powerful feature, as it allows Wren to have full knowledge of the model structure.
+For example, in principle, this could be used to perform optimisations by simplifying the computation graph.
+
+```{mermaid}
+flowchart TD
+    X[/"X"/] --> N["N, D = size(X)"]
+    C[/"C"/] --> W
+    C --> b
+    N --> W(["W ~ Normal()"])
+    N --> b(["b ~ Normal()"])
+    W --> nonref["nonref_logits = W * X' .+ b"]
+    b --> nonref
+    X --> nonref
+    N --> ref["ref_logits = zeros(1, N)"]
+    nonref --> logits["logits = vcat(ref_logits, nonref_logits)"]
+    ref --> logits
+    logits --> probs["probabilities = softmax(logits)"]
+    probs --> y(["y[i] ~ Categorical(probabilities[:, i])"])
+    probs --> acc["@track accuracy"]
+    y --> acc
+    N --> acc
+    classDef tracked stroke-dasharray: 5 5
+    class acc tracked
+```
+
+Wren doesn't yet have this functionality (implementing this is very non-trivial!), but we can showcase a simpler version of this in the context of *derived quantities*.
+Derived quantities are variables that are not themselves random variables, but reflect other quantities that we might be interested in tracking.
+For example, we might be interested in calculating the accuracy of our model on the training data, i.e., the proportion of data points for which the largest probability matches the observed label:
+
+```julia
+accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
+```
+
+This is not something that we want to calculate during inference; in particular, we definitely don't want to calculate this during gradient evaluation, as it isn't necessary for the gradient.
+If we were to naively write this as part of the model, we might find that our model would get slower.
+
+```diff
+  @wren function mnist_batch_derived(X, y, C)
+      # The rest of the model is unchanged
+      @batch for i in 1:N
+          y[i] ~ Categorical(probabilities[:, i])
+      end
++     accuracy = sum(argmax(probabilities[:, i]) == y[i] for i in 1:N) / N
+  end
+```
+
+We'll go back to benchmarking this with plain Enzyme (so the gradient benchmark we're comparing against is `mnist_batch`'s `{julia} batch_grad_ms` ms):
+
+```{julia}
+#| echo: false
+@wren function mnist_batch_derived(X, y, C)
+    N, D = size(X)
+    @iid W ~ Normal() size=(C-1, D)
+    @iid b ~ Normal() size=(C-1)
+    nonref_logits = W * X' .+ b
+    ref_logits = zeros(eltype(nonref_logits), 1, N)
+    logits = vcat(ref_logits, nonref_logits)
+    probabilities = softmax(logits; dims=1)
+    @batch for i in 1:N
+        y[i] ~ Categorical(probabilities[:, i])
+    end
+    accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
+end
+model_batch_derived = mnist_batch_derived(X, y, 10) | (; y = y)
+bench_batch_derived = @bmodel model_batch_derived DEFAULT_AD
+```
+
+
 
 ## How you can contribute
 

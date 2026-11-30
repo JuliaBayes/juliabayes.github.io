@@ -49,14 +49,17 @@ main div.cell-output:has(> pre) {
   }
 }
 
-main div.sourceCode pre.sourceCode.diff code span {
-  // In a diff block, Pandoc marks each removed line as a string (st) and each
-  // added line as a variable (va)
-  &.st {
-    color: $diff-removed-color;
+main div.sourceCode pre.sourceCode.diff > code {
+  // Grid lets the line spans touch and ignores Pandoc's separating newlines.
+  display: inline-grid;
+  min-width: 100%;
+
+  // Pandoc marks removed lines as strings and added lines as variables.
+  > span:has(> .st) {
+    background-color: mix($julia-red, $accent-card-bg, $diff-tint-strength);
   }
 
-  &.va {
-    color: $diff-added-color;
+  > span:has(> .va) {
+    background-color: mix($julia-green, $accent-card-bg, $diff-tint-strength);
   }
 }

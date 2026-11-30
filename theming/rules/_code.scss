@@ -27,8 +27,6 @@ main div.cell-output:has(> pre) {
 // because a scroll area leaves out its own right padding in Firefox, and the
 // last characters would then end in the fade.
 @include media-breakpoint-down(md) {
-  // Quarto lets the output wrapper scroll too, so it takes the margin, or it
-  // would clip the edges of its text block.
   main div.sourceCode,
   main div.cell-output:has(> pre) {
     margin-inline: -1.5rem;
@@ -36,8 +34,10 @@ main div.cell-output:has(> pre) {
     border-radius: 0;
   }
 
+  // Scroll the pre itself so the fade stays fixed at the screen edges.
   main div.sourceCode pre.sourceCode,
-  main div.cell-output > pre {
+  main div.cell-output:has(> pre) > pre {
+    overflow-x: auto;
     padding-inline: 1.5rem 0;
     mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
 

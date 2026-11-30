@@ -1,0 +1,28 @@
+[
+  {
+    "listing": "/ecosystem/index.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/news/posts/2026-11-20-community-meeting-1/index.html"
+    ]
+  },
+  {
+    "listing": "/about/index.html",
+    "items": []
+  },
+  {
+    "listing": "/news/index.html",
+    "items": [
+      "/news/posts/2026-11-20-community-meeting-1/index.html"
+    ]
+  },
+  {
+    "listing": "/snippets/index.html",
+    "items": [
+      "/snippets/entries/wren_new_individuals/index.html"
+    ]
+  }
+]

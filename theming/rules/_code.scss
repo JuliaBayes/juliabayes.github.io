@@ -54,6 +54,19 @@ main div.sourceCode pre.sourceCode.diff > code {
   display: inline-grid;
   min-width: 100%;
 
+  // Widen the marker column on every line to keep the source columns aligned.
+  > span {
+    padding-inline-start: 1ch;
+  }
+
+  .diff-marker {
+    display: inline-block;
+    inline-size: 2ch;
+    margin-inline-start: -1ch;
+    text-align: center;
+    font-weight: 700;
+  }
+
   // Pandoc marks removed lines as strings and added lines as variables.
   > span:has(> .st) {
     background-color: mix($julia-red, $accent-card-bg, $diff-tint-strength);

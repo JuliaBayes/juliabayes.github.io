@@ -3,20 +3,11 @@ title: "Announcing Wren.jl"
 date: 2026-12-01
 categories: [packages]
 author: Penelope Yong
-execute:
-  eval: false
 ---
-
-```{julia}
-#| eval: true
-#| include: false
-# Placeholders so that inline values work while evaluation is turned off.
-batch_gain_pct = reactant_speedup = gpu_speedup = batch_grad_ms = "??"
-```
 
 We are very excited to announce [Wren.jl](https://juliabayes.org/Wren.jl), a new library for probabilistic programming in Julia.
 
-If you're not familiar with probabilistic programming in general, the Wren docs contain [a thorough introduction to the underlying concepts](https://juliabayes.org/Wren.jl/dev/tutorials/beginner/), which you can read before coming back to this!
+If you're not familiar with probabilistic programming in general, the Wren docs contain [a thorough introduction to the underlying concepts](https://juliabayes.org/Wren.jl/stable/tutorials/beginner/), which you can read before coming back to this!
 
 On the surface, Wren's syntax looks and feels similar to typical PPLs.
 Much of the underlying machinery has come directly from ideas which my colleagues and I came up with for the [Turing.jl ecosystem](https://turinglang.org).
@@ -68,7 +59,7 @@ size(X), size(y)
 
 We can define our model in Wren with a function wrapped in the `@wren` macro.
 Random variables are written with `~`, like most other PPLs.
-In multinomial regression, we need to have a 'reference' category against which the other categories are compared, whose logits (i.e. unnormalised 'probabilities') are set to zero.
+In multinomial regression, we need to have a 'reference' category against which the other categories are compared, whose logits (i.e. unnormalised log-probabilities) are set to zero.
 For this example, we use the digit '0' as the reference category.
 
 ```{julia}
@@ -311,10 +302,9 @@ To be precise, Wren first takes the model that you write and generates an interm
 The model itself stores this information and uses it to generate the actual evaluation function which contains calls to `rand` or `logdensityof`.
 
 This is a very powerful feature, as it allows Wren to have full knowledge of the model structure.
-For example, in principle, this could be used to perform optimisations by simplifying the computation graph.
+For example, in principle, this could be used to perform optimisations by simplifying the computation graph, which looks something like this:
 
 ```{mermaid}
-%%| eval: true
 flowchart LR
     X[/"X"/] --> N["N, D"]
     C[/"C"/] --> W
@@ -331,7 +321,7 @@ flowchart LR
     probs --> y(["y"])
 ```
 
-Wren doesn't yet have this functionality (implementing this is very non-trivial!), but we can showcase a simpler version of this in the context of *derived quantities*.
+Wren doesn't yet have the ability to do such optimisations (implementing this is very non-trivial!), but we can showcase a simpler version of this in the context of *derived quantities*.
 Derived quantities are not themselves random variables, but are instead some other value that we might be interested in tracking as part of our probabilistic model.
 For example, we might be interested in calculating the accuracy of our predictions on the training data, i.e., the proportion of data points for which the largest probability matches the observed label:
 
@@ -339,8 +329,17 @@ For example, we might be interested in calculating the accuracy of our predictio
 accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
 ```
 
-This is not something that we want to calculate during inference; in particular, we definitely don't want to calculate this during gradient evaluation, as it isn't necessary for the gradient.
-If we were to naively write this as part of the model, we might find that our model would get slower.
+Now, we definitely don't want to calculate `accuracy` when evaluating gradients, as it isn't necessary for the computation.
+If we were to naively write this as part of the model, it would, however, often be computed during the gradient evaluation.
+
+::: {.callout-note collapse="true"}
+
+## Can't Julia optimise this away?
+
+Julia's compiler can sometimes eliminate unused code if the computation can be [proven to have no effects](https://docs.julialang.org/en/v1/base/base/#Base.@assume_effects), but this is often not guaranteed (as we will shortly see).
+In particular, if the computation has any chance of throwing an error, Julia will not remove it, since that can cause the error to no longer be thrown.
+
+:::
 
 ```diff
  @wren function mnist_batch_derived(X, y, C)
@@ -348,7 +347,7 @@ If we were to naively write this as part of the model, we might find that our mo
      @batch for i in 1:N
          y[i] ~ Categorical(probabilities[:, i])
      end
-+    accuracy = sum(argmax(probabilities[:, i]) == y[i] for i in 1:N) / N
++    accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
  end
 ```
 
@@ -373,11 +372,20 @@ model_batch_derived = mnist_batch_derived(X, y, 10) | (; y = y)
 bench_batch_derived = @bmodel model_batch_derived DEFAULT_AD
 ```
 
-This is very unfortunate, and classically means that you would have to write two models, one for inference and one for postprocessing.
-In Wren, however, you can label such quantities with the `@track` macro.
-This tells Wren to elide the computation unless they are either (1) explicitly requested, or (2) actually needed for the model evaluation (for example, if it's an intermediate calculation).
+```{julia}
+#| include: false
+derived_slowdown_pct = round(Int, 100 * (bench_batch_derived.lp_and_grad_bench.time / bench_batch.lp_and_grad_bench.time - 1))
+```
 
-During log-density and gradient evaluations, tracked quantities are omitted by default, so we can see that the gradient time is now back to its normal value:
+This `{julia} derived_slowdown_pct`% slowdown is very unfortunate, and classically means that you would have to write two models, one for inference and one for postprocessing.
+
+In Wren, you can label such quantities with the `@track` macro.
+This tells Wren to elide these computations unless they are either (1) explicitly requested, or (2) actually needed for the model evaluation (for example, if it's an intermediate calculation).
+
+When performing inference with `nuts`, the `@track`-ed quantity will be included as part of the resulting chain.
+This is because at the end of each iteration we rerun the model a single time, during which we calculate these derived quantities and store them in the chain.
+However, during log-density and gradient evaluations, tracked quantities are omitted by default, meaning that inference is not slowed down by unnecessary calculations.
+We can see that the gradient time is now back to its normal value:
 
 ```diff
  @wren function mnist_batch_tracked(X, y, C)
@@ -385,7 +393,7 @@ During log-density and gradient evaluations, tracked quantities are omitted by d
      @batch for i in 1:N
          y[i] ~ Categorical(probabilities[:, i])
      end
-+    @track accuracy = sum(argmax(probabilities[:, i]) == y[i] for i in 1:N) / N
++    @track accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
  end
 ``` 
 
@@ -408,7 +416,7 @@ model_batch_tracked = mnist_batch_tracked(X, y, 10) | (; y = y)
 bench_batch_tracked = @bmodel model_batch_tracked DEFAULT_AD
 ```
 
-Wren can do this because it can tell that the symbol `accuracy` is not used elsewhere in the model, meaning that if it's not explicitly tracked, it can be elided.
+Wren can do this because it can tell that the symbol `accuracy` is not used elsewhere in the model, meaning that if it's not explicitly requested, it can be elided.
 This allows you to have just a single model which can be used for both inference and postprocessing, without any compromise in performance!
 
 ## Conclusion
@@ -419,7 +427,7 @@ This means that there is still a great deal of room for improvement, which we ar
 The best way to help us improve Wren is to try it out, report issues, let us know what's still missing, and perhaps even contribute to the project!
 
 Nevertheless, it should be obvious from this post that there is already a lot of functionality that is very usable.
-On top of that, we've put in a lot of effort into [writing documentation](https://juliabayes.org/Wren.jl) for users.
+On top of that, we've put a lot of effort into [writing documentation](https://juliabayes.org/Wren.jl) for users.
 That's why we think it deserves to be made public!
 We're very excited to both see where Wren goes in terms of future technical development, and also to develop it into a welcoming and inclusive community project.
 

@@ -13,7 +13,75 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sun, 29 Nov 2026 23:18:22 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 17:57:53 GMT</lastBuildDate>
+  <item>
+    <title>WrenCore v0.2.4</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.2.4</link>
+    <guid isPermaLink="false">github-release:463743088</guid>
+    <pubDate>Mon, 30 Nov 2026 17:57:53 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.2.3 Changed the way that model evaluation functions are cached in order to make Wren models usable in Pluto notebooks. (#366, #393) Merged pull requests: Fix Pluto in Wren (#393) (@simonsteiger)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.2.4&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.2.3...WrenCore-v0.2.4&quot;&gt;Diff since WrenCore-v0.2.3&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Changed the way that model evaluation functions are cached in order to make Wren models usable in Pluto notebooks. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6645472812&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/366&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/issues/366/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/issues/366&quot;&gt;#366&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6697379796&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/393&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/393/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/393&quot;&gt;#393&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix Pluto in Wren (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6697379796&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/393&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/393/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/393&quot;&gt;#393&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>WrenDists v0.1.4</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenDists-v0.1.4</link>
+    <guid isPermaLink="false">github-release:463612750</guid>
+    <pubDate>Mon, 30 Nov 2026 16:07:18 GMT</pubDate>
+    <category>WrenDists</category>
+    <description>&lt;p&gt;Diff since WrenDists-v0.1.3 Fix BatchedTDist sampling with multi-dimensional parameters, and BatchedLogNormal sampling under ReverseDiff and ForwardDiff. Merged pull requests: Fix batched sampler shapes and gradients (#236) (@BJMCox)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenDists WrenDists-v0.1.4&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenDists-v0.1.3...WrenDists-v0.1.4&quot;&gt;Diff since WrenDists-v0.1.3&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Fix &lt;code&gt;BatchedTDist&lt;/code&gt; sampling with multi-dimensional parameters, and &lt;code&gt;BatchedLogNormal&lt;/code&gt; sampling under ReverseDiff and ForwardDiff.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix batched sampler shapes and gradients (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5994569742&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/236&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/236/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/236&quot;&gt;#236&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>WrenCore v0.2.3</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.2.3</link>
+    <guid isPermaLink="false">github-release:463350002</guid>
+    <pubDate>Mon, 30 Nov 2026 12:34:56 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.2.2 Fixed a bug where @batched for loops would evaluate to the last batched statement, rather than nothing as normal for loops do. Merged pull requests: Fix evaluation of batched for loops (#391) (@penelopeysm)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.2.3&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.2.2...WrenCore-v0.2.3&quot;&gt;Diff since WrenCore-v0.2.2&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Fixed a bug where &lt;code&gt;@batch&lt;/code&gt;ed &lt;code&gt;for&lt;/code&gt; loops would evaluate to the last batched statement, rather than &lt;code&gt;nothing&lt;/code&gt; as normal &lt;code&gt;for&lt;/code&gt; loops do.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix evaluation of batched for loops (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6695106894&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/391&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/391/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/391&quot;&gt;#391&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>Wren.jl v0.2.0</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.2.0</link>
+    <guid isPermaLink="false">github-release:463285023</guid>
+    <pubDate>Mon, 30 Nov 2026 11:36:15 GMT</pubDate>
+    <category>Wren.jl</category>
+    <description>&lt;p&gt;Diff since Wren-v0.1.0 Compat bump for WrenCore 0.2. Breaking changes Benchmarking interface (via WrenCore) benchmark_model and @bmodel by default now only benchmark lp and lp_and_grad. To also benchmark parameters and logjoint, pass the…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Wren Wren-v0.2.0&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/Wren-v0.1.0...Wren-v0.2.0&quot;&gt;Diff since Wren-v0.1.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Compat bump for WrenCore 0.2.&lt;/p&gt;
+&lt;h2&gt;Breaking changes&lt;/h2&gt;
+&lt;h3&gt;Benchmarking interface (via WrenCore)&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;benchmark_model&lt;/code&gt; and &lt;code&gt;@bmodel&lt;/code&gt; by default now only benchmark &lt;code&gt;lp&lt;/code&gt; and &lt;code&gt;lp_and_grad&lt;/code&gt;.&lt;br&gt;
+To also benchmark &lt;code&gt;parameters&lt;/code&gt; and &lt;code&gt;logjoint&lt;/code&gt;, pass the keyword argument &lt;code&gt;extras=true&lt;/code&gt;. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6671958055&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/373&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/373/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/373&quot;&gt;#373&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;verbose&lt;/code&gt; keyword argument, which used to print the benchmark result, has been removed.&lt;br&gt;
+If you want to print it, you should now use &lt;code&gt;display(benchmark_model(...))&lt;/code&gt; or &lt;code&gt;display(@bmodel ...)&lt;/code&gt;.&lt;br&gt;
+This mimics the behaviour of e.g. Chairmarks&apos; &lt;code&gt;@be&lt;/code&gt; macro. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6671958055&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/373&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/373/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/373&quot;&gt;#373&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;@bmodel&lt;/code&gt; now accepts the &lt;code&gt;seconds&lt;/code&gt; and &lt;code&gt;extras&lt;/code&gt; keyword arguments, which are passed on to &lt;code&gt;benchmark_model&lt;/code&gt;, e.g. &lt;code&gt;@bmodel model adtype seconds=5&lt;/code&gt; to use 5 seconds for benchmarking. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6671958055&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/373&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/373/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/373&quot;&gt;#373&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bump Wren to 0.2 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6687199479&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/387&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/387/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/387&quot;&gt;#387&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>Wren.jl v0.1.0</title>
     <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.1.0</link>

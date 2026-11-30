@@ -1,11 +1,8 @@
 [
   {
-    "listing": "/ecosystem/index.html",
-    "items": []
-  },
-  {
-    "listing": "/index.html",
+    "listing": "/news/index.html",
     "items": [
+      "/news/posts/2026-12-01-announcing-wren/index.html",
       "/news/posts/2026-11-20-community-meeting-1/index.html"
     ]
   },
@@ -14,9 +11,14 @@
     "items": []
   },
   {
-    "listing": "/news/index.html",
+    "listing": "/index.html",
     "items": [
+      "/news/posts/2026-12-01-announcing-wren/index.html",
       "/news/posts/2026-11-20-community-meeting-1/index.html"
     ]
+  },
+  {
+    "listing": "/ecosystem/index.html",
+    "items": []
   }
 ]

@@ -4,8 +4,6 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: anywhere;
 }
 
-// Bootstrap gives all code a near-white background, which in dark mode stands
-// out against the page. Code in a heading is set apart by font and colour only.
 :is(h1, h2, h3, h4, h5, h6) code {
   background-color: transparent;
 }

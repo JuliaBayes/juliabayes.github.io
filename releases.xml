@@ -13,7 +13,70 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 30 Nov 2026 17:57:53 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 23:16:56 GMT</lastBuildDate>
+  <item>
+    <title>WrenDists v0.1.5</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenDists-v0.1.5</link>
+    <guid isPermaLink="false">github-release:465592562</guid>
+    <pubDate>Tue, 01 Dec 2026 23:16:56 GMT</pubDate>
+    <category>WrenDists</category>
+    <description>&lt;p&gt;Diff since WrenDists-v0.1.4 Allow users to specify the return type of rand(::Poisson) and rand(::PoissonLog) via a type parameter. (#360, #386) Merged pull requests: Add return type parameter to Poisson and PoissonLog (#386)…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenDists WrenDists-v0.1.5&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenDists-v0.1.4...WrenDists-v0.1.5&quot;&gt;Diff since WrenDists-v0.1.4&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Allow users to specify the return type of &lt;code&gt;rand(::Poisson)&lt;/code&gt; and &lt;code&gt;rand(::PoissonLog)&lt;/code&gt; via a type parameter. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6617335632&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/360&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/issues/360/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/issues/360&quot;&gt;#360&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6681013003&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/386&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/386/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/386&quot;&gt;#386&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Add return type parameter to Poisson and PoissonLog (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6681013003&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/386&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/386/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/386&quot;&gt;#386&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Changelog tweak (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6732637628&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/408&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/408/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/408&quot;&gt;#408&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>WrenCore v0.2.6</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.2.6</link>
+    <guid isPermaLink="false">github-release:465235035</guid>
+    <pubDate>Tue, 01 Dec 2026 18:40:55 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.2.5 Implement LDA PosteriorDB models. (#405) Merged pull requests: Add LDA models and benchmark one of them (#405) (@penelopeysm)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.2.6&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.2.5...WrenCore-v0.2.6&quot;&gt;Diff since WrenCore-v0.2.5&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Implement LDA PosteriorDB models. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6726953333&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/405&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/405/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/405&quot;&gt;#405&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Add LDA models and benchmark one of them (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6726953333&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/405&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/405/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/405&quot;&gt;#405&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>Wren.jl v0.2.1</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.2.1</link>
+    <guid isPermaLink="false">github-release:464839149</guid>
+    <pubDate>Tue, 01 Dec 2026 13:45:55 GMT</pubDate>
+    <category>Wren.jl</category>
+    <description>&lt;p&gt;Diff since Wren-v0.2.0 Docs improvements only. Merged pull requests: Bump Wren patch to release docs (#401) (@penelopeysm)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Wren Wren-v0.2.1&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/Wren-v0.2.0...Wren-v0.2.1&quot;&gt;Diff since Wren-v0.2.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Docs improvements only.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bump Wren patch to release docs (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6721440480&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/401&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/401/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/401&quot;&gt;#401&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>WrenCore v0.2.5</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.2.5</link>
+    <guid isPermaLink="false">github-release:464049425</guid>
+    <pubDate>Mon, 30 Nov 2026 22:58:08 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.2.4 Implement radon PosteriorDB models. (#193, #197) Merged pull requests: Add 12 county and noncentered radon PosteriorDB models (#193) (@nsiccha) Add eleven radon PosteriorDB models (#197) (@nsiccha) Bump WrenCore…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.2.5&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.2.4...WrenCore-v0.2.5&quot;&gt;Diff since WrenCore-v0.2.4&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Implement radon PosteriorDB models. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5835567162&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/193&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/193/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/193&quot;&gt;#193&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5836149341&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/197&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/197/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/197&quot;&gt;#197&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Add 12 county and noncentered radon PosteriorDB models (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5835567162&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/193&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/193/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/193&quot;&gt;#193&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/nsiccha/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/nsiccha&quot;&gt;@nsiccha&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Add eleven radon PosteriorDB models (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5836149341&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/197&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/197/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/197&quot;&gt;#197&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/nsiccha/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/nsiccha&quot;&gt;@nsiccha&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Bump WrenCore to 0.2.5 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6707789704&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/396&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/396/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/396&quot;&gt;#396&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>WrenCore v0.2.4</title>
     <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.2.4</link>

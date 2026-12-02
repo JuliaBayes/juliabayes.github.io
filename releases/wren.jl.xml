@@ -13,7 +13,22 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/wren.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 30 Nov 2026 11:36:15 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 13:45:55 GMT</lastBuildDate>
+  <item>
+    <title>Wren.jl v0.2.1</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.2.1</link>
+    <guid isPermaLink="false">github-release:464839149</guid>
+    <pubDate>Tue, 01 Dec 2026 13:45:55 GMT</pubDate>
+    <category>Wren.jl</category>
+    <description>&lt;p&gt;Diff since Wren-v0.2.0 Docs improvements only. Merged pull requests: Bump Wren patch to release docs (#401) (@penelopeysm)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Wren Wren-v0.2.1&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/Wren-v0.2.0...Wren-v0.2.1&quot;&gt;Diff since Wren-v0.2.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Docs improvements only.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bump Wren patch to release docs (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6721440480&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/401&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/401/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/401&quot;&gt;#401&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>Wren.jl v0.2.0</title>
     <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.2.0</link>

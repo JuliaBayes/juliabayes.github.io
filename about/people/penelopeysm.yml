@@ -5,6 +5,6 @@ order: 10
 image: penelopeysm.jpg
 pronouns: she/her
 affiliation: Jane Street UK
-bio: Software engineer.
+bio: Software engineer and functional programming fan. I used to be paid to write Julia; now it's just for fun.
 packages: [FlexiChains.jl, Wren.jl]
 website: https://pysm.dev

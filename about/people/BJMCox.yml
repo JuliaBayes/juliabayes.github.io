@@ -2,7 +2,7 @@ name: Jessica Cox
 github: BJMCox
 role: Steering Committee
 order: 10
-image: BJMCox.png
+image: BJMCox.jpg
 pronouns: she/her
 affiliation: Max-Planck-Institut für Physik
 bio: I research and implement new methods to sample parameters, and ways to use those methods. I also work on preservable models that are decoupled from any particular backend.

@@ -13,7 +13,26 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/mcmcprogress.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 24 Nov 2026 17:36:38 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 21:21:48 GMT</lastBuildDate>
+  <item>
+    <title>MCMCProgress.jl v0.2.2</title>
+    <link>https://github.com/JuliaBayes/MCMCProgress.jl/releases/tag/v0.2.2</link>
+    <guid isPermaLink="false">github-release:469731356</guid>
+    <pubDate>Fri, 04 Dec 2026 21:21:48 GMT</pubDate>
+    <category>MCMCProgress.jl</category>
+    <description>&lt;p&gt;Progress bars emitted by ProgressLoggingBackend will now be displayed in the terminal. This is because ProgressLoggingBackend now sends logs to TerminalLogger if the default logger doesn&amp;apos;t display progress bars. Merged pull requests: Add…&lt;/p&gt;</description>
+    <content:encoded>&lt;h1&gt;MCMCProgress v0.2.2&lt;/h1&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/compare/v0.2.1...v0.2.2&quot;&gt;Diff since v0.2.1&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Progress bars emitted by &lt;code&gt;ProgressLoggingBackend&lt;/code&gt; will now be displayed in the terminal.&lt;br&gt;
+This is because &lt;code&gt;ProgressLoggingBackend&lt;/code&gt; now sends logs to &lt;code&gt;TerminalLogger&lt;/code&gt; if the default logger doesn&apos;t display progress bars.&lt;/p&gt;
+&lt;h3&gt;&lt;strong&gt;Merged pull requests&lt;/strong&gt;:&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Add JuliaFormatter config, workflow, and then format the repo by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6776238637&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/81&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/81/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/81&quot;&gt;#81&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add live per-chain diagnostics by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6063966096&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/51&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/51/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/51&quot;&gt;#51&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Use more modern test/Project.toml layout by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6786883062&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/82&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/82/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/82&quot;&gt;#82&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add Ext TerminalLoggers and LoggingExtras by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6729677868&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/79&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/79/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/79&quot;&gt;#79&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>MCMCProgress.jl v0.2.0</title>
     <link>https://github.com/JuliaBayes/MCMCProgress.jl/releases/tag/v0.2.0</link>

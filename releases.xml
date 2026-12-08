@@ -13,7 +13,27 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sun, 06 Dec 2026 03:20:20 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 23:07:07 GMT</lastBuildDate>
+  <item>
+    <title>VarNames.jl v0.1.11</title>
+    <link>https://github.com/JuliaBayes/VarNames.jl/releases/tag/v0.1.11</link>
+    <guid isPermaLink="false">github-release:473006241</guid>
+    <pubDate>Mon, 07 Dec 2026 23:07:07 GMT</pubDate>
+    <category>VarNames.jl</category>
+    <description>&lt;p&gt;Fix hashing of equal partial arrays that use different backing types or index styles. Merged pull requests: Format and add pre-commit config (#44) (@penelopeysm) Fix hashing for equal partial arrays (#45) (@BJMCox) Closed issues:…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;VarNames v0.1.11&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/VarNames.jl/compare/v0.1.10...v0.1.11&quot;&gt;Diff since v0.1.10&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Fix hashing of equal partial arrays that use different backing types or index styles.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Format and add pre-commit config (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6831447301&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/VarNames.jl/issues/44&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/VarNames.jl/pull/44/hovercard&quot; href=&quot;https://github.com/JuliaBayes/VarNames.jl/pull/44&quot;&gt;#44&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fix hashing for equal partial arrays (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6844122331&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/VarNames.jl/issues/45&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/VarNames.jl/pull/45/hovercard&quot; href=&quot;https://github.com/JuliaBayes/VarNames.jl/pull/45&quot;&gt;#45&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Closed issues:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;convenience &lt;code&gt;convert(VarName, ::Symbol)&lt;/code&gt; and &lt;code&gt;VarName(::Symbol)&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5075681637&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/VarNames.jl/issues/3&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/VarNames.jl/issues/3/hovercard&quot; href=&quot;https://github.com/JuliaBayes/VarNames.jl/issues/3&quot;&gt;#3&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>WrenCore v0.2.7</title>
     <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.2.7</link>

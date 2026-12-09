@@ -13,7 +13,24 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 07 Dec 2026 23:07:07 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 22:09:01 GMT</lastBuildDate>
+  <item>
+    <title>WrenDists v0.1.6</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenDists-v0.1.6</link>
+    <guid isPermaLink="false">github-release:474398848</guid>
+    <pubDate>Tue, 08 Dec 2026 22:09:01 GMT</pubDate>
+    <category>WrenDists</category>
+    <description>&lt;p&gt;Diff since WrenDists-v0.1.5 Speed up logdensityof for scalar Categorical, which now indexes the probability vector directly instead of scanning every category. (#404, #427) Merged pull requests: Use ParallelTestRunner.jl for WrenDists…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenDists WrenDists-v0.1.6&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenDists-v0.1.5...WrenDists-v0.1.6&quot;&gt;Diff since WrenDists-v0.1.5&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Speed up &lt;code&gt;logdensityof&lt;/code&gt; for scalar &lt;code&gt;Categorical&lt;/code&gt;, which now indexes the probability vector directly instead of scanning every category. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6726725827&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/404&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/issues/404/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/issues/404&quot;&gt;#404&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6838128537&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/427&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/427/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/427&quot;&gt;#427&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Use ParallelTestRunner.jl for WrenDists (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6827792239&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/420&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/420/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/420&quot;&gt;#420&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Index scalar Categorical probabilities directly (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6838128537&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/427&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/427/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/427&quot;&gt;#427&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ambujone/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ambujone&quot;&gt;@ambujone&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Remove docs from shared workspace (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6880662855&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/429&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/429/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/429&quot;&gt;#429&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>VarNames.jl v0.1.11</title>
     <link>https://github.com/JuliaBayes/VarNames.jl/releases/tag/v0.1.11</link>

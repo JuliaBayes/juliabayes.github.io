@@ -85,12 +85,12 @@ So let's instead simulate from the prior using our Wren model directly!
     beta ~ rand(Normal(5, 1))
     age_adult ~ rand(Normal(20, 1))
     sigma ~ rand(Exponential(10))
-	  @track mu = zeros(Float64, length(age))
-		for i in eachindex(height)
-		    effective_age = age[i] <= age_adult ? age[i] : age_adult
-				mu[i] = alpha + beta * effective_age
-				height[i] ~ rand(Normal(mu[i], σ))
-		end
+    @track mu = zeros(Float64, length(age))
+    for i in eachindex(height)
+        effective_age = age[i] <= age_adult ? age[i] : age_adult
+        mu[i] = alpha + beta * effective_age
+        height[i] ~ rand(Normal(mu[i], σ))
+    end
 end
 ```
 

@@ -301,7 +301,7 @@ background-color: null;
 font-style: inherit;">Exponential</span>(<span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>))</span>
-<span id="cb3-6">      <span class="pp" style="color: #AD0000;
+<span id="cb3-6">    <span class="pp" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">@track</span> mu <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -312,7 +312,7 @@ background-color: null;
 font-style: inherit;">Float64</span>, <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">length</span>(age))</span>
-<span id="cb3-7">        <span class="cf" style="color: #003B4F;
+<span id="cb3-7">    <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> i <span class="kw" style="color: #003B4F;
@@ -321,28 +321,28 @@ font-weight: bold;
 font-style: inherit;">in</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">eachindex</span>(height)</span>
-<span id="cb3-8">            effective_age <span class="op" style="color: #5E5E5E;
+<span id="cb3-8">        effective_age <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> age[i] <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">&lt;=</span> age_adult ? age[i] <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> age_adult</span>
-<span id="cb3-9">                mu[i] <span class="op" style="color: #5E5E5E;
+<span id="cb3-9">        mu[i] <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> alpha <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> beta <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> effective_age</span>
-<span id="cb3-10">                height[i] <span class="op" style="color: #5E5E5E;
+<span id="cb3-10">        height[i] <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">rand</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">Normal</span>(mu[i], σ))</span>
-<span id="cb3-11">        <span class="cf" style="color: #003B4F;
+<span id="cb3-11">    <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">end</span></span>

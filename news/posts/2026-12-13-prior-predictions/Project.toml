@@ -1,0 +1,4 @@
+[deps]
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+FlexiChains = "4a37a8b9-6e57-4b92-8664-298d46e639f7"
+Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"

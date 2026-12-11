@@ -1,0 +1,156 @@
+---
+title: "Visualising prior and posterior predictions"
+date: 2026-12-13
+categories: [workflow]
+author: Simon Steiger
+---
+
+The goal of this blog post is to introduce ways to visualise prior and posterior predictions using the [`pushforward`](https://juliabayes.org/FlexiChains.jl/stable/makie/#pf-plots) plotting functions in FlexiChains.
+
+These visualisations are based on Michael Betancourt's [`mcmc_visualization_tools`](https://github.com/betanalpha/mcmc_visualization_tools).
+
+## Prior prediction as data simulation
+
+Prior prediction is often introduced in the context of creating synthetic data sets, so we'll begin our journey here as well.
+
+Indeed, the most vanilla way to simulate from a prior is to simply chain up several sampling statements.
+
+No matter the programming language you're using, this requires you to choose a distribution for each model parameter, as well as picking parameters for the distributions themselves (such as their mean and variance, for example).
+
+By specifying our parameters as draws from a distribution, we encode uncertainty in our simulation; rerunning the steps again will lead to a different result.
+
+To simplify running this function several times, we can wrap all the sampling statements and our linear model into a function:
+
+```julia
+using Wren, Wren.Dists, FlexiChains, CairoMakie
+using FlexiChains.Makie: pushforward_continuous, pushforward_discrete
+
+function simulate_height(age)
+	alpha = rand(Normal(60, 5))
+	beta = rand(Normal(5, 1))
+	age_adult = rand(Normal(20, 1))
+	sigma = rand(Exponential(10))
+
+	mu = zeros(Float64, length(age))
+	height = zeros(Float64, length(age))
+	for i in eachindex(height)
+		effective_age = age[i] <= age_adult ? age[i] : age_adult
+		mu[i] = alpha + beta * effective_age
+		height[i] = rand(Normal(mu[i], σ))
+	end
+
+	return (; mu, height)
+end
+```
+
+As you can see, provided some age values, the function above simulates the body height of the respective imaginary people.
+It does so by combining an intercept `alpha` and a slope coefficient `beta` that's multiplied with each person's age—but only if they're younger than the growth threshold `age_adult`!
+People above that threshold are all simulated to have the same height.
+
+Since the parameters of the simulation above are all drawn from distributions (fittingly called _random variables_), they will be different each time we execute the function, leading to a different parameter configuration and to different predicted `height`s for the same `age`.
+
+I personally like to think of each of these configurations as a potential "world" we could be living in; but for now we are quite unsure, these worlds may differ quite a bit.
+
+With a few lines of plotting code we can visualise the parameter configuration represented by our simulation function:
+
+```julia
+colors = Makie.wong_colors()
+age = 0:80
+
+# Set up a figure and an axis
+fig = Figure()
+ax = Axis(fig[1, 1], xlabel="age (years)", ylabel="height (cm)")
+
+# Simulate from the function 20x and draw a line for each result
+for _ in 1:20
+	mu, _ = simulate_height(age)
+	lines!(age, mu, color=first(colors))
+end
+
+fig
+```
+
+## Prior prediction as... just that!
+
+The above approach is a completely fine way to do a prior predictive simulation, but let's be honest... wouldn't it be much more natural if we could express this directly as prior draws from our model function?
+
+After all, we'd have to repeat almost the same code in the model once again, while also replacing the `=` at the `rand` calls with `~`.
+
+You're not alone if you find duality between simulation and model annoying and unintuitive.
+So let's instead simulate from the prior using our Wren model directly!
+
+```julia
+@wren function height_linear_plateau(age, height)
+    alpha ~ rand(Normal(60, 5))
+    beta ~ rand(Normal(5, 1))
+    age_adult ~ rand(Normal(20, 1))
+    sigma ~ rand(Exponential(10))
+	  @track mu = zeros(Float64, length(age))
+		for i in eachindex(height)
+		    effective_age = age[i] <= age_adult ? age[i] : age_adult
+				mu[i] = alpha + beta * effective_age
+				height[i] ~ rand(Normal(mu[i], σ))
+		end
+end
+```
+
+By writing `@track mu` here, we tell Wren that we want it to record `mu` in the output.
+You can read more about tracked quantities [here](https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/).
+
+```julia
+height_model = height_linear_plateau(age, zeros(length(age)))
+```
+
+Once again, we will draw 20 times from the prior model specified above, and use the parameters from each draw to predict heights for ages 0 to 80, and finally draw those predictions as a line.
+
+```julia
+# Set up figure
+fig = Figure()
+ax = Axis(fig[1, 1], xlabel="age (years)", ylabel="height (cm)")
+
+# Draw 20 times from the prior and plot a line for each draw
+for _ in 1:20
+	prior_draw = tracked_quantities(height_model)
+	lines!(age_sim, prior_draw[@vn(mu)], color=first(colors))
+end
+
+fig
+```
+
+I like the above way of plotting prior predictions because I think it sits at a sweet spot between not hiding the entire prior predictive check behind a single opaque function call while not being too much to type out in a typical workflow.
+
+That being said, there is a second, more concise way to plot a prior prediction over a grid of age values, and it involves `pushforward_continuous` from FlexiChains.
+To use this plotting function, we first need a chain of prior draws, which we can via the `prior` function:
+
+```julia
+chain_height = prior(height_model, 1000, 4; progress=false)
+pushforward_continuous(chain_height, @vn(mu); x_grid=age)
+```
+
+There we go! That was smooth.
+
+Once you feel comfortable with the what's happening behind the scenes, I believe that `pushforward_continuous` offers a very concise prior (and posterior, see below!) predictive workflow for, well, continuous quantities.
+
+## And what about discrete quantities?
+
+TODO Simon: write!
+
+```julia
+@wren function hierarchical_intercept_only(groups, y)
+	n_groups = length(unique(groups))
+	mu ~ Normal(0, 1)
+	tau ~ InverseGamma(3, 2)
+	@iid theta ~ Normal(mu, tau) size=n_groups
+	sigma ~ InverseGamma(3, 2)
+	@batch for i in eachindex(y)
+		y[i] ~ Normal(theta[groups[i]], sigma)
+	end
+end
+```
+
+```julia
+groups = Int.(rand(WrenDists.Categorical(fill(1/20, 20)), 100))
+hierarchical_model = hierarchical_intercept_only(groups, zero.(groups))
+chain_hierarchical = prior(hierarchical_model, 1000, 4; progress=false)
+pushforward_discrete(chain_hierarchical, @vn(theta); vertical=false)
+```

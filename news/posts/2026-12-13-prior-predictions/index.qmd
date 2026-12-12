@@ -143,26 +143,58 @@ There we go! That was smooth.
 
 Once you feel comfortable with the what's happening behind the scenes, I believe that `pushforward_continuous` offers a very concise prior (and posterior, see below!) predictive workflow for, well, continuous quantities.
 
-## And what about discrete quantities?
+This technique works well if our quantity of interest is a continuous variable that we can map onto the x-axis.
+But what about discrete quantities?
 
-TODO ugh still nothing
+## Discrete quantities in a hierarchical model
+
+Hierarchical models are not the only models where visualising discrete quantities is important, but they come with a fun phenomenon called _shrinkage_ that we'll easily be able to observe with `pushforward_discrete`.
+
+In a hierarchical model, there is a coefficient for each grouping unit for which we have repeated measurements (let's assume we measured individuals several times).
+The coefficients for each individual are connected by population parameters `mu` and `tau` in the example below.
+This connection leads to what's called shrinkage.
+Shrinkage shows up as the shrinking towards the population mean of those individuals whose estimates are poorly informed by data.
+
+But I think it's much easier to see this in action than to just read about this and rely on one's imagination.
+Enter a simple hierarchical model with only an intercept for each individual grouping unit:
 
 ```{julia}
-@wren function hierarchical_intercept_only(groups, y)
-	n_groups = length(unique(groups))
-	mu ~ Normal(0, 1)
-	tau ~ InverseGamma(3, 2)
-	@iid theta ~ Normal(mu, tau) size=n_groups
-	sigma ~ InverseGamma(3, 2)
-	@batch for i in eachindex(y)
-		y[i] ~ Normal(theta[groups[i]], sigma)
-	end
+@wren function hierarchical_intercept_only(ind, y)
+    n_ind = length(unique(ind))
+    mu ~ Normal(0, 1)
+    tau ~ InverseGamma(3, 2)
+    @iid theta ~ Normal(mu, tau) size=n_ind
+    sigma ~ InverseGamma(3, 2)
+    @batch for i in eachindex(y)
+        y[i] ~ Normal(theta[ind[i]], sigma)
+    end
 end
 ```
 
+If you'd like to learn more about hierarchical models, you should absolutely have a look at [this case study](https://juliabayes.org/Wren.jl/stable/gallery/bayesian_hierarchical_linear_regression/).
+
+Let's now draw some individuals from a categorical distribution and then show what our model's prior has to say about them:
+
 ```{julia}
-groups = Int.(rand(WrenDists.Categorical(fill(1/20, 20)), 100))
-hierarchical_model = hierarchical_intercept_only(groups, zero.(groups))
+ind = Int.(rand(WrenDists.Categorical(fill(1/20, 20)), 100))
+hierarchical_model = hierarchical_intercept_only(ind, zero.(ind))
 chain_hierarchical = prior(hierarchical_model, 1000, 4; progress=false)
 pushforward_discrete(chain_hierarchical, @vn(theta); vertical=false)
 ```
+
+Where's the shrinkage?
+There's mo shrinkage here yet! 
+How disappointing and uninteresting, huh.
+
+## Posterior visualisation
+
+But do not despair, some simulated data to condition our model on is easy to come by thanks to `parameters`! (it just calls `simulate` under the hood and gives us the parameters directly)
+
+```{julia}
+import Enzyme
+y = simulate(model)[@vn(y)]
+chain_hierarchical_post = nuts(hierarchical_model | (; y), 1000, 4; progress=false)
+pushforward_discrete(chain_hierarchical_post, @vn(theta); vertical=false)
+```
+
+TODO Simon: a small summary describing which individuals were are shrunk most

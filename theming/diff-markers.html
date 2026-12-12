@@ -1,0 +1,17 @@
+<script>
+  (() => {
+    const changes = document.querySelectorAll("main pre.sourceCode.diff > code > span > :is(.st, .va)");
+    for (const change of changes) {
+      const prefix = change.firstChild;
+      const sign = change.classList.contains("va") ? "+" : "-";
+      if (prefix?.nodeType !== Node.TEXT_NODE || !prefix.data.startsWith(sign)) continue;
+
+      // Wrap the source character so copying still yields the original diff.
+      prefix.splitText(1);
+      const marker = document.createElement("span");
+      marker.className = "diff-marker";
+      prefix.before(marker);
+      marker.append(prefix);
+    }
+  })();
+</script>

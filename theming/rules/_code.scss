@@ -5,9 +5,11 @@ a code {
 }
 
 // The output of a code cell sits in a blue-tinted panel, like the author and
-// date on a post. rules/_code-documenter.scss styles the code itself.
+// date on a post. rules/_code-documenter.scss styles the code itself. The
+// bottom margin parts the panel from the prose after it.
 main div.cell-output:has(> pre) {
   margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
   background-color: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
   border: none;
   border-radius: 0.5rem;
@@ -25,8 +27,6 @@ main div.cell-output:has(> pre) {
 // because a scroll area leaves out its own right padding in Firefox, and the
 // last characters would then end in the fade.
 @include media-breakpoint-down(md) {
-  // Quarto lets the output wrapper scroll too, so it takes the margin, or it
-  // would clip the edges of its text block.
   main div.sourceCode,
   main div.cell-output:has(> pre) {
     margin-inline: -1.5rem;
@@ -34,8 +34,10 @@ main div.cell-output:has(> pre) {
     border-radius: 0;
   }
 
+  // Scroll the pre itself so the fade stays fixed at the screen edges.
   main div.sourceCode pre.sourceCode,
-  main div.cell-output > pre {
+  main div.cell-output:has(> pre) > pre {
+    overflow-x: auto;
     padding-inline: 1.5rem 0;
     mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
 
@@ -44,5 +46,33 @@ main div.cell-output:has(> pre) {
       min-width: 100%;
       padding-right: 1.5rem;
     }
+  }
+}
+
+main div.sourceCode pre.sourceCode.diff > code {
+  // Grid lets the line spans touch and ignores Pandoc's separating newlines.
+  display: inline-grid;
+  min-width: 100%;
+
+  // Widen the marker column on every line to keep the source columns aligned.
+  > span {
+    padding-inline-start: 1ch;
+  }
+
+  .diff-marker {
+    display: inline-block;
+    inline-size: 2ch;
+    margin-inline-start: -1ch;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  // Pandoc marks removed lines as strings and added lines as variables.
+  > span:has(> .st) {
+    background-color: mix($julia-red, $accent-card-bg, $diff-tint-strength);
+  }
+
+  > span:has(> .va) {
+    background-color: mix($julia-green, $accent-card-bg, $diff-tint-strength);
   }
 }

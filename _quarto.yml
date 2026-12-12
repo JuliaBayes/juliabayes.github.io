@@ -10,6 +10,7 @@ project:
     - "news/posts/**/*.qmd"
   resources:
     - CNAME
+    - events.ics
     # The font licence asks that it ships with the fonts. Quarto copies the
     # fonts themselves from the url() in theming/rules/_fonts.scss.
     - theming/fonts/LICENSE.txt
@@ -17,6 +18,11 @@ project:
     # src/favicon.jl generates them with favicon.svg.
     - favicon.ico
     - apple-touch-icon.png
+    - rss-icon.png
+    - releases.xml
+    - releases/*.xml
+    - feeds.opml
+    - package-feeds.opml
 
 website:
   title: "JuliaBayes"
@@ -37,6 +43,9 @@ website:
       Code: [MIT](https://github.com/JuliaBayes/juliabayes.github.io/blob/main/LICENSE).
   navbar:
     logo: favicon.svg
+    # The links fit in one row down to the md breakpoint. rules/_navbar.scss
+    # and rules/_feeds.scss use the same breakpoint.
+    collapse-below: md
     # Quarto puts the logo in a link of its own, so it needs a name.
     logo-alt: "JuliaBayes home"
     left:
@@ -51,9 +60,19 @@ website:
       - icon: github
         href: https://github.com/JuliaBayes
         text: GitHub
+      # webcal:// asks the calendar app to subscribe, not to import a copy.
+      - icon: calendar3
+        href: webcal://juliabayes.org/events.ics
+        text: Community calendar
       - icon: rss
-        href: news/index.xml
-        text: RSS feed
+        text: RSS feeds
+        menu:
+          - text: Package releases
+            href: releases.xml
+          - text: Blog and news
+            href: news/index.xml
+          - text: All feeds (OPML)
+            href: feeds.opml
 
 format:
   html:
@@ -65,6 +84,7 @@ format:
     # The first visit follows the visitor's system setting. The toggle still
     # overrides it.
     respect-user-color-scheme: true
+    include-in-header: theming/release-feed.html
     include-before-body: theming/skip-link.html
     include-after-body:
       - theming/keyboard.html
@@ -72,6 +92,8 @@ format:
       - theming/search-shortcut.html
       - theming/category-links.html
       - theming/hover.html
+      - theming/feed-menu.html
+      - theming/diff-markers.html
 
 # Render Julia code locally and commit the results in _freeze/, so that CI
 # doesn't need to run any Julia.

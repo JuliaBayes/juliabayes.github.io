@@ -1,0 +1,434 @@
+---
+title: "Announcing Wren.jl"
+date: 2026-12-01
+categories: [packages]
+author: Penelope Yong
+---
+
+We are very excited to announce [Wren.jl](https://juliabayes.org/Wren.jl), a new library for probabilistic programming in Julia.
+
+If you're not familiar with probabilistic programming in general, the Wren docs contain [a thorough introduction to the underlying concepts](https://juliabayes.org/Wren.jl/stable/tutorials/beginner/), which you can read before coming back to this!
+
+On the surface, Wren's syntax looks and feels similar to typical PPLs.
+Much of the underlying machinery has come directly from ideas which my colleagues and I came up with for the [Turing.jl ecosystem](https://turinglang.org).
+However, many of its components have been (re)built with the aim of improving performance, including AD via [Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl), and potential acceleration on GPUs via [Reactant.jl](https://github.com/EnzymeAD/Reactant.jl).
+Wren also utilises a two-stage compilation process, heavily inspired by [Tilde.jl](https://github.com/cscherrer/Tilde.jl), that enables some level of introspection and static analysis of models.
+
+Some of this might understandably feel a little opaque.
+So, let's walk through a fairly simple model, expanding on it as we go along in order to introduce some of the new functionality that Wren provides.
+
+## Setup
+
+We're going to write a Bayesian multinomial regression model for classifying the MNIST digits dataset.
+
+Let's set up our data first:
+
+::: {.callout-note collapse="true"}
+
+## A note about the MLDatasets version
+
+As of the time of writing of this post, due to [various compatibility conflicts involving JSON3.jl](https://github.com/quinnj/JSON3.jl/issues/330), the newest versions of MLDatasets and Reactant cannot be loaded together.
+This should hopefully be fixed soon, and we will update the blog post when this happens.
+However, in the meantime, this post uses [a temporary fork of MLDatasets](https://github.com/penelopeysm/MLDatasets.jl) to circumvent this.
+If you are trying to run this code you should also use this fork.
+
+:::
+
+```{julia}
+using MLDatasets: MNIST
+using LinearAlgebra: svd
+
+X, y = let
+  data = MNIST(split=:train)
+
+  # N x 784 matrix of pixel values in [0, 1], one row per image
+  X_full = Matrix(Float64.(reshape(data.features, 28 * 28, :))')
+  # Reduce each image to its first 40 principal components
+  D = 40
+  Xc = X_full .- sum(X_full; dims=1) ./ size(X_full, 1)
+  X = Xc * svd(Xc).V[:, 1:D]
+
+  # Convert labels from 0-9 to 1-10 for 1-based indexing in Julia
+  y = data.targets .+ 1
+
+  X, y
+end
+
+size(X), size(y)
+```
+
+We can define our model in Wren with a function wrapped in the `@wren` macro.
+Random variables are written with `~`, like most other PPLs.
+In multinomial regression, we need to have a 'reference' category against which the other categories are compared, whose logits (i.e. unnormalised log-probabilities) are set to zero.
+For this example, we use the digit '0' as the reference category.
+
+```{julia}
+using Wren, Wren.Dists
+using LogExpFunctions: softmax
+
+@wren function mnist_naive(X, y, C)
+    N, D = size(X)
+    @iid W ~ Normal() size=(C-1, D)  # Weights
+    @iid b ~ Normal() size=(C-1)     # Biases
+    nonref_logits = W * X' .+ b                      # (C-1) x N
+    ref_logits = zeros(eltype(nonref_logits), 1, N)  #     1 x N
+    logits = vcat(ref_logits, nonref_logits)         #     C x N
+    probabilities = softmax(logits; dims=1)
+    for i in 1:N
+        y[i] ~ Categorical(probabilities[:, i])
+    end
+end
+```
+
+We can now instantiate the model with our data.
+Note that (unlike in Turing.jl) passing `y` as an argument to `mnist_naive` alone does not make it an observation; it merely makes the values available to the model.
+So, we need to additionally condition the model on `y` using the `|` operator.
+Conditioning means that any `y... ~ dist` is treated as an observation in the model.
+
+```{julia}
+model_naive = mnist_naive(X, y, 10) | (; y = y)
+```
+
+We can draw from the prior of the model using `simulate`:
+
+```{julia}
+simulate(model_naive)
+```
+
+This returns a set of the parameters `W` and `b`, together with their associated log-probabilities; precisely the information we need to start performing inference.
+For example, we can feed this model to NUTS, using Enzyme.jl to calculate the necessary gradients of the log-density with respect to the parameters:
+
+```julia
+import Enzyme
+
+nuts(model_naive, 1000, 4)
+```
+
+Wren returns [a `FlexiChain`](https://github.com/JuliaBayes/FlexiChains.jl) from its sampling routines, which has many useful tools for analysis and visualisation of the resulting data.
+Unfortunately, running this will almost certainly take a long time, if only because the model is very large!
+(We've omitted this output from the post because of this.)
+Of course, the question is then how can we make this faster!
+
+To illustrate the changes in performance, we'll use Wren's benchmarking tools to help us measure the performance of our model.
+
+```{julia}
+import Enzyme
+bench_naive = @bmodel model_naive DEFAULT_AD
+```
+
+Wren's `DEFAULT_AD` is reverse-mode Enzyme, but you can also specify any AD backend you like as Wren uses [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) under the hood.
+For example, to use [Mooncake.jl](https://github.com/chalk-lab/Mooncake.jl):
+
+```{julia}
+import Mooncake
+@bmodel model_naive AutoMooncake()
+```
+
+Anyway, for NUTS we are most interested in the `lp_and_grad` field, which tells us the minimum time taken to evaluate the log-density and its gradient.
+One can profile this further, but it shouldn't be a huge spoiler if I tell you that the bulk of the time is spent on the likelihood evaluation, because of the large dataset!
+
+## Handwritten likelihood
+
+Traditionally, when faced with performance issues, one of the biggest tools that people reach for is to directly write out a mathematical expression for the likelihood, in the hope of stripping away the overhead of the PPL machinery.
+In particular, we might want to write a vectorised version of the likelihood so that we don't loop over slices of `probabilities` one at a time.
+
+In Wren, we can do that with the `@addloglikelihood` macro:
+
+```diff
+ @wren function mnist_manual(X, y, C)
+     # The rest of the model is unchanged from `mnist_naive`.
+-    for i in 1:N
+-        y[i] ~ Categorical(probabilities[:, i])
+-    end
++    @addloglikelihood sum(log, probabilities[y .+ C .* (0:(N-1))])
+ end
+```
+
+```{julia}
+#| echo: false
+@wren function mnist_manual(X, y, C)
+    N, D = size(X)
+    @iid W ~ Normal() size=(C-1, D)
+    @iid b ~ Normal() size=(C-1)
+    nonref_logits = W * X' .+ b
+    ref_logits = zeros(eltype(nonref_logits), 1, N)
+    logits = vcat(ref_logits, nonref_logits)
+    probabilities = softmax(logits; dims=1)
+    @addloglikelihood sum(log, probabilities[y .+ C .* (0:(N-1))])
+end
+
+model_manual = mnist_manual(X, y, 10) | (; y = y)
+@bmodel model_manual DEFAULT_AD
+```
+
+We can see here that there is a small decrease in the time required for the gradient.
+Furthermore, the number of allocations has also decreased substantially.
+This in turn means that the garbage collector has less work to do, and reduces the spikiness in the time taken to evaluate the log-density and its gradient.
+
+This is all very good.
+Indeed, with modern LLMs it is quite easy to write such likelihoods out.
+*However*, in the process of doing this optimisation, we have also made the model less readable.
+It's hard to see at a glance that this is indeed a multinomial regression model; imagine doing a presentation and having to show this to an audience.
+This rather defeats the purpose of using a PPL in the first place: if you wanted to just write a bare mathematical expression, you could have done that in a single function without needing the abstraction of a PPL!
+
+## Using `@batch`
+
+This is where one of Wren's features comes in: the `@batch` macro.
+We can simply annotate our original `for` loop with the macro, and Wren will attempt to vectorise the likelihood evaluation:
+
+```diff
+ @wren function mnist_batch(X, y, C)
+     # The rest of the model is unchanged from `mnist_naive`.
+-    for i in 1:N
++    @batch for i in 1:N
+         y[i] ~ Categorical(probabilities[:, i])
+     end
+ end
+```
+
+```{julia}
+#| echo: false
+@wren function mnist_batch(X, y, C)
+    N, D = size(X)
+    @iid W ~ Normal() size=(C-1, D)
+    @iid b ~ Normal() size=(C-1)
+    nonref_logits = W * X' .+ b
+    ref_logits = zeros(eltype(nonref_logits), 1, N)
+    logits = vcat(ref_logits, nonref_logits)
+    probabilities = softmax(logits; dims=1)
+    @batch for i in 1:N
+        y[i] ~ Categorical(probabilities[:, i])
+    end
+end
+model_batch = mnist_batch(X, y, 10) | (; y = y)
+bench_batch = @bmodel model_batch DEFAULT_AD
+```
+
+We see that this allows us to gain the same performance benefits as when we handwrote our likelihood, with no loss in readability!
+
+In this case, the only gains really come from avoiding materialising intermediate arrays along with vectorisation.
+However, the `@batch` macro can also be used to automatically avoid redundant calculations.
+For example, if we instead had observations of the form `y[i] ~ Normal(mu[i], sigma)`, the `log(sigma)` term can be calculated once and reused for all `i`, instead of being recomputed once per observation.
+`@batch` _also_ does such optimisations automatically for you.
+
+## Further acceleration with Reactant
+
+```{julia}
+#| include: false
+batch_gain_pct = round(Int, 100 * (1 - bench_batch.lp_and_grad_bench.time / bench_naive.lp_and_grad_bench.time))
+batch_grad_ms = round(bench_batch.lp_and_grad_bench.time * 1e3; digits=2)
+```
+
+Now, the small performance gain of ca. `{julia} batch_gain_pct`% above may seem slightly underwhelming.
+In fact, this is mainly because the bulk of the model's work is in the large matrix multiplication `W * X'`;
+optimising the likelihood does not help us escape that bottleneck.
+
+This is where [Reactant.jl](https://github.com/EnzymeAD/Reactant.jl) comes in!
+Reactant is a very powerful tool that takes a Julia function and generates highly optimised machine code which can be run on CPUs, GPUs, or TPUs.
+Wren provides a high-level interface to Reactant, so that you can use it without worrying too much about the details.
+On top of that, Wren's own distributions (in the `Wren.Dists` submodule) are tested for compatibility with Reactant; this was a specific design goal because Distributions.jl is very much *in*compatible with Reactant.
+
+To run a Wren model with Reactant, we just pass the `AutoReactant` AD type;
+this must itself wrap an Enzyme AD type, which controls whether the gradient is calculated using forward- or reverse-mode AD within Reactant.
+
+::: {.callout-note}
+
+## Making models compatible with Reactant
+
+Although Reactant is very impressive and is being actively improved on a daily basis, there are still a number of cases where Reactant either struggles to compile the model or produces code that is suboptimal.
+Much care has been put into Wren's distributions to try to avoid these, but since Wren models may contain arbitrary user-defined code, Wren cannot make that work with Reactant automatically.
+Therefore you (or your LLM) should still be prepared to do some debugging to use Reactant effectively.
+For example, in the model above, passing `eltype(nonref_logits)` to `zeros` avoids triggering [a scalar-indexing error](https://github.com/EnzymeAD/Reactant.jl/issues/3852).
+
+:::
+
+We'll now time our `@batch` model with Reactant.
+This blog post was rendered on a MacBook Pro, and Reactant is currently unable to work with Apple GPUs, so the following benchmark is actually being run on the CPU.
+
+```{julia}
+import Reactant
+
+Reactant.devices()
+```
+
+```{julia}
+bench_reactant = @bmodel model_batch AutoReactant(DEFAULT_AD)
+```
+
+```{julia}
+#| include: false
+reactant_speedup = round(bench_batch.lp_and_grad_bench.time / bench_reactant.lp_and_grad_bench.time; digits=1)
+```
+
+We see here that the time for a gradient evaluation has dropped by `{julia} reactant_speedup`x, which is a *massive* improvement.
+However, we can do even better!
+I separately took the above model and ran it on an NVIDIA A100 GPU.
+The results here are hardcoded because they're on a different system:
+
+```julia
+julia> Reactant.devices()
+1-element Vector{Reactant.XLA.PJRT.Device}:
+ Reactant.XLA.PJRT.Device(Ptr{Nothing}(0x00000000294ff570), "CUDA:0 NVIDIA A100-SXM4-40GB")
+
+julia> @bmodel model_batch AutoReactant(DEFAULT_AD)
+BenchmarkResult
+  ├ model       : mnist_batch
+  ├ backend     : ADTypes.AutoReactant(mode=AutoEnzyme(mode=ReverseMode{false, false, false, FFIABI, false, false}()))
+  ├ n_params    : 369
+  ├ lp          : 379.749 μs (21 allocs: 576 bytes)
+  ├ lp_and_grad : 686.908 μs (28 allocs: 3.680 KiB)
+  └ grad / lp   : 1.809
+```
+
+```{julia}
+#| include: false
+gpu_lp_and_grad_time = 686.908e-6
+gpu_speedup = round(bench_reactant.lp_and_grad_bench.time / gpu_lp_and_grad_time; digits=1)
+```
+
+which is a further `{julia} gpu_speedup`x improvement, for very little effort on our part.
+
+We've only been demonstrating single evaluations of the model's log-density and gradient here.
+In fact, each of these evaluations includes transferring the model parameters to the GPU, and transferring the results back to the CPU, which adds some non-trivial overhead.
+In particular, this overhead can actually make small models much slower.
+
+However, in theory, it should eventually also be possible to use Reactant to accelerate the entire NUTS sampling process so as to (almost) entirely cut out this overhead.
+While we are not yet at that stage, this is a very exciting prospect for the future!
+
+## Static model analysis
+
+While much of the post so far has focused on performance, another thing that I mentioned at the very beginning was Wren's two-stage compilation process.
+To be precise, Wren first takes the model that you write and generates an intermediate representation: for example, `x ~ dist` is lowered to a struct that is conceptually like `Sample(:x, :dist)`.
+The model itself stores this information and uses it to generate the actual evaluation function which contains calls to `rand` or `logdensityof`.
+
+This is a very powerful feature, as it allows Wren to have full knowledge of the model structure.
+For example, in principle, this could be used to perform optimisations by simplifying the computation graph, which looks something like this:
+
+```{mermaid}
+flowchart LR
+    X[/"X"/] --> N["N, D"]
+    C[/"C"/] --> W
+    C --> b
+    N --> W(["W"])
+    N --> b(["b"])
+    W --> nonref["nonref_logits"]
+    b --> nonref
+    X --> nonref
+    N --> ref["ref_logits"]
+    nonref --> logits["logits"]
+    ref --> logits
+    logits --> probs["probabilities"]
+    probs --> y(["y"])
+```
+
+Wren doesn't yet have the ability to do such optimisations (implementing this is very non-trivial!), but we can showcase a simpler version of this in the context of *derived quantities*.
+Derived quantities are not themselves model parameters, but are instead some other value that we might be interested in tracking as part of our probabilistic model.
+For example, we might be interested in calculating the accuracy of our predictions on the training data, i.e., the proportion of data points for which the largest probability matches the observed label:
+
+```julia
+accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
+```
+
+Now, we definitely don't want to calculate `accuracy` when evaluating gradients, as it isn't necessary for the computation.
+If we were to naively write this as part of the model, it would, however, often be computed during the gradient evaluation.
+
+::: {.callout-note collapse="true"}
+
+## Can't Julia optimise this away?
+
+Julia's compiler can sometimes eliminate unused code if the computation can be [proven to have no effects](https://docs.julialang.org/en/v1/base/base/#Base.@assume_effects), but this is often not guaranteed (as we will shortly see).
+In particular, if the computation has any chance of throwing an error, Julia will not remove it, since that can cause the error to no longer be thrown.
+
+:::
+
+```diff
+ @wren function mnist_batch_derived(X, y, C)
+     # The rest of the model is unchanged from `mnist_batch`.
+     @batch for i in 1:N
+         y[i] ~ Categorical(probabilities[:, i])
+     end
++    accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
+ end
+```
+
+We'll go back to benchmarking this with plain Enzyme (so the gradient benchmark we're comparing against is `mnist_batch`'s `{julia} batch_grad_ms` ms):
+
+```{julia}
+#| echo: false
+@wren function mnist_batch_derived(X, y, C)
+    N, D = size(X)
+    @iid W ~ Normal() size=(C-1, D)
+    @iid b ~ Normal() size=(C-1)
+    nonref_logits = W * X' .+ b
+    ref_logits = zeros(eltype(nonref_logits), 1, N)
+    logits = vcat(ref_logits, nonref_logits)
+    probabilities = softmax(logits; dims=1)
+    @batch for i in 1:N
+        y[i] ~ Categorical(probabilities[:, i])
+    end
+    accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
+end
+model_batch_derived = mnist_batch_derived(X, y, 10) | (; y = y)
+bench_batch_derived = @bmodel model_batch_derived DEFAULT_AD
+```
+
+```{julia}
+#| include: false
+derived_slowdown_pct = round(Int, 100 * (bench_batch_derived.lp_and_grad_bench.time / bench_batch.lp_and_grad_bench.time - 1))
+```
+
+This `{julia} derived_slowdown_pct`% slowdown is very unfortunate, and classically means that you would have to write two models, one for inference and one for postprocessing.
+
+In Wren, you can label such quantities with the `@track` macro.
+This tells Wren to elide these computations unless they are either (1) explicitly requested, or (2) actually needed for the model evaluation (for example, if it's an intermediate calculation).
+
+When performing inference with `nuts`, the `@track`-ed quantity will be included as part of the resulting chain.
+This is because at the end of each iteration we rerun the model a single time, during which we calculate these derived quantities and store them in the chain.
+However, during log-density and gradient evaluations, tracked quantities are omitted by default, meaning that inference is not slowed down by unnecessary calculations.
+We can see that the gradient time is now back to its normal value:
+
+```diff
+ @wren function mnist_batch_tracked(X, y, C)
+     # The rest of the model is unchanged from `mnist_batch`.
+     @batch for i in 1:N
+         y[i] ~ Categorical(probabilities[:, i])
+     end
++    @track accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
+ end
+``` 
+
+```{julia}
+#| echo: false
+@wren function mnist_batch_tracked(X, y, C)
+    N, D = size(X)
+    @iid W ~ Normal() size=(C-1, D)
+    @iid b ~ Normal() size=(C-1)
+    nonref_logits = W * X' .+ b
+    ref_logits = zeros(eltype(nonref_logits), 1, N)
+    logits = vcat(ref_logits, nonref_logits)
+    probabilities = softmax(logits; dims=1)
+    @batch for i in 1:N
+        y[i] ~ Categorical(probabilities[:, i])
+    end
+    @track accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N
+end
+model_batch_tracked = mnist_batch_tracked(X, y, 10) | (; y = y)
+bench_batch_tracked = @bmodel model_batch_tracked DEFAULT_AD
+```
+
+Wren can do this because it can tell that the symbol `accuracy` is not used elsewhere in the model, meaning that if it's not explicitly requested, it can be elided.
+This allows you to have just a single model which can be used for both inference and postprocessing, without any compromise in performance!
+
+## Conclusion
+
+It's worth emphasising that Wren is still very much a fledgling project.
+There are many features that are still missing, and in particular we have not done many tests on GPUs yet.
+This means that there is still a great deal of room for improvement, which we are acutely aware of.
+The best way to help us improve Wren is to try it out, report issues, let us know what's still missing, and perhaps even contribute to the project!
+
+Nevertheless, it should be obvious from this post that there is already a lot of functionality that is very usable.
+On top of that, we've put a lot of effort into [writing documentation](https://juliabayes.org/Wren.jl) for users.
+That's why we think it deserves to be made public!
+We're very excited to both see where Wren goes in terms of future technical development, and also to develop it into a welcoming and inclusive community project.
+
+Why not start by [writing your very own model in Wren](https://juliabayes.org/Wren.jl/stable/tutorials/defining_models/)?

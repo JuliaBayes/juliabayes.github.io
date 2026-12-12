@@ -5,9 +5,21 @@ categories: [workflow]
 author: Simon Steiger
 ---
 
-The goal of this blog post is to introduce ways to visualise prior and posterior predictions using the [`pushforward`](https://juliabayes.org/FlexiChains.jl/stable/makie/#pf-plots) plotting functions in FlexiChains.
+This blog post introduces ways to visualise prior and posterior predictions using FlexiChains.
 
 These visualisations are based on Michael Betancourt's [`mcmc_visualization_tools`](https://github.com/betanalpha/mcmc_visualization_tools).
+
+::: {.callout-note}
+
+## Visualising priors helps specifying them
+
+Setting priors can appear difficult (in a minority of situations it actually _is_ difficult), but the purpose of this post isn't to tell you how to choose priors.
+
+Instead, the goal here is to teach you how to visualise your priors easily, with the hope that this will make prior specification feel more tangible and approachable.
+
+:::
+
+The example below builds on [homework assignment A03](https://github.com/rmcelreath/stat_rethinking_2026/blob/main/homework/homework_A03.pdf) of Richard McElreath's Statistical Rethinking video lectures.
 
 ## Prior prediction as data simulation
 
@@ -21,7 +33,7 @@ By specifying our parameters as draws from a distribution, we encode uncertainty
 
 To simplify running this function several times, we can wrap all the sampling statements and our linear model into a function:
 
-```julia
+```{julia}
 using Wren, Wren.Dists, FlexiChains, CairoMakie
 using FlexiChains.Makie: pushforward_continuous, pushforward_discrete
 
@@ -53,7 +65,7 @@ I personally like to think of each of these configurations as a potential "world
 
 With a few lines of plotting code we can visualise the parameter configuration represented by our simulation function:
 
-```julia
+```{julia}
 colors = Makie.wong_colors()
 age = 0:80
 
@@ -79,7 +91,7 @@ After all, we'd have to repeat almost the same code in the model once again, whi
 You're not alone if you find duality between simulation and model annoying and unintuitive.
 So let's instead simulate from the prior using our Wren model directly!
 
-```julia
+```{julia}
 @wren function height_linear_plateau(age, height)
     alpha ~ rand(Normal(60, 5))
     beta ~ rand(Normal(5, 1))
@@ -103,7 +115,7 @@ height_model = height_linear_plateau(age, zeros(length(age)))
 
 Once again, we will draw 20 times from the prior model specified above, and use the parameters from each draw to predict heights for ages 0 to 80, and finally draw those predictions as a line.
 
-```julia
+```{julia}
 # Set up figure
 fig = Figure()
 ax = Axis(fig[1, 1], xlabel="age (years)", ylabel="height (cm)")
@@ -122,7 +134,7 @@ I like the above way of plotting prior predictions because I think it sits at a 
 That being said, there is a second, more concise way to plot a prior prediction over a grid of age values, and it involves `pushforward_continuous` from FlexiChains.
 To use this plotting function, we first need a chain of prior draws, which we can via the `prior` function:
 
-```julia
+```{julia}
 chain_height = prior(height_model, 1000, 4; progress=false)
 pushforward_continuous(chain_height, @vn(mu); x_grid=age)
 ```
@@ -133,7 +145,7 @@ Once you feel comfortable with the what's happening behind the scenes, I believe
 
 ## And what about discrete quantities?
 
-TODO Simon: write!
+TODO ugh still nothing
 
 ```julia
 @wren function hierarchical_intercept_only(groups, y)

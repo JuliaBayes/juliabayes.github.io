@@ -48,7 +48,7 @@ function simulate_height(age)
 	for i in eachindex(height)
 		effective_age = age[i] <= age_adult ? age[i] : age_adult
 		mu[i] = alpha + beta * effective_age
-		height[i] = rand(Normal(mu[i], σ))
+		height[i] = rand(Normal(mu[i], sigma))
 	end
 
 	return (; mu, height)
@@ -93,15 +93,15 @@ So let's instead simulate from the prior using our Wren model directly!
 
 ```{julia}
 @wren function height_linear_plateau(age, height)
-    alpha ~ rand(Normal(60, 5))
-    beta ~ rand(Normal(5, 1))
-    age_adult ~ rand(Normal(20, 1))
-    sigma ~ rand(Exponential(10))
+    alpha ~ Normal(60, 5)
+    beta ~ Normal(5, 1)
+    age_adult ~ Normal(20, 1)
+    sigma ~ Exponential(10)
     @track mu = zeros(Float64, length(age))
     for i in eachindex(height)
         effective_age = age[i] <= age_adult ? age[i] : age_adult
         mu[i] = alpha + beta * effective_age
-        height[i] ~ rand(Normal(mu[i], σ))
+        height[i] ~ Normal(mu[i], sigma)
     end
 end
 ```
@@ -109,7 +109,7 @@ end
 By writing `@track mu` here, we tell Wren that we want it to record `mu` in the output.
 You can read more about tracked quantities [here](https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/).
 
-```julia
+```{julia}
 height_model = height_linear_plateau(age, zeros(length(age)))
 ```
 
@@ -123,7 +123,7 @@ ax = Axis(fig[1, 1], xlabel="age (years)", ylabel="height (cm)")
 # Draw 20 times from the prior and plot a line for each draw
 for _ in 1:20
 	prior_draw = tracked_quantities(height_model)
-	lines!(age_sim, prior_draw[@vn(mu)], color=first(colors))
+	lines!(age, prior_draw[@vn(mu)], color=first(colors))
 end
 
 fig
@@ -147,7 +147,7 @@ Once you feel comfortable with the what's happening behind the scenes, I believe
 
 TODO ugh still nothing
 
-```julia
+```{julia}
 @wren function hierarchical_intercept_only(groups, y)
 	n_groups = length(unique(groups))
 	mu ~ Normal(0, 1)
@@ -160,7 +160,7 @@ TODO ugh still nothing
 end
 ```
 
-```julia
+```{julia}
 groups = Int.(rand(WrenDists.Categorical(fill(1/20, 20)), 100))
 hierarchical_model = hierarchical_intercept_only(groups, zero.(groups))
 chain_hierarchical = prior(hierarchical_model, 1000, 4; progress=false)

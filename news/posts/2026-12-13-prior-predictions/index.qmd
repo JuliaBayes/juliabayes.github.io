@@ -192,7 +192,7 @@ But do not despair, some simulated data to condition our model on is easy to com
 
 ```{julia}
 import Enzyme
-y = simulate(model)[@vn(y)]
+y = parameters(hierarchical_model)[@vn(y)]
 chain_hierarchical_post = nuts(hierarchical_model | (; y), 1000, 4; progress=false)
 pushforward_discrete(chain_hierarchical_post, @vn(theta); vertical=false)
 ```

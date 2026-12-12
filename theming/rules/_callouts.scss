@@ -1,0 +1,153 @@
+// The icons are the bold style of Phosphor Icons 2.1.1, under the MIT License
+// (see theming/icons/LICENSE.txt). Like the fonts, they are served from this
+// site, and Quarto copies them next to the compiled stylesheet.
+$callout-styles: (
+  note: ($julia-blue, "info"),
+  tip: ($julia-green, "lightbulb"),
+  important: ($julia-red, "megaphone-simple"),
+  warning: ($okabe-ito-orange, "warning"),
+  caution: ($julia-purple, "warning-octagon"),
+);
+
+@mixin callout-icon($file) {
+  mask: url("theming/icons/#{$file}-bold.svg") center / contain no-repeat;
+}
+
+// A callout has the structure of a landing card: the title sits on the card,
+// and the text in a tinted panel. Quarto's own callout rules chain up to five
+// classes, and the ID outranks them.
+#quarto-content .callout {
+  margin-inline: 0;
+  padding: 0.75rem 1rem;
+  background-color: $accent-card-bg;
+  border: $accent-border-width solid var(--accent-color);
+  border-radius: $accent-button-border-radius;
+
+  > .callout-header {
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    font-size: inherit;
+    font-weight: 700;
+    opacity: 1;
+  }
+
+  .callout-title-container {
+    margin: 0;
+  }
+
+  .callout-icon-container {
+    display: flex;
+    padding: 0 0.5rem 0 0;
+  }
+
+  &.no-icon .callout-icon-container {
+    display: none;
+  }
+
+  .callout-btn-toggle {
+    display: flex !important;
+    padding: 0 0 0 0.5rem !important;
+  }
+
+  .callout-icon,
+  .callout-toggle {
+    display: flex;
+  }
+
+  .callout-icon::before,
+  .callout-toggle::before {
+    margin: 0;
+    background-image: none;
+  }
+
+  .callout-icon::before {
+    width: 1.2rem;
+    height: 1.2rem;
+    background-color: var(--accent-color);
+  }
+
+  .callout-toggle::before {
+    @include callout-icon("caret-down");
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+  }
+
+  // Forced colours would otherwise paint the masks in the page background.
+  @media (forced-colors: active) {
+    .callout-icon::before,
+    .callout-toggle::before {
+      background-color: CanvasText;
+    }
+  }
+
+  .callout-body {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  // The panel of a callout without a title is a flex item beside the icon,
+  // and `min-width` lets it shrink below the width of its code.
+  .callout-body-container {
+    min-width: 0;
+    padding: 0.7rem 0.8rem;
+    border-radius: 0.5rem;
+    background-color: var(--accent-panel-bg);
+
+    > :first-child {
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    > :last-child,
+    > div:not(.sourceCode, .cell-output) > :last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  &.callout-titled .callout-body-container {
+    margin: 0.6rem 0 0.25rem;
+  }
+
+  &.callout-empty-content .callout-body-container {
+    display: none;
+  }
+
+  // Keeps the panel's margins inside the collapsible element, so that
+  // Bootstrap animates to the full height.
+  .callout-collapse.show {
+    display: flow-root;
+  }
+
+  // Code runs to the screen edges on phones, but not out of a callout.
+  div.sourceCode,
+  div.cell-output:has(> pre) {
+    margin-inline: 0;
+    border-radius: 0.5rem;
+  }
+
+  div.sourceCode {
+    border-inline: $accent-pill-border-width solid var(--bs-border-color);
+  }
+
+  :is(p, li, dd, td, th) code {
+    background-color: transparent;
+  }
+}
+
+@each $type, $style in $callout-styles {
+  $color: nth($style, 1);
+
+  #quarto-content .callout-#{$type} {
+    --accent-color: #{$color};
+    --accent-panel-bg: #{mix($color, $accent-card-bg, percentage($package-tint-strength))};
+
+    .callout-icon::before {
+      @include callout-icon(nth($style, 2));
+    }
+  }
+}

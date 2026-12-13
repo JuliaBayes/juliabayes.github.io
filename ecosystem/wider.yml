@@ -1,0 +1,10 @@
+# Packages outside JuliaBayes, listed under "Wider ecosystem". Fields match
+# packages.yml, plus `wider: true` and the package's `repository` URL.
+- title: NeuralEstimators.jl
+  wider: true
+  path: https://msainsburydale.github.io/NeuralEstimators.jl/dev/
+  repository: https://github.com/msainsburydale/NeuralEstimators.jl
+  description: Fast simulation-based inference with neural networks, for models whose likelihoods are intractable.
+  task: Sampling
+  order: 2
+  status: registered

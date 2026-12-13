@@ -1,6 +1,7 @@
 <%
-// The listing reads packages.yml and the team entries in about/people/.
-// Package entries carry a `task`; team entries carry a `name`.
+// The listing reads packages.yml, wider.yml and the team entries in
+// about/people/. Package entries carry a `task`, and those from wider.yml also
+// carry `wider: true`; team entries carry a `name`.
 const statuses = ["unregistered", "registered", "stable"];
 const capitalise = (word) => word.charAt(0).toUpperCase() + word.slice(1);
 
@@ -34,20 +35,29 @@ const maintainersHtml = (maintainers, pkg) => {
 };
 
 for (const pkg of packages) {
-  if (!releases.has(pkg.title)) {
+  if (pkg.wider && !pkg.repository) {
+    throw new Error(`${pkg.title} in ecosystem/wider.yml needs a repository URL`);
+  }
+  if (!pkg.wider && !releases.has(pkg.title)) {
     throw new Error(`Add ${pkg.title} to ecosystem/releases.yml and run node src/package-releases.mjs`);
   }
   if (!statuses.includes(pkg.status)) {
     throw new Error(
-      `${pkg.title} in ecosystem/packages.yml has status "${pkg.status}"; ` +
-      `expected one of: ${statuses.join(", ")}`
+      `${pkg.title} has status "${pkg.status}"; expected one of: ${statuses.join(", ")}`
     );
   }
 }
 
+// Wider-ecosystem packages have no release snapshot or feed.
+const linksOf = (pkg) => pkg.wider ? { repository: pkg.repository } : releases.get(pkg.title);
+
 const byOrderThenTitle = (a, b) =>
   a.order - b.order || a.title.localeCompare(b.title);
 const tasks = [...new Set(packages.sort(byOrderThenTitle).map((pkg) => pkg.task))];
+const sections = [
+  { packages: packages.filter((pkg) => !pkg.wider) },
+  { packages: packages.filter((pkg) => pkg.wider), heading: "Wider ecosystem" },
+].filter((section) => section.packages.length > 0);
 %>
 
 ```{=html}
@@ -91,16 +101,21 @@ const tasks = [...new Set(packages.sort(byOrderThenTitle).map((pkg) => pkg.task)
 <p id="package-empty" hidden>No packages match. Try another name or task.</p>
 ```
 
+<% for (const section of sections) { %>
 ::: {.ecosystem-list}
 
-<% for (const task of tasks) { %>
+<% if (section.heading) { %>
+## <%= section.heading %> {.ecosystem-list-heading .unnumbered .unlisted}
+<% } %>
+
+<% for (const task of tasks.filter((t) => section.packages.some((p) => p.task === t))) { %>
 ::: {.ecosystem-card .accent-card .accent-blue data-task="<%= task %>"}
 
 ## <%= task %> {.unnumbered .unlisted}
 
-<% for (const pkg of packages.filter((p) => p.task === task)) { %>
+<% for (const pkg of section.packages.filter((p) => p.task === task)) { %>
 <% const maintainers = maintainersOf(pkg); %>
-<% const { repository, release, feed } = releases.get(pkg.title); %>
+<% const { repository, release, feed } = linksOf(pkg); %>
 ::: {.ecosystem-package data-name="<%= pkg.title %>" data-status="<%= pkg.status %>"}
 
 ::: {.ecosystem-package-text}
@@ -130,6 +145,7 @@ const tasks = [...new Set(packages.sort(byOrderThenTitle).map((pkg) => pkg.task)
 
 Status: <%= capitalise(pkg.status) %>
 
+<% if (!pkg.wider) { %>
 ::: {.ecosystem-release}
 <% if (release) { %>
 <%= release.source === "tag" ? "Latest tag" : "Latest release" %>: [<%= escapeMarkdown(release.version) %>](<%= release.url %>)<% if (release.date) { %> on <time datetime="<%= release.date %>"><%= releaseDate(release.date) %></time><% } %>
@@ -139,6 +155,7 @@ No stable GitHub release or version tag yet.
 Release info unavailable.
 <% } %>
 :::
+<% } %>
 
 :::
 
@@ -158,6 +175,7 @@ Release info unavailable.
 <% } %>
 
 :::
+<% } %>
 
 ::: {.ecosystem-release-note}
 GitHub release and tag data checked <%= releaseDate([...releases.values()].map((item) => item.checked).sort()[0]) %>.

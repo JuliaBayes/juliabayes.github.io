@@ -3,6 +3,10 @@
 Add packages to `packages.yml`. GitHub repositories use the same name under
 JuliaBayes. Only public repositories get source and issue links.
 
+Add packages outside JuliaBayes to `wider.yml`, with `wider: true` and a
+`repository` URL. They appear under "Wider ecosystem" without release data or
+feeds, and need no entry in `releases.yml`.
+
 Add an object with `"release-package": "PackageName.jl"` to `releases.yml`, then
 run `node src/package-releases.mjs` from the project root. This uses your GitHub
 CLI login to fetch the latest stable GitHub release. Repositories without one

@@ -144,7 +144,7 @@
     "href": "ecosystem/index.html#analysis",
     "title": "Ecosystem",
     "section": "Analysis",
-    "text": "Analysis\n\n\nFlexiChains.jl\n\nDocs GitHub Issues RSS\n\n\nMarkov chains that keep the type and structure of each sample.\n\n\n\nMaintained by: Penelope YongRyan SenneSimon SteigerShow all\n\nStatus: Stable\n\nLatest release: v0.7.4 on 26 Nov 2026"
+    "text": "Analysis\n\n\nFlexiChains.jl\n\nDocs GitHub Issues RSS\n\n\nMarkov chains that keep the type and structure of each sample.\n\n\n\nMaintained by: Penelope YongRyan SenneSimon SteigerShow all\n\nStatus: Stable\n\nLatest release: v0.7.5 on 14 Dec 2026"
   },
   {
     "objectID": "ecosystem/index.html#workflow",

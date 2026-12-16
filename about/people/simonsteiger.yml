@@ -5,7 +5,7 @@ order: 30
 image: simonsteiger.png
 pronouns: he/him
 affiliation: Karolinska Institutet
-bio: I like Bayesian statistics because the rest made less sense to me.
+bio: I'm a PhD candidate studying phenotypes of rheumatoid arthritis, and I like helping people learn Bayesian statistics.
 packages: [FlexiChains.jl, Wren.jl]
 website: https://birdsotherwi.se/
 email: simon.steiger@ki.se

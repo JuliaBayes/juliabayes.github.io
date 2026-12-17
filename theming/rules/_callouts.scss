@@ -134,7 +134,7 @@ $callout-styles: (
     border-inline: $accent-pill-border-width solid var(--bs-border-color);
   }
 
-  :is(p, li, dd, td, th) code {
+  :is(.callout-title-container, p, li, dd, td, th) code {
     background-color: transparent;
   }
 }

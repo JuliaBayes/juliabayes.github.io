@@ -6,6 +6,7 @@
     const statuses = document.getElementById("package-statuses");
     const dropdowns = [tasks, statuses];
     const checkboxes = [...form.querySelectorAll('input[type="checkbox"]')];
+    const lists = [...document.querySelectorAll(".ecosystem-list")];
     const cards = [...document.querySelectorAll(".ecosystem-card")];
     const count = document.getElementById("package-count");
     const empty = document.getElementById("package-empty");
@@ -41,6 +42,9 @@
         }
         card.hidden = visible === 0;
         matches += visible;
+      }
+      for (const list of lists) {
+        list.hidden = [...list.querySelectorAll(".ecosystem-card")].every((card) => card.hidden);
       }
       count.textContent = `${matches} ${matches === 1 ? "package" : "packages"}`;
       empty.hidden = matches !== 0;

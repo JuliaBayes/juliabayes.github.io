@@ -123,14 +123,14 @@
     "href": "ecosystem/index.html",
     "title": "Ecosystem",
     "section": "",
-    "text": "Skip to main content\nHave a Bayesian Julia package to share? Ask us to showcase it in the wider ecosystem.\nThink JuliaBayes would be a good home for your package? Request to bring it into JuliaBayes.\nCome say hello in #bayes on Julia Slack if you’d like to chat first!\nGot code to talk about? Join the development discussion in #bayes-dev on Julia Slack.\nSubscribe to package releases (RSS) · Download individual package feeds (OPML)"
+    "text": "Skip to main content\nHave a Bayesian Julia package to share? Ask us to showcase it in the wider ecosystem section at the bottom of this page.\nThink JuliaBayes would be a good home for your package? Request to bring it into JuliaBayes.\nCome say hello in #bayes on Julia Slack if you’d like to chat first!\nGot code to talk about? Join the development discussion in #bayes-dev on Julia Slack.\nSubscribe to package releases (RSS) · Download individual package feeds (OPML)"
   },
   {
     "objectID": "ecosystem/index.html#modelling",
     "href": "ecosystem/index.html#modelling",
     "title": "Ecosystem",
     "section": "Modelling",
-    "text": "Modelling\n\n\nWren.jl\n\nDocs GitHub Issues RSS\n\n\nProbabilistic programming through staged compilation, built for large models, with support for Enzyme and Reactant.\n\n\n\nMaintained by: Jessica CoxPenelope YongRyan SenneSimon SteigerShow all\n\nStatus: Registered\n\nLatest release: v0.2.2 on 5 Dec 2026"
+    "text": "Modelling\n\n\nWren.jl\n\nDocs GitHub Issues RSS\n\n\nProbabilistic programming through staged compilation, built for large models, with support for Enzyme and Reactant.\n\n\n\nMaintained by: Jessica CoxPenelope YongRyan SenneSimon SteigerShow all\n\nStatus: Registered\n\nLatest release: v0.2.3 on 16 Dec 2026"
   },
   {
     "objectID": "ecosystem/index.html#sampling",
@@ -159,6 +159,20 @@
     "title": "Ecosystem",
     "section": "Tooling",
     "text": "Tooling\n\n\nMCMCProgress.jl\n\nDocs GitHub Issues RSS\n\n\nA common interface for MCMC samplers to report progress, with plain-text and terminal backends.\n\n\nStatus: Registered\n\nLatest release: v0.2.2 on 4 Dec 2026\n\n\n\n\n\n\n\n\n\nPlaice.jl\n\nDocs GitHub Issues RSS\n\n\nConverts samples from distributions to and from vectors, constrained or unconstrained.\n\n\nStatus: Registered\n\nLatest release: v0.1.6 on 29 Nov 2026\n\n\n\n\n\n\nVarNames.jl\n\nDocs GitHub Issues RSS\n\n\nTypes to represent variable names and collections thereof.\n\n\nStatus: Stable\n\nLatest release: v0.1.11 on 7 Dec 2026"
+  },
+  {
+    "objectID": "ecosystem/index.html#wider-ecosystem",
+    "href": "ecosystem/index.html#wider-ecosystem",
+    "title": "Ecosystem",
+    "section": "Wider ecosystem",
+    "text": "Wider ecosystem"
+  },
+  {
+    "objectID": "ecosystem/index.html#inference",
+    "href": "ecosystem/index.html#inference",
+    "title": "Ecosystem",
+    "section": "Inference",
+    "text": "Inference\n\n\nNeuralEstimators.jl\n\nDocs GitHub Issues\n\n\nFast simulation-based inference with neural networks, for models whose likelihoods are intractable.\n\n\nStatus: Registered"
   },
   {
     "objectID": "news/posts/2026-11-20-community-meeting-1/index.html",

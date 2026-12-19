@@ -130,7 +130,7 @@
     "href": "ecosystem/index.html#modelling",
     "title": "Ecosystem",
     "section": "Modelling",
-    "text": "Modelling\n\n\nWren.jl\n\nDocs GitHub Issues RSS\n\n\nProbabilistic programming through staged compilation, built for large models, with support for Enzyme and Reactant.\n\n\n\nMaintained by: Jessica CoxPenelope YongRyan SenneSimon SteigerShow all\n\nStatus: Registered\n\nLatest release: v0.2.3 on 16 Dec 2026"
+    "text": "Modelling\n\n\nWren.jl\n\nDocs GitHub Issues RSS\n\n\nProbabilistic programming through staged compilation, built for large models, with support for Enzyme and Reactant.\n\n\n\nMaintained by: Jessica CoxPenelope YongRyan SenneSimon SteigerShow all\n\nStatus: Registered\n\nLatest release: v0.3.1 on 19 Dec 2026"
   },
   {
     "objectID": "ecosystem/index.html#sampling",

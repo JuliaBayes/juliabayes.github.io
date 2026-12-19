@@ -13,7 +13,101 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 16 Dec 2026 18:19:12 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 12:38:20 GMT</lastBuildDate>
+  <item>
+    <title>WrenCore v0.3.1</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.3.1</link>
+    <guid isPermaLink="false">github-release:489075416</guid>
+    <pubDate>Sat, 19 Dec 2026 12:38:20 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.3.0 When using VecModels created with Reactant, convert parameter inputs back to the type that the lp and lp_and_grad functions were compiled with. (#439) Merged pull requests: Correctly prepare parameter vectors in…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.3.1&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.3.0...WrenCore-v0.3.1&quot;&gt;Diff since WrenCore-v0.3.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;When using &lt;code&gt;VecModel&lt;/code&gt;s created with Reactant, convert parameter inputs back to the type that the &lt;code&gt;lp&lt;/code&gt; and &lt;code&gt;lp_and_grad&lt;/code&gt; functions were compiled with. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6986408175&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/439&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/439/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/439&quot;&gt;#439&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Correctly prepare parameter vectors in ReactantExt (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6986408175&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/439&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/439/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/439&quot;&gt;#439&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>Wren.jl v0.3.1</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.3.1</link>
+    <guid isPermaLink="false">github-release:489075174</guid>
+    <pubDate>Sat, 19 Dec 2026 12:38:00 GMT</pubDate>
+    <category>Wren.jl</category>
+    <description>&lt;p&gt;Diff since Wren-v0.3.0 Allow globally setting the progress backend by passing an AbstractBackend or a tuple thereof to set_progress_backend!. The default varies depending on the environment Julia is running in. Pluto and VSCode…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Wren Wren-v0.3.1&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/Wren-v0.3.0...Wren-v0.3.1&quot;&gt;Diff since Wren-v0.3.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Allow globally setting the progress backend by passing an &lt;code&gt;AbstractBackend&lt;/code&gt; or a tuple thereof to &lt;code&gt;set_progress_backend!&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The default varies depending on the environment Julia is running in.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Pluto and VSCode &lt;code&gt;ProgressLoggingBackend&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;IJulia and non-terminal stdout &lt;code&gt;PlainTextBackend&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;otherwise &lt;code&gt;TermBackend&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Use &lt;code&gt;reset_progress_backend!()&lt;/code&gt; to reset progress displays to the default, and &lt;code&gt;disable_progress_backend!()&lt;/code&gt; to disable progress displays for this session.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Allow setting default backend (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6982601389&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/438&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/438/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/438&quot;&gt;#438&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>Wren.jl v0.3.0</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.3.0</link>
+    <guid isPermaLink="false">github-release:488765121</guid>
+    <pubDate>Sat, 19 Dec 2026 04:11:42 GMT</pubDate>
+    <category>Wren.jl</category>
+    <description>&lt;p&gt;Diff since Wren-v0.2.3 Compatibility bump for WrenCore 0.3, which greatly improves support for Reactant; please see the WrenCore changelog for more information. Breaking changes The only breaking change is to the low-level constructor of…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Wren Wren-v0.3.0&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/Wren-v0.2.3...Wren-v0.3.0&quot;&gt;Diff since Wren-v0.2.3&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Compatibility bump for WrenCore 0.3, which greatly improves support for Reactant; please see &lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/blob/main/WrenCore/HISTORY.md&quot;&gt;the WrenCore changelog&lt;/a&gt; for more information.&lt;/p&gt;
+&lt;h2&gt;Breaking changes&lt;/h2&gt;
+&lt;p&gt;The only breaking change is to the low-level constructor of &lt;code&gt;WrenCore.Model&lt;/code&gt;, which is unlikely to have been used anywhere, but has been marked as a breaking change out of an abundance of caution.&lt;br&gt;
+This constructor is now marked as internal in future versions and should not be used directly.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;compile model evaluations with Reactant (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7091010765&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/446&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/446/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/446&quot;&gt;#446&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>WrenCore v0.3.0</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.3.0</link>
+    <guid isPermaLink="false">github-release:488756658</guid>
+    <pubDate>Sat, 19 Dec 2026 03:56:50 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.2.8 Allow model evaluation functions to be compiled under Reactant. (Previously, only a VecModel i.e. a linearised interface was provided.) Please see the &amp;apos;Working with Reactant&amp;apos; docs for more information. (#446)…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.3.0&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.2.8...WrenCore-v0.3.0&quot;&gt;Diff since WrenCore-v0.2.8&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Allow model evaluation functions to be compiled under Reactant.&lt;br&gt;
+(Previously, only a &lt;code&gt;VecModel&lt;/code&gt; i.e. a linearised interface was provided.)&lt;br&gt;
+Please see the &lt;a href=&quot;https://juliabayes.org/Wren.jl/stable/explanations/reactant/&quot; rel=&quot;nofollow&quot;&gt;&apos;Working with Reactant&apos; docs&lt;/a&gt; for more information. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7091010765&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/446&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/446/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/446&quot;&gt;#446&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;WrenCore.REACTANT_AD&lt;/code&gt; is now exported (it is equivalent to &lt;code&gt;AutoReactant(AutoEnzyme(; mode=Reverse))&lt;/code&gt;). (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7091010765&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/446&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/446/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/446&quot;&gt;#446&lt;/a&gt;)&lt;/p&gt;
+&lt;h2&gt;Breaking changes&lt;/h2&gt;
+&lt;p&gt;The only breaking change is to a very low-level constructor of &lt;code&gt;WrenCore.Model&lt;/code&gt;.&lt;br&gt;
+Technically, this was exported and thus the constructor was public.&lt;br&gt;
+Going forward, everything about &lt;code&gt;Model&lt;/code&gt; is now documented as being internal, apart from the type itself (but not its type parameters).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;compile model evaluations with Reactant (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7091010765&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/446&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/446/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/446&quot;&gt;#446&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Remove unused file. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7115563154&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/454&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/454/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/454&quot;&gt;#454&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fix WrenCore changelog (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7115953847&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/456&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/456/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/456&quot;&gt;#456&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>WrenDists v0.1.7</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenDists-v0.1.7</link>
+    <guid isPermaLink="false">github-release:488745125</guid>
+    <pubDate>Sat, 19 Dec 2026 03:35:56 GMT</pubDate>
+    <category>WrenDists</category>
+    <description>&lt;p&gt;Diff since WrenDists-v0.1.6 Add a method for logdensityof(independent(...)) under Reactant. (#446) Merged pull requests: compile model evaluations with Reactant (#446) (@penelopeysm)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenDists WrenDists-v0.1.7&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenDists-v0.1.6...WrenDists-v0.1.7&quot;&gt;Diff since WrenDists-v0.1.6&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Add a method for &lt;code&gt;logdensityof(independent(...))&lt;/code&gt; under Reactant. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7091010765&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/446&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/446/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/446&quot;&gt;#446&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;compile model evaluations with Reactant (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7091010765&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/446&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/446/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/446&quot;&gt;#446&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>Wren.jl v0.2.3</title>
     <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.2.3</link>

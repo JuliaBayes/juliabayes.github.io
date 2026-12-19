@@ -13,7 +13,28 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/varnames.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 07 Dec 2026 23:07:07 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 13:30:51 GMT</lastBuildDate>
+  <item>
+    <title>VarNames.jl v0.2.0</title>
+    <link>https://github.com/JuliaBayes/VarNames.jl/releases/tag/v0.2.0</link>
+    <guid isPermaLink="false">github-release:489112667</guid>
+    <pubDate>Sat, 19 Dec 2026 13:30:51 GMT</pubDate>
+    <category>VarNames.jl</category>
+    <description>&lt;p&gt;Breaking changes Replace Draw with ModelOutput and InferencePoint. Please see the docs for more information on these structs. Merged pull requests: Replace Draw with ModelOutput and InferencePoint (#43) (@penelopeysm) Closed issues:…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;VarNames v0.2.0&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/VarNames.jl/compare/v0.1.11...v0.2.0&quot;&gt;Diff since v0.1.11&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Breaking changes&lt;/h2&gt;
+&lt;p&gt;Replace &lt;code&gt;Draw&lt;/code&gt; with &lt;code&gt;ModelOutput&lt;/code&gt; and &lt;code&gt;InferencePoint&lt;/code&gt;.&lt;br&gt;
+Please see the docs for more information on these structs.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Replace &lt;code&gt;Draw&lt;/code&gt; with &lt;code&gt;ModelOutput&lt;/code&gt; and &lt;code&gt;InferencePoint&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6831041017&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/VarNames.jl/issues/43&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/VarNames.jl/pull/43/hovercard&quot; href=&quot;https://github.com/JuliaBayes/VarNames.jl/pull/43&quot;&gt;#43&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Closed issues:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;ModelResult&lt;/code&gt; and &lt;code&gt;Draw&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6815704137&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/VarNames.jl/issues/41&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/VarNames.jl/issues/41/hovercard&quot; href=&quot;https://github.com/JuliaBayes/VarNames.jl/issues/41&quot;&gt;#41&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>VarNames.jl v0.1.11</title>
     <link>https://github.com/JuliaBayes/VarNames.jl/releases/tag/v0.1.11</link>

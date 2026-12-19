@@ -1,0 +1,743 @@
+---
+title: "At Short Notice"
+description: "A final-round interview at OxHEAD Abattoir Manglement"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"Why have you listed the regulator as a supplier?"
+
+"They charge us £6,660 a time."
+
+"What do they supply?"
+
+"An extra day."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A desk has to file one report each trading day for 666 days.
+Filing on time every day earns zero.
+Each day it files late, the desk saves £1,000.
+
+The regulator draws $p$ uniformly on $(0,1)$ once, in secret.
+Given $p$, it checks each day's report independently with probability $p$.
+If it checks a late report, the desk keeps that day's saving, pays a single £6,660 fine and must file on time thereafter.
+
+Each morning the desk may switch permanently to filing on time.
+Until it switches, it files late and learns each evening whether the regulator checked.
+Maximise expected profit, ignoring discounting.
+
+**Questions**
+
+1. What is the expected profit from filing late just once, today? Find the optimal policy for the full term, its expected profit and the probability of a loss.
+2. The regulator keeps a file on every desk it fines. Each desk follows your policy in a separate, independent run. What is the mean profit in the population covered by the files? Check both means in Wren.
+3. What is the smallest fine, to the penny, that makes immediate compliance optimal? Can any fixed fine do that for every possible term length?
+4. The regulator cuts the fine to £2,001. Change the inspection scheme so that immediate compliance is optimal. Keep the probability of a check on each calendar day at a half.
+
+<details>
+<summary class="text-body mb-2">5. Implementation risk (gives away one answer to question 4)</summary>
+
+The regulator intends to draw a fresh independent $p$ each morning. With probability $1/1{,}000$ the change fails and it uses the original scheme for the whole term. Either way the new fine applies. The desk knows the odds but cannot see the outcome. Should it comply? After how many consecutive unchecked late reports would failure first be more likely than success?
+
+</details>
+
+Show your working throughout.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Optimal policy**
+
+We save £1,000 and expect to pay half the fine, a net **loss of £2,330**.
+
+Let $T$ be the first check and $S_k=P(T>k)$.
+The chance $x=1-p$ of a miss is also uniform, so
+
+$$
+S_k=\int_0^1 x^k\,dx=\frac1{k+1}.
+$$
+
+Any deterministic policy amounts to a maximum number $m$ of late days.
+There is only one possible history on which the desk still has a choice.
+Randomisation gives a mixture of these policies.
+
+Write $F$ for the fine and $H_m$ for the $m$th harmonic number, with $H_0=0$.
+For $d\le m$, day $d$ earns £1,000 if $T\ge d$.
+The expected number of late reports is
+
+$$
+D_m=\sum_{k=0}^{m-1}S_k=H_m.
+$$
+
+The fine is due if $T\le m$.
+Expected profit in pounds is
+
+$$
+\begin{aligned}
+V_m&=1000D_m-F(1-S_m)\\
+&=1000H_m-F\frac{m}{m+1}.
+\end{aligned}
+$$
+
+The increment from allowing day $d$ is
+
+$$
+\Delta V_d=\frac1d\left(1000-\frac{F}{d+1}\right).
+$$
+
+Its sign can only change from negative to positive.
+The maximum is at one of the endpoints.
+Here $V_0=0$ and $V_{666}$ is **£429.24**.
+File late until caught or the term ends.
+A loss occurs exactly when $T\le6$, with probability **$6/7$**.
+
+**2. The files**
+
+Put $n=666$.
+A fraction $S_n$ of desks earn $1000n$ pounds each and have no file.
+Subtract their contribution and divide by the fraction with files.
+The mean profit in pounds among fined desks is
+
+$$
+\frac{V_n-1000nS_n}{1-S_n}\approx -570.11.
+$$
+See **Reconcile the books** below for the Wren simulation.
+
+**3. The fine**
+
+By the endpoint argument, it suffices to make $V_n\le0$.
+The break-even fine in pounds is
+
+$$
+F_n=1000H_n\frac{n+1}{n}.
+$$
+
+Round up to **£7,089.89** for 666 days.
+The harmonic series diverges, so no finite fine works for all term lengths.
+
+**4. The new scheme**
+
+Draw a fresh independent rate each morning.
+Even given the entire history, today's check probability is a half.
+Each late report now costs **50p** in expectation.
+Immediate compliance is optimal.
+
+**5. Implementation risk**
+
+Put $r=0.001$.
+The probability of $k$ clear days is now
+
+$$
+S_k=\frac{r}{k+1}+(1-r)2^{-k}.
+$$
+
+The posterior odds of failure are $2^k/[999(k+1)]$.
+They first exceed one after **14 days**.
+
+After $k$ clear days the next check probability is a weighted average of $1/(k+2)$ and $1/2$.
+The weight on the smaller probability never decreases, and that probability itself falls.
+The endpoint argument still applies.
+
+Use the new $S_k$ in the sum for $D_m$ and the fine probability $1-S_m$, with $F=2001$.
+At 666 days the expected profit is **£4.08**.
+File late until caught or the term ends.
+
+</details>
+
+## The vacancy
+
+OxHEAD Abattoir Manglement occupies a rather lovely building just off the High Street.
+There's a college lawn in the quad and a little sign asking the damned to keep off it.
+
+Your interviewer is Ox Head, one of the founding partners.
+
+"How did you get into livestock futures?"
+
+"I was one."
+
+He runs the short book.
+
+Each evening the desk has to tell the Infernal Conduct Authority how much of a particular stock it's short.
+The person who does this has recently left.
+
+"Where did she go?"
+
+"Upstairs."
+
+"I thought that was quite difficult from here."
+
+"She got us to put it in writing."
+
+## A day rate
+
+A contractor can get the report in on time for £1,000 a day.
+Otherwise the desk can send it in the following morning for free.
+
+Each day the Authority may check whether the report arrived on time.
+If we're late and they check, we pay £6,660.
+We still save the contractor's fee for that day.
+The Authority then insists we hire somebody for the rest of the term.
+
+We can also hire somebody of our own accord, in which case we keep them.
+We've got 666 trading days to cover.
+
+"How often do they check?"
+
+"Half the time."
+
+**How much do we expect to save by leaving the post vacant today and hiring somebody tomorrow?**
+
+<details>
+<summary class="text-body mb-2"><strong>Book the saving</strong></summary>
+
+We save £1,000 and expect to pay half of £6,660.
+
+We're **£2,330 worse off**.
+
+"Shall I ring the agency?"
+
+"Hang on. What did you mean by half the time?"
+
+</details>
+
+## A standing appointment
+
+At the start of the term the Authority draws a number $p$ uniformly between zero and one.
+That's the probability they'll check on any given day.
+They use fresh independent randomness for each check.
+
+"Do we get to see the number?"
+
+"No. We do find out each evening whether they checked."
+
+"And how often do they draw a new number?"
+
+"I've just told you. At the start of the term."
+
+Ox Head would like you to maximise expected profit relative to hiring somebody straight away.
+You can ignore interest.
+
+**When should you fill the vacancy? How much do you expect to save? How often will you lose money?**
+
+<details>
+<summary class="text-body mb-2">A hint from the agency</summary>
+
+It's Friday evening.
+You've sent in five late reports and haven't heard a peep.
+
+Would you pay somebody £1,000 to come in on Monday?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Ask about Monday</strong></summary>
+
+Five goes at finding us out and five misses.
+We started with a uniform prior on $p$, so our posterior is
+
+$$
+p\mid\text{five misses}\sim\mathrm{Beta}(1,6).
+$$
+
+The probability of a check on Monday is a seventh.
+
+Even if we hire somebody on Tuesday come what may, Monday on its own is now worth
+
+$$
+£1000-£6660/7\approx £48.57.
+$$
+
+Which is all very well if somebody else has kindly got us as far as Friday.
+
+**Would we have left the post vacant last Monday?**
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Price the vacancy</strong></summary>
+
+Imagine the agency has asked us to pencil in a start date.
+
+We tell them we'll do the first $m$ reports ourselves.
+If we get caught before then, we'll ring them and bring the date forward.
+
+Have we lost anything by choosing $m$ now?
+
+Well, suppose you'd rather decide each morning in the light of the available evidence.
+I'd like to know what you'd do on day 37.
+
+"What happened on the first 36 days?"
+
+You can tell me.
+If we have a decision to make on day 37, we've filed late 36 times and got away with the lot.
+
+I can sit here now and ask you what you'd do on each of those mornings until you say you'd hire somebody.
+There's my $m$.
+If you fancy tossing coins, I can let you toss them all now and average over the answers.
+
+So let's price the first $m$ days.
+
+For us to save the **first** £1,000, we needn't get away with anything.
+We keep it even if they catch us this evening.
+
+For the second we need to get away with it once.
+For the third, twice.
+And so on.
+
+The probability of $k$ clear days is
+
+$$
+\int_0^1(1-p)^k\,dp=\frac1{k+1}.
+$$
+
+That gives us a thousand pounds times
+
+$$
+1+\frac12+\frac13+\cdots+\frac1m.
+$$
+
+Call that sum $H_m$.
+We pay the fine once unless we get away with all $m$ reports.
+Our expected profit in pounds is therefore
+
+$$
+V_m=1000H_m-6660\frac{m}{m+1}.
+$$
+
+Allow one more late report, on day $d$.
+There's a $1/d$ chance we'll get that far and, if we do, a $1/(d+1)$ chance of a check.
+
+$$
+\Delta V_d=\frac1d\left(1000-\frac{6660}{d+1}\right).
+$$
+
+The first five increments are negative.
+From the sixth onwards they're all positive.
+
+So if we're going to hire somebody voluntarily, we might as well do it now.
+The only other candidate is to leave the post vacant until we're made to fill it, or we run out of days.
+
+```{julia}
+using Printf
+
+n, fine = 666, 6_660
+days = 1:n
+H = cumsum(1 ./ days)
+caught = days ./ (days .+ 1)
+profit = 1_000 .* H .- fine .* caught
+
+for m in (1, 5, 431, 432, n)
+    @printf("Day %3d    %8.2f pounds\n", m, profit[m])
+end
+```
+
+At 431 days we'd still be ten pence short.
+
+At 666 days we expect to make **£429.24**.
+
+To lose money we need to be caught in the first six days.
+The probability we get through those six is a seventh.
+
+**Six times out of seven we lose money.**
+
+"How soon can you start?" asks Ox Head.
+
+</details>
+
+## A matter of public record
+
+Horse Face, the other founding partner, has been through every enforcement notice the Authority has ever issued.
+
+The Authority has been running this little experiment for some time.
+Each desk gets its own independent draw of $p$ and the same 666 days.
+Every desk leaves the post vacant until forced to fill it.
+
+The notices give the date of the first late report, the date the desk was caught and the fine.
+There is one notice per fined desk.
+Horse Face has done the sums.
+
+"On average they lost £570.11."
+
+"How big's your sample?"
+
+"Would you be happier if I gave you the population mean?"
+
+"Yes."
+
+"On average they lost £570.11."
+
+**Who's made a mistake? Can you reproduce both sets of accounts in Wren?**
+
+<details>
+<summary class="text-body mb-2"><strong>Reconcile the books</strong></summary>
+
+Before doing any sums, let's work out exactly who's missing.
+
+One desk in 667 gets away with the whole thing.
+Each of those desks makes £666,000.
+
+"How many of them did you find in the enforcement notices?"
+
+"Ah."
+
+For every 667 desks we expect 666 notices.
+The expected total profit is 667 lots of £429.24, give or take a bit of rounding.
+Subtract £666,000 and divide by 666.
+
+```{julia}
+in_files = (profit .- 1_000 .* days .* (1 .- caught)) ./ caught
+@printf("Mean in the files    %.2f pounds", last(in_files))
+```
+
+Both sets of accounts are right.
+
+```{julia}
+#| echo: false
+#| fig-alt: "The mean profit across all desks first turns positive at 432 days and reaches £429 at 666 days. For fined desks alone the mean stays negative, ending at a loss of £570."
+using CairoMakie
+
+function accounts()
+    fig = Figure(size=(680, 395), fontsize=20, backgroundcolor="#fffaf2")
+    ax = Axis(fig[1, 1]; xlabel="Length of term (days)", ylabel="Mean profit (£)",
+        xticks=[1, 200, 432, 666], yticks=-6_000:1_000:1_000,
+        topspinevisible=false, rightspinevisible=false,
+        xgridvisible=false, backgroundcolor=:transparent)
+    hlines!(ax, 0; color=:grey45, linewidth=1.5)
+    lines!(ax, days, profit; color="#077461", linewidth=3.5, label="All desks")
+    lines!(ax, days, in_files; color="#a42337", linewidth=3.5,
+        linestyle=:dash, label="Fined desks")
+    scatter!(ax, [432], [profit[432]]; color="#077461", markersize=13)
+    axislegend(ax; position=:rb, framevisible=false)
+    return fig
+end
+
+accounts()
+```
+
+Let's give [Wren](https://juliabayes.org/Wren.jl/) a million vacancies to fill.
+
+`Geometric(p)` counts the number of failures before the first success.
+I'm afraid I've taken the regulator's view of what constitutes a success.
+
+```{julia}
+using Wren
+using Distributions: Uniform, Geometric
+using Random: Xoshiro
+
+@wren function filing(n, fine)
+    p ~ Uniform()
+    quiet ~ Geometric(p)
+    fined = quiet < n
+    days = min(quiet + 1, n)
+    return (; days, fined, profit=1_000 * days - fine * fined)
+end
+
+desk = filing(n, fine)
+rng = Xoshiro(666)
+books = [return_value(desk, rng) for _ in 1:1_000_000]
+files = filter(b -> b.fined, books)
+average(bs) = sum(b -> b.profit, bs) / length(bs)
+
+for (label, rows) in (("Desk", books), ("Files", files))
+    @printf("%-5s %8d %8.2f pounds\n",
+            label, length(rows), average(rows))
+end
+```
+
+If `quiet` is 665 we get caught on the last day.
+If it's 666 we don't get caught at all.
+Both desks save the same £666,000 in fees.
+One of them gets its name in the paper.
+
+`return_value` gives us what the model returns for one draw.
+We can give it the draws ourselves, too.
+
+```{julia}
+for quiet in (665, 666)
+    draw = VarNamedTuple(; p=0.001, quiet)
+    println(return_value(desk, draw))
+end
+```
+
+We dropped 1,519 rows and changed the sign of the answer.
+
+Even with a million desks we're still about twenty quid out on the first figure.
+Swap a single desk caught on day one for one that gets away with the lot and you move the sample mean by 67p.
+
+"Could we have a list of the firms you left out?"
+
+"Of course. Where would you suggest I look?"
+
+</details>
+
+## The revolving door
+
+"That's it for the first half," says Horse Face. "You've got an interview with the regulator now."
+
+"Where do I go?"
+
+"Stay there."
+
+The two of them swap seats.
+
+"On behalf of the Infernal Conduct Authority, I'd like to thank you for your interest in public service."
+
+**How big a fine would make you hire somebody straight away?**
+
+<details>
+<summary class="text-body mb-2"><strong>Set the tariff</strong></summary>
+
+I do rather like this bit.
+
+We're £429.24 up.
+If I add £429.24 to the fine, have I got rid of the profit?
+
+Nearly.
+
+We've just spent quite a while establishing that some people don't pay it.
+
+For any fine, the increments in expected profit can only change sign from negative to positive.
+So we still only need to compare hiring somebody immediately with waiting until we're caught.
+
+Divide the total expected saving by the probability of paying the fine.
+
+```{julia}
+threshold = 1_000 * last(H) / last(caught)
+@printf("Break-even fine    £%.6f", threshold)
+```
+
+Round up to **£7,089.89**.
+
+"Could we just make it ten grand and be done with it?"
+
+"For 666 days, yes."
+
+"And in perpetuity?"
+
+The expected number of late reports over $n$ days is $H_n$.
+It grows without bound.
+You only ever get to fine us once.
+
+For any finite fine I can find you a sufficiently long term over which we'd be quite happy to pay it.
+
+"We can certainly offer you a sufficiently long term."
+
+</details>
+
+## A lighter touch
+
+The Authority has just concluded a public consultation.
+
+"How many responses did you get?"
+
+"Two."
+
+"And who were they from?"
+
+Ox Head looks at Horse Face.
+
+The fine has been reduced to **£2,001**.
+The Authority must keep the chance of checking any particular date at a half.
+It would still like the reports in on time.
+
+**Can you oblige?**
+
+<details>
+<summary class="text-body mb-2">A hint from the Authority</summary>
+
+What's the probability of a check on Friday?
+
+What's the probability of a check on Friday given that they haven't checked all week?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Amend the regulations</strong></summary>
+
+Draw a fresh independent $p$ every morning.
+
+Or, if the Authority's particularly strapped for cash, toss a fair coin.
+
+Under either scheme we expect to check 333 of the 666 dates.
+Under the original scheme we also expected to check 333 dates.
+
+The difference is what we know on Friday morning after getting away with it on Monday, Tuesday, Wednesday and Thursday.
+
+Under the original scheme the probability of a check is now a sixth.
+Under the new one it's still a half.
+
+Each morning we have the option of saving £1,000 at an expected cost of £1,000.50.
+It doesn't matter how many clear days we've had.
+There's no prospect of a better offer tomorrow.
+
+**Hire somebody.**
+
+"Could we have made it £2,000?"
+
+"Yes, but then I'd be indifferent."
+
+"We've had quite enough of that from the industry."
+
+</details>
+
+## A small matter of implementation
+
+The Authority has opted for the fresh daily draw.
+The new fine has already come into force.
+
+All that's left is for somebody to change the frequency of a scheduled job from *once* to *daily*.
+
+"How confident are you that this has been done?"
+
+"99.9%."
+
+"And if it hasn't?"
+
+"One draw for the whole term, as before. Nobody will notice for 666 days."
+
+Horse Face and Ox Head swap seats again.
+
+"How many candidates made the final round?"
+
+"Two."
+
+"Who's the other one?"
+
+"The vacancy."
+
+**Do you still hire somebody? How long without a check before you'd bet on the job having failed?**
+
+<details>
+<summary class="text-body mb-2"><strong>Read the release notes</strong></summary>
+
+There are two ways the Authority can fail to check our first ten reports.
+
+They did change the job and we've won ten consecutive coin tosses.
+That's a one in 1,024 chance.
+
+Or they didn't change it and we've drawn ourselves a rather obliging regulator.
+That's a one in eleven chance of ten clear days.
+
+Those are the probabilities of the data given the two schemes.
+We'd quite like them the other way round.
+
+Before we saw the data, the odds of a failed rollout were 1 to 999.
+After $k$ clear days they're
+
+$$
+\frac1{999}\frac{2^k}{k+1}.
+$$
+
+Let's ask Wren for both the probability of seeing no checks and the posterior probability that we're still on the old system.
+
+With one shared uniform rate the number of checks in $k$ days is beta-binomial.
+With a fresh rate each morning it's binomial.
+We observe an empty in-tray and leave Wren to work out which system we're on.
+
+```{julia}
+using Distributions: Bernoulli, BetaBinomial, Binomial
+
+@wren function rollout(k, risk)
+    old ~ Bernoulli(risk)
+    checks ~ (old ? BetaBinomial(k, 1, 1) : Binomial(k, 0.5))
+end
+
+function silence(k, risk)
+    record = rollout(k, risk) | (; checks=0)
+    mass(old) = exp(logjoint(record, VarNamedTuple(; old)))
+    a, b = mass(true), mass(false)
+    return (; prob=a + b, old=a / (a + b))
+end
+
+risk = 1 / 1_000
+for k in (0, 1, 2, 10, 14, 20)
+    @printf("Day %2d    %8.4f%%\n", k, 100 * silence(k, risk).old)
+end
+```
+
+`mass(true)` is the probability that the change failed **and** we got away with all $k$ reports.
+Add `mass(false)` and we've got the probability of getting away with them.
+Divide the first number by the sum and we've got our posterior.
+
+After one day we've learnt precisely nothing.
+On day 14 the odds tip in favour of a failed rollout.
+By day 20 I'd be quite cross with IT.
+
+If I worked for the Authority.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Ring the agency</strong></summary>
+
+If they made the change, each late report costs us 50p in expectation.
+How many do we get to send?
+
+$$
+\sum_{k=0}^{665}2^{-k}=2(1-2^{-666}).
+$$
+
+We lose a pound, to the nearest penny.
+
+Under the old system it still gets just over seven days' worth of savings on average.
+Only now we've very kindly reduced the fine to £2,001.
+
+```{julia}
+old = 1_000 * last(H) - 2_001 * last(caught)
+new = -(1 - 0.5^n)
+@printf("Old system    %8.2f pounds\n", old)
+@printf("New system    %8.2f pounds", new)
+```
+
+Take a thousand desks, each with its own independent rollout.
+
+On average 999 of them lose us a pound apiece.
+The other one makes us **£5,081.26** in expectation.
+
+We can also do the whole calculation with the probabilities we got from Wren.
+We earn today's £1,000 if we were still clear **yesterday**.
+We pay the fine by today if we're no longer clear **today**.
+
+```{julia}
+function ledger(n, fine, risk)
+    s = [silence(k, risk).prob for k in 0:n]
+    return 1_000 .* cumsum(s[1:end-1]) .- fine .* (1 .- s[2:end])
+end
+
+for (fee, chance) in ((6_660, 1.0), (2_001, 0.0), (2_001, risk))
+    path = ledger(n, fee, chance)
+    @printf("£%d   %6.2f%%   %7.2f pounds\n",
+            fee, 100 * chance, last(path))
+end
+```
+
+That's the fine, the chance we're on the old system and the expected profit over 666 days.
+
+It's still enough to compare the two ends.
+Each clear day makes us at least as confident that we're on the old system.
+And if we are, each clear day reduces the chance of a check tomorrow.
+If we aren't, it stays at a half.
+
+So once the next late report is worth sending, all subsequent ones are too, provided we get that far.
+
+**Leave the post vacant.**
+
+</details>
+
+"Just so I've understood," you say. "You've advertised a job, paid a recruitment consultant and had me down here for two interviews."
+
+"Yes."
+
+"And you're going to leave the post vacant for the sake of four quid?"
+
+"Four pounds eight."

@@ -35,6 +35,12 @@ $callout-styles: (
 
   .callout-title-container {
     margin: 0;
+
+    // Long identifiers need to wrap before they push the toggle off screen.
+    code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
   }
 
   .callout-icon-container {
@@ -42,7 +48,7 @@ $callout-styles: (
     padding: 0 0.5rem 0 0;
   }
 
-  &.no-icon .callout-icon-container {
+  &.no-icon > :is(.callout-header, .callout-body) > .callout-icon-container {
     display: none;
   }
 
@@ -97,6 +103,10 @@ $callout-styles: (
     border-radius: 0.5rem;
     background-color: var(--accent-panel-bg);
 
+    // The usual link green falls below 4.5:1 on the tinted panels.
+    --bs-link-color-rgb: #{to-rgb($code-color)};
+    --bs-link-hover-color-rgb: var(--bs-link-color-rgb);
+
     > :first-child {
       margin-top: 0;
       padding-top: 0;
@@ -146,7 +156,7 @@ $callout-styles: (
     --accent-color: #{$color};
     --accent-panel-bg: #{mix($color, $accent-card-bg, percentage($package-tint-strength))};
 
-    .callout-icon::before {
+    > :is(.callout-header, .callout-body) > .callout-icon-container > .callout-icon::before {
       @include callout-icon(nth($style, 2));
     }
   }

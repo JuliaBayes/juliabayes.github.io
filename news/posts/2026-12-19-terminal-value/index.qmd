@@ -16,6 +16,8 @@ fig-format: svg
 If you fancy a go, open **Problem and questions** and stop there.
 The worked solutions and the interview below contain spoilers.
 
+If you've already done the telephone screen, [skip to the final round](#a-modest-research-budget).
+
 <details class="border rounded-3 mb-3 px-2 px-sm-3">
 <summary class="text-body py-2"><strong>Problem and questions</strong></summary>
 
@@ -30,13 +32,30 @@ The bear case is the **smallest** value at which the cumulative probability reac
 Each analyst draws $n=4m$ independent outcomes and reports the sample mean and the $m$th smallest value.
 The analysts work independently.
 
-**Questions**
+**The telephone screen**
 
 1. Find the population target and bear case. For $n=1{,}000{,}000$, give two samples whose targets agree to the cent but whose bear cases differ.
 2. Find the probability that two analysts disagree on the bear case. Evaluate it at a million draws, check it in Wren and find its limit.
 3. Risk sees only the failure count from one run. It treats $p$ as unknown, with a uniform prior. It publishes a population bear case if its posterior probability reaches 99%. Otherwise it withholds the report. Which counts trigger each quote at a million draws?
 4. Each review starts afresh. With the simulator still fixed at $p=1/4$, what fraction of reviews lead to publication? What fraction of published quotes are wrong? Find both limits. Would the same error rate apply if each review used a fresh $p$ drawn from Risk's prior?
 5. Risk now puts 1% prior probability on $p$ being exactly $1/4$ and spreads the rest uniformly. Reassess a run with 248,990 failures in a million draws. Prove what happens to the posterior probability of the correct bear case as $n$ grows.
+
+**The final round**
+
+The spreadsheet cell B7 now holds an unknown failure probability $p\in[0,1]$.
+It stays fixed throughout the valuation.
+Each call to the simulator returns an independent failure with probability $p$ or a success otherwise.
+
+Use your own randomness to choose a finite number of calls $N$ before seeing any outcomes.
+Zero is allowed.
+Use the results and any private randomness to report a number $Y$ in dollars.
+The same procedure must give an unbiased estimate of the **population bear case** for every $p$, including exactly $1/4$.
+
+6. Can you do it if $Y$ must be non-negative?
+7. Allow either sign. Can you do it with $E[N]=1$? Give a construction and prove unbiasedness.
+8. Can both $N$ and $|Y|$ have finite moments of every positive integer order for each fixed $p$, on the same budget?
+9. IT replaces the estimate by zero whenever $N$ exceeds a million. Can this affect fewer than one job in four trillion yet reduce the mean below a dollar at $p=0.24$? Give an example satisfying 7 and 8 before the cap.
+10. Remove the cap. The first call costs one cent. Each subsequent call on that job costs 0.01% more than the previous one. Can **any** unbiased procedure with finite variance at $p=1/4$ have a finite expected bill? What if you negotiate a smaller positive increase?
 
 Show your working throughout.
 
@@ -129,6 +148,93 @@ The expected posterior weight on the uniform component tends to zero.
 Markov's inequality then gives $w_K\to1$ in probability.
 The posterior probability of the correct bear case must do the same.
 
+**6. Non-negative estimates**
+
+The bear case is \$666 for $p<1/4$ and zero otherwise.
+At $p=1/4$ a non-negative unbiased estimate must vanish almost surely.
+Every finite string of outcomes has positive probability there.
+The law of the private randomness is the same for every $p$.
+Thus the estimate vanishes almost surely for every $p$, a contradiction.
+
+**7. A signed estimate**
+
+Put $n_j=4j^4$ for $j\ge0$.
+Imagine an infinite stream of independent outcomes.
+Let $K_j$ count failures in the first $n_j$ calls.
+Define $A_0=0$ and, for $j\ge1$,
+
+$$
+A_j=\mathbf{1}\{K_j\le j^4-j^3\}.
+$$
+
+Choose $N=n_j$ with probability $q_j=2^{-j}/n_j$ for each $j\ge1$.
+Otherwise take $N=0$ and return zero.
+Then $E[N]=\sum_{j\ge1}2^{-j}=1$.
+
+On choosing level $j$, return
+
+$$
+Y=666\,\frac{A_j-A_{j-1}}{q_j}.
+$$
+
+Both indicators use the same run.
+The expected contribution from levels 1 through $J$ telescopes to $666\,E_p[A_J]$.
+Part 8 proves absolute convergence and that $A_J$ converges in probability to the indicator of $p<1/4$.
+This gives the required mean.
+
+**8. All moments**
+
+The failure fraction cutoff is $1/4-1/(4j)$.
+For every fixed $p$, eventually it lies at least $1/(4j)$ from $p$ on the correct side.
+This includes $p=1/4$.
+Hoeffding's inequality bounds the probability of a wrong decision by
+
+$$
+\exp\left(-\frac{2n_j}{(4j)^2}\right)
+=e^{-j^2/2}.
+$$
+
+If the indicators differ, at least one is wrong.
+For any integer $r\ge1$, level $j$ contributes
+
+$$
+666^r q_j^{1-r}P_p(A_j\ne A_{j-1})
+$$
+
+to $E_p[|Y|^r]$.
+The probability is eventually at most $2e^{-(j-1)^2/2}$, which beats the exponential and polynomial factors.
+The terms for $E[N^r]$ are $2^{-j}n_j^{r-1}$, also summable.
+
+**9. The cap**
+
+The last level allowed is 22.
+The probability of rejecting a job is at most $2^{-22}/n_{23}$, less than one in four trillion.
+By part 7 the new mean is $666\,E_p[A_{22}]$.
+At $p=0.24$ this is 666 times the probability of at most 223,608 failures in 937,024 calls, or **\$0.663564** to six decimal places.
+
+**10. The bill**
+
+Write $r>1$ for the price multiplier and $a=1/4$.
+A finite expected bill implies $E[r^N]<\infty$.
+For $p$ approaching $a$ from below, a failure is less likely than at $a$.
+The likelihood ratio $L_p$ of the whole run relative to $a$ therefore satisfies
+
+$$
+L_p\le\left(\frac{1-p}{1-a}\right)^N
+\le r^{N/2}
+$$
+
+for all $p$ sufficiently close to $a$.
+By Cauchy–Schwarz, $|Y|r^{N/2}$ is integrable under $a$.
+Since $L_p\to1$ on every finite run, dominated convergence gives
+
+$$
+E_p[Y]=E_a[YL_p]\to E_a[Y].
+$$
+
+Unbiasedness would require \$666 to converge to zero.
+Thus the expected bill is **infinite** for every positive rate increase.
+
 </details>
 
 ## The last mile
@@ -158,6 +264,13 @@ On the way to his office you stop to admire a chart of the firm's flagship fund.
 "Whose inception?"
 
 "The chart's."
+
+Mammon's office has a thick glass partition down the middle, a telephone on either side and a little tray for passing documents through.
+You pick up the receiver.
+
+"Was all this necessary for the interviews?"
+
+"Oh, no. We used to see clients in here."
 
 Mammon's particularly keen to talk about Last Mile, the largest holding in DARKK.
 Last Mile is developing a fully autonomous hearse.
@@ -259,7 +372,7 @@ DARK makes the model freely available so that anybody can reproduce its results.
 
 "Has anybody managed it?"
 
-Mammon hands you the two reports.
+Mammon slides the two reports through the hatch.
 
 | | Research | Independent review |
 |:--|--:|--:|
@@ -816,6 +929,555 @@ You hover over it.
 "Last Mile's?"
 
 "Ours."
+
+</details>
+
+## A modest research budget
+
+"Congratulations," says Mammon. "You've passed the telephone interview."
+
+He puts the receiver down and slides the glass up about six inches.
+
+"Now for the final round."
+
+The investment committee has been through the accounts.
+
+"Last year we gave Research a million simulations per valuation and you couldn't even tell us whether the bear case was zero or \$666."
+
+"How many have you budgeted for this year?"
+
+"One."
+
+"Per analyst?"
+
+"On average."
+
+This time Research can put any failure probability $p$ in B7.
+You don't get to see it.
+All you've got is a button which runs the simulator once.
+Each press gives you a failure with probability $p$ and a success otherwise, independently.
+
+You can toss as many of your own coins as you like for free.
+Decide how many times you're going to press the button before you see any results.
+You're quite welcome to go home without pressing it.
+
+Mammon wants an **unbiased estimate** of the population bear case.
+Call your estimate $Y$, in dollars.
+Averaged over your coins and the simulator, it has to give
+
+$$
+E_p[Y]=
+\begin{cases}
+666 & p<1/4,\\
+0 & p\ge1/4.
+\end{cases}
+$$
+
+The same bit of code has to work for **every** $p$.
+
+"Any restrictions on what I can put in the report?"
+
+"Well, obviously the share price can't be negative."
+
+**Can you do it?**
+
+<details>
+<summary class="text-body mb-2"><strong>Give the obvious answer</strong></summary>
+
+No.
+
+Set B7 to a quarter.
+Your estimate has to average to zero.
+If it's non-negative, it has to be zero almost surely.
+
+Now change B7 to a fifth.
+
+What sequence of successes and failures could you possibly see that you couldn't have seen at a quarter?
+
+Every finite sequence had positive probability at a quarter.
+And we haven't done anything to your coins.
+
+So you're still going to report zero almost surely.
+You're \$666 short.
+
+You can have the million simulations back if you like.
+It won't help.
+
+</details>
+
+## The short book
+
+"Can I give you a negative number?"
+
+Mammon consults the prospectus.
+
+"The fund's long only."
+
+"I know. I'm asking about the research department."
+
+He runs his finger down the page.
+
+"Apparently you can."
+
+**One call on average. Can you do it now?**
+
+<details>
+<summary class="text-body mb-2">A hint from the research department</summary>
+
+If I owe you the sum of ten amounts, I can pick one of them uniformly at random and pay you ten times that amount.
+
+What if I owe you the sum of all the *revisions* to a price target?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Issue a correction</strong></summary>
+
+Imagine we start with a bear case of zero.
+We run a few simulations and issue a new figure.
+We run some more and issue another one.
+
+Each time, write down how much we changed our minds by.
+
+| Report | Bear case | Revision |
+|:--|--:|--:|
+| Initial | \$0 | |
+| First | \$666 | +\$666 |
+| Second | \$666 | \$0 |
+| Third | \$0 | −\$666 |
+| Fourth | \$666 | +\$666 |
+
+Add the revisions and you get the latest figure.
+
+I want to pick **one** row at random, calculate just that revision and divide it by the probability of picking the row.
+
+There are two slight issues.
+
+1. I'd like to have infinitely many rows.
+2. We spent most of the telephone interview establishing that the bear case doesn't settle down.
+
+Let's deal with the second one first.
+
+At revision $j$ we'll have $n_j=4j^4$ simulations in total.
+We'll only quote \$666 if the fraction of failures is at most
+
+$$
+\frac14-\frac1{4j}.
+$$
+
+"Why have you moved the goalposts?"
+
+I have a reasonably good idea what happens if I leave them where they are.
+
+The gap shrinks to zero.
+If the true failure rate is below a quarter, the cutoff will eventually be above it.
+
+At exactly a quarter, though, the gap is $j^3$ failures.
+The standard deviation of the count is only $\sqrt{3}\,j^2/2$.
+We're getting further and further away in standard deviations.
+
+Write $A_j=1$ if we quote \$666 and zero otherwise.
+In terms of the failure count $K_j$,
+
+$$
+A_j=\mathbf{1}\{K_j\le j^4-j^3\}.
+$$
+
+Set $A_0=0$.
+
+Now for the budget.
+
+Toss a fair coin until you get a head.
+If it takes $j$ tosses, draw uniformly from a hat of tickets numbered 1 to $n_j$.
+
+Unless you get ticket number one, report zero and go home.
+
+"How often do I get to go home?"
+
+About 87.06% of the time.
+
+On ticket number one, run all $n_j$ simulations.
+Use the first $n_{j-1}$ of them for the previous report.
+You've got both figures for the price of the later one.
+
+The chance of doing this particular job is
+
+$$
+q_j=\frac{2^{-j}}{n_j}.
+$$
+
+So the expected number of calls is
+
+$$
+\sum_{j\ge1}q_j n_j=\sum_{j\ge1}2^{-j}=1.
+$$
+
+Send Mammon the following number.
+
+$$
+Y=666\,\frac{A_j-A_{j-1}}{q_j}.
+$$
+
+For the moment, suppose we pay zero on every job above level $J$.
+Call the result $Y_J$.
+
+When we average over jobs, the $q_j$ in the denominator cancels the chance of getting the job.
+All the intermediate reports cancel in pairs.
+
+$$
+E_p[Y_J]=666\,P_p(A_J=1).
+$$
+
+"Take $J$ to infinity and we're done?"
+
+I'd quite like to check that I'm allowed to add up the payments in that order.
+I've worked here long enough to have a healthy suspicion of the difference between two infinite sums.
+
+</details>
+
+## A call from Risk
+
+"You joined us this morning," says Mammon.
+
+"It feels longer."
+
+Risk would like to know whether the variance is finite.
+
+"Of the estimate or the amount of work?"
+
+"Both. And whilst you're at it, all the higher moments as well."
+
+**Can you give them the lot?**
+
+<details>
+<summary class="text-body mb-2"><strong>Sign the declaration</strong></summary>
+
+Fix $p$.
+
+If it's at least a quarter, the cutoff is at least $1/(4j)$ below it.
+
+If it's less than a quarter, wait until the gap between $p$ and a quarter is at least $2/(4j)$.
+From then on the cutoff is at least $1/(4j)$ above $p$.
+
+Either way, for all sufficiently large $j$, Hoeffding's inequality bounds the probability of getting the bear case wrong by
+
+$$
+\begin{aligned}
+\exp\left(-2n_j\left(\frac1{4j}\right)^2\right)
+&=e^{-j^2/2}.
+\end{aligned}
+$$
+
+Now here's the nice bit.
+For us to send Mammon a non-zero estimate, **two successive reports have to disagree**.
+
+At least one of them must be wrong.
+So for large enough $j$,
+
+$$
+P_p(A_j\ne A_{j-1})\le2e^{-(j-1)^2/2}.
+$$
+
+We don't need independence.
+Every simulation in the earlier report appears in the later one.
+
+Take any positive integer $r$.
+On a change of mind the absolute payment is $666/q_j$.
+Multiply its $r$th power by the chance of selecting the job and the chance of changing our minds.
+
+The contribution to the $r$th absolute moment is
+
+$$
+666^r q_j^{1-r}P_p(A_j\ne A_{j-1}).
+$$
+
+The reciprocal of $q_j$ grows like a power of $j$ times $2^j$.
+For any fixed $r$, that exponential in **minus $j$ squared** beats the lot.
+
+So the sum is finite.
+In particular, taking $r=1$ settles the question about adding up the payments.
+The chance of a wrong report tends to zero, so the limit gives exactly the bear case, even at a quarter.
+
+As for the number of calls, its $r$th moment is
+
+$$
+\sum_{j\ge1}2^{-j}(4j^4)^{r-1},
+$$
+
+which is finite as well.
+
+"Lovely. How much can we lose?"
+
+That was a very good question to ask *before* signing the declaration.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Give Risk a number</strong></summary>
+
+Let's give Wren the whole procedure.
+
+`Geometric(0.5)` counts the tails before the first head.
+We draw the failure counts in two independent blocks so that we can reconstruct both reports.
+Only the simulator gets to use `p`.
+
+The proof allows arbitrarily large jobs.
+In Julia we use big integers for the payment and check that the requested number of calls fits in an `Int`.
+
+```{julia}
+using Wren, Printf
+using Distributions: Binomial, DiscreteUniform, Geometric, cdf
+
+budget(j) = Int(4 * big(j)^4)
+bullish(j, k) = j > 0 && k <= j^4 - j^3
+
+@wren function research(p)
+    tails ~ Geometric(0.5)
+    j = tails + 1
+    n = budget(j)
+    ticket ~ DiscreteUniform(1, n)
+    if ticket == 1
+        m = budget(j - 1)
+        early ~ Binomial(m, p)
+        late ~ Binomial(n - m, p)
+        change = bullish(j, early + late) - bullish(j - 1, early)
+        return (; calls=n, estimate=big(2)^j * n * 666 * change)
+    end
+    return (; calls=0, estimate=big(0))
+end
+
+desk = research(0.25)
+for early in (55, 54)
+    draws = VarNamedTuple(; tails=3, ticket=1, early, late=193-early)
+    println(return_value(desk, draws))
+end
+```
+
+I've supplied two particular runs.
+Both analysts got their first head on toss four and drew ticket one.
+Both had **193 failures in 1,024 simulations**.
+
+The third report uses the first 324 simulations.
+It allows 54 failures.
+The fourth allows 192.
+
+Move a single failure from the first block to the second.
+The third report goes from zero to \$666.
+The fourth stays at zero.
+
+That gives us a downward revision of \$666 on a job we pick once in 16,384 attempts.
+
+**Minus \$10,911,744.**
+
+"Shall I put that down as the maximum loss?"
+
+"I just picked four because the answer fitted on the screen."
+
+</details>
+
+## A hard limit
+
+IT has quite reasonably asked why somebody who was given a budget of one simulation has just requisitioned 1,024.
+
+You explain.
+
+They've put a limit of a million calls on each valuation.
+If the requested number exceeds the limit, the job is rejected and the system records a zero.
+
+B7 is now **24%**.
+
+**How often does the limit bite? What's the new expected estimate?**
+
+<details>
+<summary class="text-body mb-2"><strong>Open a support ticket</strong></summary>
+
+The last job they'll let us run is number 22.
+It needs 937,024 calls.
+Number 23 needs 1,119,364.
+
+Even if every subsequent hat were as small as hat 23, the chance of rejecting a job would be at most
+
+$$
+\frac1{n_{23}}\sum_{j>22}2^{-j}
+=\frac{2^{-22}}{n_{23}}.
+$$
+
+Fewer than **one in four trillion**.
+
+"Can we call that negligible?"
+
+Let's see.
+
+We already worked out what happens when we only pay for the first $J$ possible revisions.
+Their contributions add up to the expected value of report $J$.
+
+So all we need is the chance that report 22 comes out at \$666.
+No need to sit here and wait for a job to get rejected.
+
+```{julia}
+function capped(j, p)
+    return 666 * cdf(Binomial(budget(j), p), j^4 - j^3)
+end
+
+job(j) = 0.5^j / budget(j)
+@printf("No calls      %.2f%%\n", 100 * (1 - sum(job, 1:60)))
+@printf("Rejected      %.5g\n\n", sum(job, 23:60))
+
+for j in (20, 22, 24, 25, 26, 30)
+    @printf("%9d calls   \$%10.6f\n", budget(j), capped(j, 0.24))
+end
+```
+
+I stopped the two probability sums at 60.
+The chance of even needing a 61st coin toss is $2^{-60}$.
+
+With B7 at 24% the population bear case is **\$666**.
+With the limit in place the expected estimate rounds to **66 cents**.
+
+```{julia}
+#| echo: false
+#| fig-alt: "The capped mean rises in steps from zero to 666 dollars. As the failure rate increases from 23% to 24.5%, the steps move to much larger budgets. A million calls gives about 66 cents at 24%."
+function capplot()
+    fig = Figure(size=(680, 390), fontsize=20, backgroundcolor="#fffaf2")
+    ax = Axis(fig[1, 1]; xlabel="Limit on calls per valuation (millions)",
+        ylabel="Mean estimate (dollars)", xscale=log10,
+        xticks=([1e4, 1e5, 1e6, 1e7, 1e8], ["0.01", "0.1", "1", "10", "100"]),
+        yticks=[0, 333, 666], topspinevisible=false, rightspinevisible=false,
+        xgridvisible=false, backgroundcolor=:transparent)
+    levels = 7:73
+    vlines!(ax, 1e6; linewidth=1.5, color=:grey55)
+    for (p, label, colour, style) in (
+        (0.23, "23%", "#077461", :solid),
+        (0.24, "24%", "#a42337", :dash),
+        (0.245, "24.5%", "#22375a", :dot),
+    )
+        stairs!(ax, budget.(levels), capped.(levels, p);
+            step=:post, label, color=colour, linestyle=style, linewidth=3.5)
+    end
+    scatter!(ax, [1e6], [capped(22, 0.24)]; color="#a42337", markersize=13)
+    axislegend(ax; position=:lt, orientation=:horizontal, framevisible=false,
+        labelsize=18, padding=1)
+    ylims!(ax, -38, 818)
+    xlims!(ax, 1e4, 1.12e8)
+    return fig
+end
+
+capplot()
+```
+
+The grey line marks IT's limit.
+The mean changes only when the limit lets another job through.
+The closer B7 gets to a quarter from below, the longer we have to wait for the cutoff to get past it.
+
+IT closes the ticket.
+
+> Fewer than one job in a trillion affected.
+
+</details>
+
+## Procurement
+
+IT has agreed to lift the limit.
+Procurement has renegotiated the contract.
+
+Previously a simulation cost a dollar.
+The first one will now cost a cent.
+Each subsequent call on the same job will cost 0.01% more than the previous one.
+The price resets for each valuation.
+
+"You can start again from scratch," says Mammon. "Pick any distribution you like for the number of calls."
+
+He'll even waive the budget of one.
+All he wants is an unbiased estimate for every B7 and finite variance when B7 is a quarter.
+
+**Can you get the expected bill below a dollar? What if you negotiate a smaller increase?**
+
+<details>
+<summary class="text-body mb-2">A hint from Procurement</summary>
+
+If I turn B7 down a tiny bit, how much more likely can any particular sequence of a million results become?
+
+What about a sequence of $N$ results?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Read the contract</strong></summary>
+
+Write $r$ for the multiplier.
+We've agreed to $r=1.0001$, but anything strictly bigger than one will do.
+
+The bill for $N$ calls, in cents, is
+
+$$
+\frac{r^N-1}{r-1}.
+$$
+
+Suppose the expected bill is finite.
+Then $E[r^N]$ is finite.
+
+Set B7 to a quarter and run your new procedure.
+Keep the entire record, including your private coin tosses, the number of calls and the result of each one.
+
+Now turn B7 down to $p$, just below a quarter.
+
+What's the likelihood ratio for that record?
+
+- The coins and the choice of $N$ cost us a factor of one.
+- Each failure costs us a factor of $4p$, less than one.
+- Each success gives us a factor of $(1-p)/(3/4)$, just above one.
+
+Call the product $L_p$.
+The most favourable record would be $N$ successes.
+
+Choose $p$ close enough to a quarter that even a success gives us at most $\sqrt r$.
+Then for **every** record,
+
+$$
+L_p\le r^{N/2}.
+$$
+
+We want the expectation of the estimate at the new setting.
+We can take it at the old setting and weight each record by $L_p$.
+
+$$
+E_p[Y]=E_{1/4}[YL_p].
+$$
+
+For any particular finite record, $L_p$ goes to one as $p$ approaches a quarter.
+Can we take that limit inside the expectation?
+
+Well, $|YL_p|$ is bounded by $|Y|r^{N/2}$.
+By Cauchy–Schwarz the expectation of that bound is at most
+
+$$
+\sqrt{E_{1/4}[Y^2]}\,\sqrt{E[r^N]}.
+$$
+
+Risk asked for the first factor to be finite.
+Procurement asked for the second.
+
+So yes, by dominated convergence,
+
+$$
+\lim_{p\uparrow1/4} E_p[Y]=E_{1/4}[Y].
+$$
+
+The left-hand side is \$666.
+The right-hand side is zero.
+
+**The expected bill is infinite.**
+
+We didn't use a single detail of the estimator we built.
+We didn't even use the figure of 0.01%.
+
+"How much were we spending per valuation under the old contract?"
+
+"A dollar."
+
+"And what have we told the board?"
+
+"That we've cut the cost of the first simulation by 99%."
 
 </details>
 

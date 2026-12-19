@@ -13,7 +13,71 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/importancesamplers.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 12 Nov 2026 15:46:22 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 17:55:29 GMT</lastBuildDate>
+  <item>
+    <title>ImportanceSamplers.jl v0.0.2</title>
+    <link>https://github.com/JuliaBayes/ImportanceSamplers.jl/releases/tag/v0.0.2</link>
+    <guid isPermaLink="false">github-release:489313458</guid>
+    <pubDate>Sat, 19 Dec 2026 17:55:29 GMT</pubDate>
+    <category>ImportanceSamplers.jl</category>
+    <description>&lt;p&gt;Breaking changes Replace resample(rng, samples) with draws, next_rng = resample_next(rng, samples). Pass a PureRNGs stream and use the returned stream for the next draw. Custom proposals implement PureRNGs.rand_next(rng, proposal) instead…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;ImportanceSamplers v0.0.2&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/compare/v0.0.1...v0.0.2&quot;&gt;Diff since v0.0.1&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;Breaking changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Replace &lt;code&gt;resample(rng, samples)&lt;/code&gt; with &lt;code&gt;draws, next_rng = resample_next(rng, samples)&lt;/code&gt;. Pass a PureRNGs stream and use the returned stream for the next draw.&lt;/li&gt;
+&lt;li&gt;Custom proposals implement &lt;code&gt;PureRNGs.rand_next(rng, proposal)&lt;/code&gt; instead of &lt;code&gt;Random.rand&lt;/code&gt; and return &lt;code&gt;(sample, next_rng)&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Custom LAIS transitions return &lt;code&gt;(next_rng, failure)&lt;/code&gt; from &lt;code&gt;transition!&lt;/code&gt;. Return &lt;code&gt;nothing&lt;/code&gt; as the second element on success.&lt;/li&gt;
+&lt;li&gt;Sampling and retargeting consume one &lt;code&gt;UInt64&lt;/code&gt; from an explicit &lt;code&gt;Random.AbstractRNG&lt;/code&gt; to seed Philox4x32. The same seed no longer reproduces 0.0.1 draws.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Native PureRNGs continuation across sampling, adaptation, transitions, and resampling.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;current_rng&lt;/code&gt; snapshots prepared streams.&lt;/li&gt;
+&lt;li&gt;Retain mapped coordinates and Jacobians during importance draws without recording adaptation or MCMC trials.&lt;/li&gt;
+&lt;li&gt;Optional &lt;code&gt;save_logtargets=true&lt;/code&gt; retains sampling-coordinate target log densities without reevaluation.&lt;/li&gt;
+&lt;li&gt;Native fixed-length HMC transitions and Hamiltonian adaptive importance sampling.&lt;/li&gt;
+&lt;li&gt;Optional local marginal-width adaptation for LAIS and HAIS.&lt;/li&gt;
+&lt;li&gt;Batched value/gradient callbacks for HMC and first-order GRAMIS accelerator execution.&lt;/li&gt;
+&lt;li&gt;Native proposal moments and scale-factor access, with optional Gaussian conversion to Distributions.jl.&lt;/li&gt;
+&lt;li&gt;Native Pareto-smoothed importance sampling with tail diagnostics and separate smoothed results.&lt;/li&gt;
+&lt;li&gt;Fitted pairwise quadratic transport with weighted moment or cached-score fitting.&lt;/li&gt;
+&lt;li&gt;Pilot-fitted score control variates for scalar weighted expectations.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Device transfer preserves the native random stream without reseeding.&lt;/li&gt;
+&lt;li&gt;Require PureRNGs 0.0.4 and, when loaded, Distributions 0.25.126 or later in the 0.25 series.&lt;/li&gt;
+&lt;li&gt;Document batch-target sample ordering, including proposal banks and AMIS round concatenation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Restore homogeneous continuous univariate mixtures and supported truncated distributions in CPU importance sampling. Score each mixture as one proposal and resolve narrow or remote truncation probabilities separately.&lt;/li&gt;
+&lt;li&gt;Preserve Float32 Gaussian conversion with older Distributions covariance aliases.&lt;/li&gt;
+&lt;li&gt;Retain completed draws after a proposal transform fails or a later random buffer exhausts the stream.&lt;/li&gt;
+&lt;li&gt;Respect explicit Reactant client and device selection during preparation and compiled operations.&lt;/li&gt;
+&lt;li&gt;Reuse compiled Reactant operations across changes to RNG keys and stream positions.&lt;/li&gt;
+&lt;li&gt;Preserve the inferred type of the continued RNG in CUDA resampling.&lt;/li&gt;
+&lt;li&gt;Fix accelerator AutoEnzyme gradients for reductions over sampled parameters.&lt;/li&gt;
+&lt;li&gt;Fix cold CUDA HMC execution with reduction-based target functions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Retain sampling coordinates and fix device gradients (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6447340266&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/24&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/24/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/24&quot;&gt;#24&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Use PureRNGs across backends (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6454347595&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/25&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/25/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/25&quot;&gt;#25&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Use registered PureRNGs 0.0.2 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6456898474&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/26&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/26/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/26&quot;&gt;#26&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Use native PureRNGs on every backend (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6490593782&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/27&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/27/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/27&quot;&gt;#27&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Use PureRNGs 0.0.3 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6515390641&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/28&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/28/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/28&quot;&gt;#28&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Release 0.0.2 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6515628834&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/29&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/29/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/29&quot;&gt;#29&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Correct signal-background benchmark accuracy checks (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6802189181&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/32&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/32/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/32&quot;&gt;#32&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Restore mixture and truncated proposals with PureRNGs 0.0.4 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7123800636&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/33&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/33/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/33&quot;&gt;#33&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Prepare ImportanceSamplers 0.0.2 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7124717904&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/34&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/pull/34/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/pull/34&quot;&gt;#34&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Closed issues:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Signal-background reference is 8% low on the coordinate-3 variance; IS and AMIS are low against a longer reference (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6720028353&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/31&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/ImportanceSamplers.jl/issues/31/hovercard&quot; href=&quot;https://github.com/JuliaBayes/ImportanceSamplers.jl/issues/31&quot;&gt;#31&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>ImportanceSamplers.jl v0.0.1</title>
     <link>https://github.com/JuliaBayes/ImportanceSamplers.jl/releases/tag/v0.0.1</link>

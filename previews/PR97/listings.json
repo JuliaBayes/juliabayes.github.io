@@ -1,0 +1,31 @@
+[
+  {
+    "listing": "/snippets/index.html",
+    "items": [
+      "/snippets/entries/2026-12-19-wren-rwmh/index.html",
+      "/snippets/entries/wren_new_individuals/index.html"
+    ]
+  },
+  {
+    "listing": "/ecosystem/index.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/news/posts/2026-12-01-announcing-wren/index.html",
+      "/news/posts/2026-11-20-community-meeting-1/index.html"
+    ]
+  },
+  {
+    "listing": "/about/index.html",
+    "items": []
+  },
+  {
+    "listing": "/news/index.html",
+    "items": [
+      "/news/posts/2026-12-01-announcing-wren/index.html",
+      "/news/posts/2026-11-20-community-meeting-1/index.html"
+    ]
+  }
+]

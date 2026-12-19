@@ -35,6 +35,59 @@ Skip to main content
 <p>“Your visitor’s pass.”</p>
 <p>“Does it come off?”</p>
 <p>“Your access expires at six.”</p>
+<p>If you fancy a go, open <strong>Problem and questions</strong> and stop there. The worked solutions and the interview below contain spoilers.</p>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Problem and questions</strong>
+</summary>
+<p><strong>Setup</strong></p>
+<p>Roll a fair six-sided die independently. Start with €666. After <img src="https://latex.codecogs.com/png.latex?n"> rolls with <img src="https://latex.codecogs.com/png.latex?s"> sixes, bet the entire balance on the next roll. Put fraction <img src="https://latex.codecogs.com/png.latex?f=(s+1)/(n+2)"> on a six and the rest on a non-six. A winning €1 stake returns €6 on a six or €1.20 on a non-six, including the stake. The losing bet returns zero.</p>
+<p>Let <img src="https://latex.codecogs.com/png.latex?T"> be the first time non-sixes outnumber sixes. The two contracts use the same rolls and the same balance process.</p>
+<ul>
+<li><strong>Capped.</strong> Pay the balance at the earlier of <img src="https://latex.codecogs.com/png.latex?T"> and roll 666.</li>
+<li><strong>Uncapped.</strong> Pay the balance at <img src="https://latex.codecogs.com/png.latex?T">.</li>
+</ul>
+<p>The desk buys the capped contract and sells the uncapped contract for €666 each. Interest and fees are zero. Value each contract at its expected payout. Allow fractional cents.</p>
+<p><strong>Questions</strong></p>
+<ol type="1">
+<li>What is the value of the capped contract? Does the answer depend on the staking fractions?</li>
+<li>Is <img src="https://latex.codecogs.com/png.latex?T"> finite almost surely? Find its mean.</li>
+<li>Is the trade a perfect hedge? Find the uncapped value and the desk’s expected profit. Justify any exchange of a limit and an expectation.</li>
+<li>Simulate a million paired games. Explain the result and devise a simulation that estimates the expected profit reliably.</li>
+<li>Find the standard deviation of the trade’s profit. Prove your answer.</li>
+</ol>
+</details>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Worked solutions</strong>
+</summary>
+<p><strong>1. Capped value</strong></p>
+<p>With balance <img src="https://latex.codecogs.com/png.latex?w"> and fraction <img src="https://latex.codecogs.com/png.latex?f">, the two bets contribute <img src="https://latex.codecogs.com/png.latex?fw"> and <img src="https://latex.codecogs.com/png.latex?(1-f)w"> in expectation. Leave the balance unchanged after stopping. The conditional mean after each roll is the current balance, whatever fraction we chose before the roll. Iterating 666 times gives <strong>€666</strong>.</p>
+<p><strong>2. Duration</strong></p>
+<p>If <img src="https://latex.codecogs.com/png.latex?T%3En">, at least half the rolls were sixes. Each such binary sequence has probability at most <img src="https://latex.codecogs.com/png.latex?(5/36)%5E%7Bn/2%7D">. There are at most <img src="https://latex.codecogs.com/png.latex?2%5En"> sequences, so</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AP(T%3En)%5Cleq(%5Csqrt5/3)%5En.%0A"></p>
+<p>This bound is summable, so <img src="https://latex.codecogs.com/png.latex?T"> is finite almost surely with finite mean. After an initial six we need two successive one-step gains by the non-sixes. Each takes the original mean time <img src="https://latex.codecogs.com/png.latex?t">. Thus <img src="https://latex.codecogs.com/png.latex?t=1+2t/6">, giving <strong>1.5 rolls</strong>.</p>
+<p><strong>3. Uncapped value and profit</strong></p>
+<p>Let <img src="https://latex.codecogs.com/png.latex?P"> denote the real model. Under a second model <img src="https://latex.codecogs.com/png.latex?Q">, draw <img src="https://latex.codecogs.com/png.latex?p"> uniformly on <img src="https://latex.codecogs.com/png.latex?%5B0,1%5D"> once per game and roll independently with probability <img src="https://latex.codecogs.com/png.latex?p"> of a six. The posterior after <img src="https://latex.codecogs.com/png.latex?s"> sixes in <img src="https://latex.codecogs.com/png.latex?n"> rolls is <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7BBeta%7D(s+1,n-s+1)">. Its mean is <img src="https://latex.codecogs.com/png.latex?f">.</p>
+<p>The two possible balance multipliers are <img src="https://latex.codecogs.com/png.latex?6f"> and <img src="https://latex.codecogs.com/png.latex?6(1-f)/5">. Each is the predictive probability of the outcome under <img src="https://latex.codecogs.com/png.latex?Q"> divided by its probability under <img src="https://latex.codecogs.com/png.latex?P">. Multiplication along a path <img src="https://latex.codecogs.com/png.latex?x"> gives balance <img src="https://latex.codecogs.com/png.latex?666%5C,Q(x)/P(x)">.</p>
+<p>Summing over finite endings under <img src="https://latex.codecogs.com/png.latex?P">, the expected uncapped payout is <img src="https://latex.codecogs.com/png.latex?666%5C,Q(T%3C%5Cinfty)">.</p>
+<p>For fixed <img src="https://latex.codecogs.com/png.latex?p%3C1/2">, the game ends almost surely by the law of large numbers. For <img src="https://latex.codecogs.com/png.latex?1/2%3Cp%3C1">, any ending has one more non-six than six. Its probability under <img src="https://latex.codecogs.com/png.latex?p"> is <img src="https://latex.codecogs.com/png.latex?(1-p)/p"> times its probability under <img src="https://latex.codecogs.com/png.latex?1-p">. Summing gives the finishing probability <img src="https://latex.codecogs.com/png.latex?h(p)=(1-p)/p">. At <img src="https://latex.codecogs.com/png.latex?p=1/2">, the first roll gives <img src="https://latex.codecogs.com/png.latex?h=(1+h%5E2)/2">, hence <img src="https://latex.codecogs.com/png.latex?h=1">. At <img src="https://latex.codecogs.com/png.latex?p=1">, <img src="https://latex.codecogs.com/png.latex?h=0">.</p>
+<p>Averaging over <img src="https://latex.codecogs.com/png.latex?p"> gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac12+%5Cint_%7B1/2%7D%5E1%5Cfrac%7B1-p%7D%7Bp%7D%5C,dp%0A=%5Clog%202.%0A"></p>
+<p>The uncapped value is <strong>€461.64</strong> to the nearest cent. The expected profit is <strong>€204.36</strong>.</p>
+<p>For a cap of <img src="https://latex.codecogs.com/png.latex?n">, paths still running contribute <img src="https://latex.codecogs.com/png.latex?666%5C,Q(T%3En)"> euros to the expected payout. That tends to €204.36 even though <img src="https://latex.codecogs.com/png.latex?P(T%3En)"> tends to zero. The expected values of the capped balances therefore do not converge to the expected uncapped balance.</p>
+<p><strong>4. Simulation</strong></p>
+<p>The contracts can differ only if <img src="https://latex.codecogs.com/png.latex?T%3E666">, with probability below <img src="https://latex.codecogs.com/png.latex?10%5E%7B-85%7D"> by the bound in part 2. A million paired games will almost certainly show zero profit in every pair. In the run below, both sample mean payouts are €450.88.</p>
+<p>Instead, draw independent uniform values of <img src="https://latex.codecogs.com/png.latex?p"> and average <img src="https://latex.codecogs.com/png.latex?666(1-h(p))">. The estimator is unbiased and bounded. A million draws give €204.03 with a Monte Carlo standard error of €0.24.</p>
+<p><strong>5. Standard deviation</strong></p>
+<p>Let <img src="https://latex.codecogs.com/png.latex?X"> be the uncapped payout divided by 666. Let <img src="https://latex.codecogs.com/png.latex?A_m"> denote <img src="https://latex.codecogs.com/png.latex?m"> initial sixes. Then <img src="https://latex.codecogs.com/png.latex?P(A_m)=6%5E%7B-m%7D">. Summing over the finite endings beginning with that streak gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cmathbb%20E_P%5BX%5Cmathbf1_%7BA_m%7D%5D%0A=Q(A_m,T%3C%5Cinfty).%0A"></p>
+<p>Keeping only <img src="https://latex.codecogs.com/png.latex?p%3C1/2"> bounds the right side below by</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cint_0%5E%7B1/2%7Dp%5Em%5C,dp%0A=%5Cfrac%7B2%5E%7B-(m+1)%7D%7D%7Bm+1%7D.%0A"></p>
+<p>By Cauchy–Schwarz,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cmathbb%20E_P%5BX%5E2%5D%5Cgeq%0A%5Cfrac%7B(3/2)%5Em%7D%7B4(m+1)%5E2%7D.%0A"></p>
+<p>The bound diverges as <img src="https://latex.codecogs.com/png.latex?m"> grows. The capped payout is bounded, so the difference also has <strong>infinite variance</strong> and no finite standard deviation.</p>
+</details>
 <section id="the-trade" class="level2">
 <h2 class="anchored" data-anchor-id="the-trade">The trade</h2>
 <p>You’re interviewing for a job on the exotics desk at Mark666 Asset Management. Baal, who runs the desk, is just finishing a call.</p>

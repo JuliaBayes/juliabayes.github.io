@@ -475,6 +475,73 @@ window.Quarto = {
 <p>“Your visitor’s pass.”</p>
 <p>“Does it come off?”</p>
 <p>“Your access expires at six.”</p>
+<p>If you fancy a go, open <strong>Problem and questions</strong> and stop there. The worked solutions and the interview below contain spoilers.</p>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Problem and questions</strong>
+</summary>
+<p><strong>Setup</strong></p>
+<p>Roll a fair six-sided die independently. Start with €666. After <span class="math inline">\(n\)</span> rolls with <span class="math inline">\(s\)</span> sixes, bet the entire balance on the next roll. Put fraction <span class="math inline">\(f=(s+1)/(n+2)\)</span> on a six and the rest on a non-six. A winning €1 stake returns €6 on a six or €1.20 on a non-six, including the stake. The losing bet returns zero.</p>
+<p>Let <span class="math inline">\(T\)</span> be the first time non-sixes outnumber sixes. The two contracts use the same rolls and the same balance process.</p>
+<ul>
+<li><strong>Capped.</strong> Pay the balance at the earlier of <span class="math inline">\(T\)</span> and roll 666.</li>
+<li><strong>Uncapped.</strong> Pay the balance at <span class="math inline">\(T\)</span>.</li>
+</ul>
+<p>The desk buys the capped contract and sells the uncapped contract for €666 each. Interest and fees are zero. Value each contract at its expected payout. Allow fractional cents.</p>
+<p><strong>Questions</strong></p>
+<ol type="1">
+<li>What is the value of the capped contract? Does the answer depend on the staking fractions?</li>
+<li>Is <span class="math inline">\(T\)</span> finite almost surely? Find its mean.</li>
+<li>Is the trade a perfect hedge? Find the uncapped value and the desk’s expected profit. Justify any exchange of a limit and an expectation.</li>
+<li>Simulate a million paired games. Explain the result and devise a simulation that estimates the expected profit reliably.</li>
+<li>Find the standard deviation of the trade’s profit. Prove your answer.</li>
+</ol>
+</details>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Worked solutions</strong>
+</summary>
+<p><strong>1. Capped value</strong></p>
+<p>With balance <span class="math inline">\(w\)</span> and fraction <span class="math inline">\(f\)</span>, the two bets contribute <span class="math inline">\(fw\)</span> and <span class="math inline">\((1-f)w\)</span> in expectation. Leave the balance unchanged after stopping. The conditional mean after each roll is the current balance, whatever fraction we chose before the roll. Iterating 666 times gives <strong>€666</strong>.</p>
+<p><strong>2. Duration</strong></p>
+<p>If <span class="math inline">\(T&gt;n\)</span>, at least half the rolls were sixes. Each such binary sequence has probability at most <span class="math inline">\((5/36)^{n/2}\)</span>. There are at most <span class="math inline">\(2^n\)</span> sequences, so</p>
+<p><span class="math display">\[
+P(T&gt;n)\leq(\sqrt5/3)^n.
+\]</span></p>
+<p>This bound is summable, so <span class="math inline">\(T\)</span> is finite almost surely with finite mean. After an initial six we need two successive one-step gains by the non-sixes. Each takes the original mean time <span class="math inline">\(t\)</span>. Thus <span class="math inline">\(t=1+2t/6\)</span>, giving <strong>1.5 rolls</strong>.</p>
+<p><strong>3. Uncapped value and profit</strong></p>
+<p>Let <span class="math inline">\(P\)</span> denote the real model. Under a second model <span class="math inline">\(Q\)</span>, draw <span class="math inline">\(p\)</span> uniformly on <span class="math inline">\([0,1]\)</span> once per game and roll independently with probability <span class="math inline">\(p\)</span> of a six. The posterior after <span class="math inline">\(s\)</span> sixes in <span class="math inline">\(n\)</span> rolls is <span class="math inline">\(\mathrm{Beta}(s+1,n-s+1)\)</span>. Its mean is <span class="math inline">\(f\)</span>.</p>
+<p>The two possible balance multipliers are <span class="math inline">\(6f\)</span> and <span class="math inline">\(6(1-f)/5\)</span>. Each is the predictive probability of the outcome under <span class="math inline">\(Q\)</span> divided by its probability under <span class="math inline">\(P\)</span>. Multiplication along a path <span class="math inline">\(x\)</span> gives balance <span class="math inline">\(666\,Q(x)/P(x)\)</span>.</p>
+<p>Summing over finite endings under <span class="math inline">\(P\)</span>, the expected uncapped payout is <span class="math inline">\(666\,Q(T&lt;\infty)\)</span>.</p>
+<p>For fixed <span class="math inline">\(p&lt;1/2\)</span>, the game ends almost surely by the law of large numbers. For <span class="math inline">\(1/2&lt;p&lt;1\)</span>, any ending has one more non-six than six. Its probability under <span class="math inline">\(p\)</span> is <span class="math inline">\((1-p)/p\)</span> times its probability under <span class="math inline">\(1-p\)</span>. Summing gives the finishing probability <span class="math inline">\(h(p)=(1-p)/p\)</span>. At <span class="math inline">\(p=1/2\)</span>, the first roll gives <span class="math inline">\(h=(1+h^2)/2\)</span>, hence <span class="math inline">\(h=1\)</span>. At <span class="math inline">\(p=1\)</span>, <span class="math inline">\(h=0\)</span>.</p>
+<p>Averaging over <span class="math inline">\(p\)</span> gives</p>
+<p><span class="math display">\[
+\frac12+\int_{1/2}^1\frac{1-p}{p}\,dp
+=\log 2.
+\]</span></p>
+<p>The uncapped value is <strong>€461.64</strong> to the nearest cent. The expected profit is <strong>€204.36</strong>.</p>
+<p>For a cap of <span class="math inline">\(n\)</span>, paths still running contribute <span class="math inline">\(666\,Q(T&gt;n)\)</span> euros to the expected payout. That tends to €204.36 even though <span class="math inline">\(P(T&gt;n)\)</span> tends to zero. The expected values of the capped balances therefore do not converge to the expected uncapped balance.</p>
+<p><strong>4. Simulation</strong></p>
+<p>The contracts can differ only if <span class="math inline">\(T&gt;666\)</span>, with probability below <span class="math inline">\(10^{-85}\)</span> by the bound in part 2. A million paired games will almost certainly show zero profit in every pair. In the run below, both sample mean payouts are €450.88.</p>
+<p>Instead, draw independent uniform values of <span class="math inline">\(p\)</span> and average <span class="math inline">\(666(1-h(p))\)</span>. The estimator is unbiased and bounded. A million draws give €204.03 with a Monte Carlo standard error of €0.24.</p>
+<p><strong>5. Standard deviation</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be the uncapped payout divided by 666. Let <span class="math inline">\(A_m\)</span> denote <span class="math inline">\(m\)</span> initial sixes. Then <span class="math inline">\(P(A_m)=6^{-m}\)</span>. Summing over the finite endings beginning with that streak gives</p>
+<p><span class="math display">\[
+\mathbb E_P[X\mathbf1_{A_m}]
+=Q(A_m,T&lt;\infty).
+\]</span></p>
+<p>Keeping only <span class="math inline">\(p&lt;1/2\)</span> bounds the right side below by</p>
+<p><span class="math display">\[
+\int_0^{1/2}p^m\,dp
+=\frac{2^{-(m+1)}}{m+1}.
+\]</span></p>
+<p>By Cauchy–Schwarz,</p>
+<p><span class="math display">\[
+\mathbb E_P[X^2]\geq
+\frac{(3/2)^m}{4(m+1)^2}.
+\]</span></p>
+<p>The bound diverges as <span class="math inline">\(m\)</span> grows. The capped payout is bounded, so the difference also has <strong>infinite variance</strong> and no finite standard deviation.</p>
+</details>
 <section id="the-trade" class="level2">
 <h2 class="anchored" data-anchor-id="the-trade">The trade</h2>
 <p>You’re interviewing for a job on the exotics desk at Mark666 Asset Management. Baal, who runs the desk, is just finishing a call.</p>

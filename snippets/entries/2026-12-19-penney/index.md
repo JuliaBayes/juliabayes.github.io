@@ -23,22 +23,6 @@ Let's give the probability of heads $p$ a uniform prior.
 Given $p$, the tosses are independent, practice tosses and all.
 
 For any given $p$ we can calculate your chance of winning and the expected length of the game for all 15 replies.
-Let's make both [tracked quantities](https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/) in Wren.
-
-```{.julia .cell-code}
-using Wren, Wren.Dists, FlexiChains
-using Random: Xoshiro
-using Statistics: mean
-using DynamicHMC: default_warmup_stages
-import ForwardDiff
-
-@wren function game(n, races)
-    p ~ Beta(1, 1)
-    heads ~ Binomial(n, p)
-    @track wins = solve_race.(races, p, :win)
-    @track times = solve_race.(races, p, :time)
-end
-```
 
 After each toss we only need to remember the longest suffix that starts either sequence.
 For instance, if you pick `HHTH` and we toss `HHH`, we're back at `HH`.
@@ -78,6 +62,23 @@ end
 ```
 
 That's 15 little systems of linear equations per quantity.
+Let's make both [tracked quantities](https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/) in Wren.
+
+```{.julia .cell-code}
+using Wren, Wren.Dists, FlexiChains
+using Random: Xoshiro
+using Statistics: mean
+using DynamicHMC: default_warmup_stages
+import ForwardDiff
+
+@wren function game(n, races)
+    p ~ Beta(1, 1)
+    heads ~ Binomial(n, p)
+    @track wins = solve_race.(races, p, :win)
+    @track times = solve_race.(races, p, :time)
+end
+```
+
 Fortunately Wren skips both calculations when it evaluates the gradient.
 Passing `track=false` to `nuts` skips them for the saved draws too.
 Once we've got our draws, let's ask for just the win probabilities.

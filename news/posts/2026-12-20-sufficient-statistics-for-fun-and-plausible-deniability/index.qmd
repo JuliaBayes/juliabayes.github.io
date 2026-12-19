@@ -1,0 +1,732 @@
+---
+title: "Sufficient Statistics for Fun and Plausible Deniability"
+description: "A performance review at the Infernal Health and Safety Executive"
+author: "Jessica Cox"
+date: 2026-12-20
+categories: [Wren]
+fig-format: svg
+---
+
+"Why do you record the temperature of Hell in Fahrenheit?"
+
+"For the benefit of our European guests."
+
+Today we're going to make a [Wren](https://juliabayes.org/Wren.jl/) model considerably faster.
+We'll need a thermometer, a little bit of statistics and, towards the end, a solicitor.
+
+If you'd like to have a go yourself, open **Problem and questions** and stop there.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A furnace has produced $n=666{,}666{,}666$ readings in Fahrenheit.
+Convert them to Celsius using $y_i=(f_i-32)\times 5/9$.
+Given $\mu$ and $\sigma$, model the $y_i$ as independent normal observations with mean $\mu$ and standard deviation $\sigma$.
+
+Give $\mu$ a normal prior with mean 666 and standard deviation 5, and $\sigma$ an independent exponential prior with mean 1.
+
+The licence permits readings of at most 666°C.
+
+**Questions**
+
+1. A Wren model converts the entire log to Celsius and loops over the observations. How would you measure the cost of one log density and gradient evaluation?
+2. Which work can Julia do at compile time? Which work can you do once per data set? Where does `@iid` help?
+3. Reduce the data to three numbers. Write the likelihood of the summaries with `~` statements. Prove that the posterior for both parameters stays the same.
+4. Should the two models give the same log density? The same gradient? How would you check?
+5. Include the cost of preparing the data. How does the speedup depend on the number of evaluations?
+6. From the three numbers alone, can you tell whether the furnace breached its licence? Give a proof or a counterexample.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Measure the operation**
+
+Load ForwardDiff and run `@bmodel model AutoForwardDiff()`.
+Use the `lp_and_grad_bench` sample for the combined cost.
+Use the same backend and parameter values throughout.
+
+**2. Remove repeated work**
+
+Julia folds the literal `5 / 9` into a constant.
+Convert the fixed input array once before constructing the model.
+Use `@observe @iid y ~ Normal(μ, σ)` so Wren can share the normalising term across observations.
+
+**3. Sufficient statistics**
+
+Keep $n$, the sample mean $m$ and the centred sum of squares $S=\sum_i(y_i-m)^2$.
+Since $\sum_i(y_i-m)=0$,
+
+$$
+\begin{aligned}
+&\sum_i(y_i-\mu)^2\\
+&\quad=S+n(m-\mu)^2.
+\end{aligned}
+$$
+
+The parameter-dependent part of the log likelihood is
+
+$$
+-n\log\sigma-\frac{S+n(m-\mu)^2}{2\sigma^2}.
+$$
+
+Under the model, $m$ and $S$ are conditionally independent given $\mu,\sigma$.
+Their joint likelihood can be written as
+
+~~~{.julia}
+@observe m ~ Normal(μ, σ / sqrt(n))
+@observe S ~ Gamma((n - 1) / 2, 2σ^2)
+~~~
+
+The normal contributes $-\log\sigma$ and the gamma contributes $-(n-1)\log\sigma$.
+Their exponential terms give the quadratic penalty above.
+The priors are unchanged, so both models yield the same posterior.
+
+**4. Check the target**
+
+The observations differ, so the log densities can differ by a constant independent of the parameters.
+Compare changes in log density from a common reference point and compare gradients directly.
+Use the same parameterisation for both models.
+
+**5. Count the work**
+
+Let $a$ and $b$ be the times per evaluation for the loop and the summary model.
+Let $c$ be the one-off cost of conversion and summarisation.
+The speedup for $k$ evaluations is $ka/(c+kb)$.
+It tends to $a/b$.
+
+**6. Breaches**
+
+Each triple has mean 665°C and $S=6$.
+
+| Readings in °C | Breaches |
+|:--|--:|
+| 664, 664, 667 | 1 |
+| 663, 666, 666 | 0 |
+
+Repeat either triple 222,222,222 times.
+Both logs have the same $n$, $m$ and $S$.
+One records **222,222,222 breaches** and the other records **none**.
+
+</details>
+
+## The usual sort of performance review
+
+The Infernal Health and Safety Executive has received a complaint about the temperature of Furnace 6.
+
+"Who from?"
+
+"One of the occupants."
+
+"Is he still there?"
+
+Lucifer gives you a moment to think about that one.
+
+The furnace is licensed to run at up to 666°C.
+There's a very good thermometer in it and, as luck would have it, somebody's kept a log.
+
+"How many readings have you got?"
+
+"Six hundred and sixty-six million, six hundred and sixty-six thousand, six hundred and sixty-six."
+
+"Could you send me the file?"
+
+"I have done."
+
+"Ah. Is that why Outlook's stopped working?"
+
+Lucifer would like estimates of the mean and standard deviation of the temperature.
+He's already got somebody to write a model.
+Unfortunately, at the present rate of progress, a number of people will be eligible for parole before the first chain finishes.
+
+This is quite an achievement given the terms of their sentences.
+
+## Exhibit A
+
+We'll make our own copy of the log.
+I'm going to generate the readings in Celsius and convert them to Fahrenheit so that we can convert them back again.
+
+I have worked on rather more expensive projects which achieved considerably less.
+
+I'm using Julia 1.13.3 and Wren 0.3.1.
+There's a `Project.toml` and a `Manifest.toml` alongside this post.
+Run `julia --project=. -e 'using Pkg; Pkg.instantiate()'` in that directory.
+
+**A small courtesy to your laptop.** One vector of these readings takes 5.33 GB.
+We'll have several of them knocking about at the same time.
+Feel free to set `n = 666_666`.
+
+```{julia}
+using Wren, Wren.Dists
+using ForwardDiff, InteractiveUtils, Printf, Random, Statistics
+
+function readings(n)
+    f = randn(Xoshiro(666), n)
+    @. f = 32 + 1.8 * (665 + f)
+    return f
+end
+
+n = 666_666_666
+f = readings(n);
+```
+
+Here's the model I've been given.
+
+```{julia}
+#| output: false
+to_celsius(f) = (f - 32) * (5 / 9)
+
+@wren function furnace(f)
+    μ ~ Normal(666.0, 5.0)
+    σ ~ Exponential(1.0)
+    y = to_celsius.(f)
+    for i in eachindex(y)
+        @observe y[i] ~ Normal(μ, σ)
+    end
+end
+```
+
+We're treating the readings in Celsius as independent draws from a normal distribution given $\mu$ and $\sigma$.
+If you've ever watched a thermostat switch on and off, you may have some reservations about the independence assumption.
+
+You can raise those with the gentleman who specified the model.
+He's in Furnace 6.
+
+For now I'd like to make this particular model faster.
+
+## How slow is it?
+
+"Well, we started it on the third of June."
+
+"Which year?"
+
+I'd prefer to hear the results of this benchmark in my lifetime.
+Let's time something the sampler does an awful lot of.
+
+For NUTS that's evaluating the log density and its gradient.
+One draw can involve quite a few such evaluations.
+
+Wren has [`@bmodel`](https://juliabayes.org/Wren.jl/stable/howtos/benchmarking/) for this.
+Give it a model and it'll time the log density.
+Give it an automatic differentiation backend as well and it'll also time the two together.
+
+We've got two scalar parameters.
+I'll use `AutoForwardDiff()` throughout.
+
+```{julia}
+function measure(model)
+    result = @bmodel model AutoForwardDiff()
+    sample = result.lp_and_grad_bench
+    @printf("Log density              %10.4g s\n", result.lp_bench.time)
+    @printf("Log density and gradient %10.4g s\n", sample.time)
+    @printf("Bytes allocated          %10.0f\n", sample.bytes)
+    return sample.time
+end
+
+t_loop = measure(furnace(f));
+```
+
+I've pulled three numbers out of the result so we can compare them as we go.
+The last line is the number of bytes allocated **per evaluation of the log density and gradient**.
+
+Wren warms the code up first and reports the fastest sample.
+All four models have the same priors and use `@bmodel`'s default seed, so we're timing them at the same parameter values.
+These are timings on my M4 Pro.
+If you'd like to see the whole report, just run `@bmodel furnace(f) AutoForwardDiff()`.
+
+"Have we got a faster computer?"
+
+Yes.
+I'd like to know what we're doing with this one first.
+
+## A very long product
+
+Every time round that loop we have a normal distribution with exactly the same mean and standard deviation.
+
+For instance, the contribution of the normalising constant to the log likelihood is
+
+$$
+\sum_{i=1}^n -\log(\sigma\sqrt{2\pi}).
+$$
+
+How many times would you like to work out that logarithm?
+
+"Once."
+
+Good.
+How would you like to tell Wren that all the observations have the same distribution?
+
+```{julia}
+@wren function batched_furnace(f)
+    μ ~ Normal(666.0, 5.0)
+    σ ~ Exponential(1.0)
+    y = to_celsius.(f)
+    @observe @iid y ~ Normal(μ, σ)
+end
+
+t_iid = measure(batched_furnace(f));
+```
+
+That's all `@iid` means here.
+The readings are independent and identically distributed given the parameters.
+`@observe` tells Wren we've got the values of `y`.
+
+Wren has a specialised implementation for an array of independent normal observations.
+It can calculate the log normalising constant once, multiply it by `length(y)` and sum the squared standardised residuals.
+
+It's still got to visit every reading.
+
+And have a look at the allocation figure.
+
+"Isn't that about the size of the attachment I sent you?"
+
+It is.
+
+## A change of scale
+
+A helpful chap from IT suggests replacing `5 / 9` with `0.5555555555555556`.
+
+Before we do that, let's have a look at what Julia's made of our conversion function.
+
+```{julia}
+@code_typed to_celsius(1230.0)
+```
+
+There's a subtraction and a multiplication.
+Where's the division?
+
+Julia's already done it.
+Both operands are known at compile time.
+This is **constant folding**.
+
+"Well, the temperatures are constants too. We sent you the file on Tuesday."
+
+There's a small but rather important distinction here.
+You and I know that nobody's going to change the contents of that array between evaluations.
+
+Julia knows it's a `Vector{Float64}`.
+
+The expression `to_celsius.(f)` is inside the model.
+Each evaluation reads all 666,666,666 numbers, converts them and writes another 5.33 GB of perfectly good Celsius.
+
+Let's do that once.
+We'll keep the time it took for later.
+
+```{julia}
+@wren function furnace_celsius(y)
+    μ ~ Normal(666.0, 5.0)
+    σ ~ Exponential(1.0)
+    @observe @iid y ~ Normal(μ, σ)
+end
+
+convert_log(f) = to_celsius.(f)
+convert_log(f[1:10])
+conversion = @timed convert_log(f);
+y = conversion.value;
+@printf("Conversion, once         %10.4g s\n", conversion.time)
+t_celsius = measure(furnace_celsius(y));
+```
+
+The large allocation has gone.
+We're down from over five billion bytes to 112.
+We've also saved ourselves a trip through the entire file on every evaluation.
+
+I warmed the conversion function up on ten readings before timing it.
+The conversion itself uses all of them.
+
+There's a useful test for whether you can move a calculation out of a model.
+
+**If I change the parameters, does the answer change?**
+
+Converting Fahrenheit to Celsius is fine.
+Correcting for an *unknown* calibration error that we're trying to infer would be a rather different matter.
+
+"Could we move the log normalising constant out as well?"
+
+It's constant across the readings.
+It changes every time we change $\sigma$.
+
+Somebody's going to have to be a bit more specific about what they mean by *constant*.
+
+## A request from Records
+
+"Do you actually need to read them all?"
+
+That is a very good question to ask *after* you've sent me the file.
+
+Let's write down the log likelihood, leaving out the bits that depend on neither $\mu$ nor $\sigma$.
+
+$$
+\begin{aligned}
+\ell(\mu,\sigma)
+&=-n\log\sigma\\
+&\quad-\frac{1}{2\sigma^2}\sum_i(y_i-\mu)^2.
+\end{aligned}
+$$
+
+The only thing sending us back to the file is that sum.
+We can't work it out in advance because we don't know $\mu$.
+
+We do, however, know the sample mean.
+Call it $m$.
+
+What happens if we go via $m$ on the way from $y_i$ to $\mu$?
+
+$$
+y_i-\mu=(y_i-m)+(m-\mu).
+$$
+
+Square that and sum over all the readings.
+The cross term vanishes because $\sum_i(y_i-m)=0$.
+
+$$
+\sum_i(y_i-\mu)^2=S+n(m-\mu)^2,
+$$
+
+where
+
+$$
+S=\sum_i(y_i-m)^2.
+$$
+
+And there's our answer.
+We need the number of readings, their mean and the sum of squared deviations from that mean.
+
+```{julia}
+function summarise(y)
+    m = mean(y)
+    S = sum(x -> abs2(x - m), y)
+    return (length(y), m, S)
+end
+
+summarise(y[1:10])
+summary_run = @timed summarise(y);
+stats = summary_run.value
+@printf("Summary, once            %10.4g s\n", summary_run.time)
+println(stats)
+```
+
+We read the file twice to do that.
+Once to find the mean and once to calculate `S`.
+
+I know there's a formula involving the sum of the squares and the square of the sum.
+I'd quite like to keep the significant figures I've paid for.
+
+"How much space do the three numbers take?"
+
+On this machine, 24 bytes.
+
+"Would you mind sending those to me by email?"
+
+I would, actually.
+Outlook's still trying to open the first one.
+
+## Rewriting the model
+
+It's tempting to write down the log likelihood we've just derived and stick it straight into the model.
+
+We can do this with two ordinary `~` statements, though.
+We know the sampling distributions of both statistics.
+
+The sample mean has distribution
+
+$$
+m\sim\mathcal N\left(\mu,\frac{\sigma^2}n\right),
+$$
+
+where the second argument here is the **variance**.
+Wren's `Normal` takes the **standard deviation**.
+
+The other one you may remember from a statistics course.
+
+$$
+\frac{S}{\sigma^2}\sim\chi^2_{n-1}.
+$$
+
+"Why have we lost a degree of freedom?"
+
+We're in Hell.
+You've done quite well to hang on to the other 666,666,665.
+
+<details>
+<summary class="text-body mb-2"><strong>Where did it go? And why can we multiply the two densities?</strong></summary>
+
+Take the vector of readings and subtract $\mu$ from each entry, then divide by $\sigma$.
+We've got $n$ independent standard normal variables.
+
+Rotate the axes so the first one points along the vector of ones.
+The new coordinates are still independent standard normals, since the joint density depends only on squared distance from the origin.
+
+The first coordinate is the projection onto that unit vector,
+
+$$
+\frac{\sqrt n(m-\mu)}\sigma.
+$$
+
+That gives us the distribution of the mean.
+
+Subtracting off that projection leaves the vector with entries $(y_i-m)/\sigma$.
+Its squared length is $S/\sigma^2$.
+In our rotated coordinates that's the sum of the squares of the other $n-1$ standard normals.
+
+There's your chi-squared distribution.
+And the first coordinate has absolutely nothing to do with the remaining ones, given the parameters.
+
+</details>
+
+Now, be a little careful here.
+We've observed `S`.
+We haven't observed `S / σ^2`, what with us trying to find out what `σ` is.
+
+If you simply evaluate the chi-squared density at `S / σ^2` you'll miss a factor of $1/\sigma^2$ in the density of `S`.
+That would be a particularly unfortunate thing to mistake for a constant.
+
+A chi-squared variable with $\nu$ degrees of freedom is a gamma variable with shape $\nu/2$ and scale 2.
+Multiplying it by $\sigma^2$ multiplies the scale by $\sigma^2$.
+
+```{julia}
+@wren function ledger(n, m, S)
+    μ ~ Normal(666.0, 5.0)
+    σ ~ Exponential(1.0)
+    @observe m ~ Normal(μ, σ / sqrt(n))
+    @observe S ~ Gamma((n - 1) / 2, 2σ^2)
+end
+
+t_ledger = measure(ledger(stats...));
+```
+
+Have another look at that timing.
+The first model took seconds to evaluate the log density and its gradient.
+We're now counting nanoseconds.
+
+"Is that in seconds?"
+
+Yes.
+
+"Can I have it in something a bit more flattering?"
+
+## Before we tell anybody
+
+I can give you a much faster version of that model if you're prepared to be fairly relaxed about which posterior you get.
+
+I'd like to check ours.
+
+Let's take the four models and try the same three points in each.
+`VecModel` gives us the vector interface Wren uses for inference.
+The coordinates in this example are $\mu$ and $\log\sigma$.
+
+`lp_and_grad` returns the log density in those coordinates, including the Jacobian of the transformation, and its gradient.
+
+Should all four log densities agree?
+
+<details>
+<summary class="text-body mb-2"><strong>Compare the two likelihoods</strong></summary>
+
+The first three models give the density of the whole log.
+The fourth gives the joint density of two summaries.
+They're densities on different spaces.
+
+What matters for our posterior is how the likelihood changes as we move from one parameter value to another.
+
+In the density of the mean, the bits involving the parameters are
+
+$$
+\frac1\sigma
+\exp\left(-\frac{n(m-\mu)^2}{2\sigma^2}\right).
+$$
+
+In the gamma density they're
+
+$$
+\frac1{\sigma^{n-1}}
+\exp\left(-\frac S{2\sigma^2}\right).
+$$
+
+Multiply them together and we've recovered every term involving $\mu$ or $\sigma$ in the original likelihood.
+
+There's a factor left over that depends only on the data.
+It cancels when we normalise the posterior.
+It would be a mistake to compare the raw log densities as a measure of which model fits better.
+
+</details>
+
+So we expect a **constant difference** in log density and the **same gradient**.
+
+At each point we'll subtract `ledger`'s log density from each of the other three.
+How far does that difference drift from its value at the first point?
+And what's the largest absolute difference in any component of the gradient?
+
+```{julia}
+function probe(model)
+    vm = VecModel(model, AutoForwardDiff())
+    points = ([665.0, 0.0], [664.9, log(1.3)], [665.3, log(0.7)])
+    results = map(x -> lp_and_grad(vm, x), points)
+    return first.(results), hcat(last.(results)...)
+end
+
+function check(models, reference)
+    ref, grad = probe(reference)
+    for (name, model) in pairs(models)
+        lp, g = probe(model)
+        gap = lp .- ref
+        drift = maximum(abs, gap .- first(gap))
+        error = maximum(abs, g .- grad)
+        @printf("%-10s %13.6g %10.3g %10.3g\n",
+                name, gap[1], drift, error)
+    end
+end
+
+models = (loop=furnace(f), iid=batched_furnace(f),
+          once=furnace_celsius(y));
+println("                 Offset      Drift   Gradient")
+check(models, ledger(stats...))
+```
+
+That's quite an offset.
+
+We've added up hundreds of millions of floating-point numbers in different orders, so a little numerical disagreement is to be expected.
+The algebra tells us why the posteriors agree.
+The numerical check is there in case I've written down some other model entirely.
+
+"I've put in the report that we've improved the log density by nearly a billion."
+
+Could you take that out, please?
+
+## A small matter of expenses
+
+You can get a quite spectacular figure for the speedup by dividing the first timing by the last one.
+
+I've been asked to do precisely that for the executive summary.
+
+Before we do, let's put the conversion and the two passes through the data back on the bill.
+
+Suppose we want $k$ evaluations of the log density and gradient.
+For the original loop the cost is $k$ lots of the first timing.
+For `ledger` it's
+
+$$
+t_\text{convert}+t_\text{summarise}+k\,t_\text{ledger}.
+$$
+
+```{julia}
+function costs(k)
+    c, s = conversion.time, summary_run.time
+    return (k * t_loop, k * t_iid,
+            c + k * t_celsius, c + s + k * t_ledger)
+end
+
+@printf("Excluding preparation   %10.0f×\n",
+        t_loop / t_ledger)
+println("Including preparation")
+for k in (1, 10, 100, 1_000, 10_000)
+    loop, _, _, short = costs(k)
+    @printf("    k = %6d            %10.1f×\n", k, loop / short)
+end
+```
+
+```{julia}
+#| echo: false
+#| fig-alt: "Projected time including data preparation. The loop, IID and Celsius models get more expensive as the number of evaluations grows. The summary model stays close to the cost of preparing the readings over this range."
+using CairoMakie
+
+function plot_costs()
+    fig = Figure(size=(680, 480), fontsize=20, backgroundcolor="#fffaf2")
+    ticks = ([1, 10, 100, 1000, 10000], ["1", "10", "100", "1,000", "10,000"])
+    ax = Axis(fig[1, 1]; xlabel="Log density and gradient evaluations",
+        ylabel="Estimated total time (seconds)", xscale=log10, yscale=log10,
+        xticks=ticks, yticks=ticks, backgroundcolor=:transparent,
+        topspinevisible=false, rightspinevisible=false)
+    ks = round.(Int, 10 .^ range(0, 4; length=120)) |> unique
+    times = costs.(ks)
+    for (i, label, colour, style) in (
+        (1, "Loop", "#a42337", :solid),
+        (2, "@iid", "#674796", :dash),
+        (3, "Convert once", "#225275", :dot),
+        (4, "Summarise", "#00714f", :dashdot),
+    )
+        lines!(ax, ks, getindex.(times, i); label, color=colour,
+               linewidth=3.5, linestyle=style)
+    end
+    axislegend(ax; position=:lt, framevisible=false, labelsize=18,
+               patchsize=(42, 18), padding=1)
+    return fig
+end
+
+plot_costs()
+```
+
+Here I've used the measured times to **estimate** the total cost.
+I haven't sat here and run the original loop ten thousand times.
+
+The first two models do the conversion on every evaluation.
+The third does it once.
+The fourth does it once, calculates the summaries and is then remarkably difficult to distinguish from a horizontal line.
+
+None of these figures includes generating the data, compiling the models or running a sampler.
+They won't tell you how many evaluations NUTS will need to give you a decent estimate of anything.
+
+They will tell you why I'd quite like to be using the fourth model when it does.
+
+"Which figure do you want for the executive summary?"
+
+"Whichever one needs the most commas."
+
+## Sufficient for what?
+
+The inspector has arrived.
+
+"Did the temperature ever exceed 666°C?"
+
+"We can give you a very good estimate of the mean."
+
+"How lovely. Did the temperature ever exceed 666°C?"
+
+Lucifer slides a small piece of paper across the table.
+
+"What's this?"
+
+"The sufficient statistics."
+
+Suppose the first three readings in the log were 664, 664 and 667°C.
+Or perhaps they were 663, 666 and 666°C.
+
+Both triples have mean 665°C.
+Both have a sum of squared deviations of 6.
+
+As luck would have it, 666,666,666 is divisible by three.
+
+```{julia}
+copies = 666_666_666 ÷ 3
+for logbook in ([664, 664, 667], [663, 666, 666])
+    n₀, m, S = summarise(logbook)
+    breaches = copies * count(>(666), logbook)
+    println((n=copies*n₀, mean=m, S=copies*S, breaches))
+end
+```
+
+The two possible logs give us **exactly the same posterior** for $\mu$ and $\sigma$.
+One records 222,222,222 breaches of the licence.
+The other records none.
+
+We can even give the inspector the same posterior predictive probability that the *next* reading exceeds 666°C in both cases.
+She's got a perfectly good reason for wanting to know about the previous ones.
+
+If that's a question you're going to be asked, keep the maximum as well.
+If she wants the dates, for God's sake keep the file.
+
+"Where are the original readings?"
+
+"We were advised we could dispose of them."
+
+"By your statistician?"
+
+"Certainly not. She was quite emphatic on that point."
+
+"Who advised you, then?"
+
+For the first time this morning the solicitor looks up from his notes.
+
+"I think that's sufficient."

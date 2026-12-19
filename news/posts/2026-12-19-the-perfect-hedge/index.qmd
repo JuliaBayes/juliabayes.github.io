@@ -1,0 +1,582 @@
+---
+title: "The Perfect Hedge"
+description: "A final-round interview at Mark666 Asset Management"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren, FlexiChains]
+fig-format: svg
+---
+
+"Right hand or forehead?"
+
+"Sorry?"
+
+"Your visitor's pass."
+
+"Does it come off?"
+
+"Your access expires at six."
+
+## The trade
+
+You're interviewing for a job on the exotics desk at Mark666 Asset Management.
+Baal, who runs the desk, is just finishing a call.
+
+"Done at six sixty-six."
+
+He hangs up and offers you his hand.
+You give him your left.
+
+"Still a bit hot?"
+
+You nod.
+
+He passes you the trade ticket.
+
+"Would you mind telling me what I've just bought?"
+
+It's a bet on a perfectly ordinary, fair, six-sided die.
+Each roll is independent.
+The game starts with €666 in the pot.
+Before each roll we bet the *entire* pot, split between two bets.
+
+| Bet | Return per €1 if it wins |
+|:----|-------------------------:|
+| A six | €6.00 |
+| Anything else | €1.20 |
+
+That includes your stake.
+The losing bet pays nothing.
+
+If we've had $s$ sixes in $n$ rolls so far, the fraction we put on a six is
+
+$$
+f = \frac{s+1}{n+2}.
+$$
+
+The rest goes on anything else.
+All the money we get back goes into the pot for the next roll.
+
+We stop **as soon as we've rolled more non-sixes than sixes, or after 666 rolls, whichever comes first**.
+The buyer gets whatever's in the pot when we stop.
+
+So we start with €333 on each bet.
+Roll a four and we're done.
+The buyer gets €399.60.
+Roll a six instead and we've got €1,998, two thirds of which goes on another six.
+
+"What do you reckon it's worth?"
+
+For the duration of the interview, interest rates are zero and the desk values a trade at its expected payout.
+Fractions of a cent are fine.
+Baal would like to see your working.
+
+<details>
+<summary class="text-body mb-2"><strong>Price the first ticket</strong></summary>
+
+Both bets are fair.
+Say there are $w$ euros in the pot.
+The first bet returns $6fw$ one time in six.
+The second returns $\frac65(1-f)w$ five times in six.
+
+Add the expected returns and we get
+
+$$
+fw+(1-f)w=w.
+$$
+
+Once the game stops, just leave the balance alone.
+Whether we're still playing or not, the expected balance after the next roll is whatever we've got now.
+
+Do that 666 times.
+
+**€666.**
+
+"Did you need to know how we split the bets?"
+
+"No."
+
+"Good," says Baal.
+
+</details>
+
+## The hedge
+
+Baal hands you a second ticket.
+He's sold this one, also for €666.
+
+Same pot size, same bets, **same rolls of the same die**.
+The two tickets differ by seven words.
+
+> We stop as soon as we've rolled more non-sixes than sixes~~, or after 666 rolls, whichever comes first~~.
+
+If we get to roll 666 with the game still going, the desk collects the balance on the first ticket.
+The second game carries on from that balance until the non-sixes take the lead.
+The desk then pays out the final balance.
+
+"So we're long the first one and short the second?"
+
+"Yes."
+
+"And how long does the second one usually take?"
+
+"I was rather hoping you'd tell me."
+
+Let $T$ be the first roll on which the non-sixes take the lead.
+
+**Is $T$ finite with probability one? How many rolls does it take on average?**
+
+<details>
+<summary class="text-body mb-2"><strong>Check the duration</strong></summary>
+
+If we're still going after $n$ rolls, at least half of them were sixes.
+Any particular sequence of sixes and non-sixes with that property has probability at most
+
+$$
+\left(\frac16\times\frac56\right)^{n/2}.
+$$
+
+There are at most $2^n$ sequences, so
+
+$$
+P(T>n)\leq(\sqrt{5}/3)^n.
+$$
+
+That tends to zero.
+Better still, we can sum the bound over $n$, so $\mathbb E[T]$ is finite.
+
+Now suppose the first roll is a six.
+We need the non-sixes to draw level and then to get one ahead.
+Each of those tasks takes as long on average as the original game.
+The die, unlike the pot, has no memory.
+
+So if the mean is $t$,
+
+$$
+t=1+\frac16(2t).
+$$
+
+**One and a half rolls.**
+
+You check the tickets again.
+One of them makes provision for a 666th roll.
+
+Bit pessimistic.
+
+</details>
+
+## The valuation
+
+Baal hands you a pen and points to the whiteboard.
+
+Write $W_n$ for the balance after $n$ rolls, leaving it alone once the non-sixes take the lead.
+
+Your first argument works for *any* finite cap.
+So for every $n$,
+
+$$
+\mathbb E[W_n]=666.
+$$
+
+The game ends almost surely.
+In fact, on almost every run there's a point beyond which $W_n$ is exactly $W_T$.
+
+You write one last line.
+
+$$
+666=\lim_{n\to\infty}\mathbb E[W_n]
+=\mathbb E[W_T].
+$$
+
+The two premiums cancel.
+The expected payouts cancel.
+Expected profit to the desk, precisely bugger all.
+
+**Would you sign that?**
+
+## The backtest
+
+"Before you do," says Baal, "you might like to see what the desk got."
+
+He slides two ledgers across the table.
+A million games, with one entry in each ledger per game.
+
+| | Bought | Sold |
+|:--|--:|--:|
+| Mean payout | €450.88 | €450.88 |
+| Longest game | 31 rolls | 31 rolls |
+
+**Every single pair of entries agrees to the cent.**
+
+"Well, there you are," you say. "Perfect hedge."
+
+"Splendid. Which of your two €666 valuations would you like to explain first?"
+
+<details>
+<summary class="text-body mb-2"><strong>Reproduce the two ledgers in Julia</strong></summary>
+
+```{julia}
+using Random: Xoshiro
+using Statistics: mean, std
+
+function game(rng, cap)
+    n = s = 0
+    capped = balance = 666.0
+    while 2s >= n
+        f = (s + 1) / (n + 2)
+        if rand(rng, 1:6) == 6
+            balance *= 6 * f
+            s += 1
+        else
+            balance *= 6 / 5 * (1 - f)
+        end
+        n += 1
+        if n <= cap
+            capped = balance
+        end
+    end
+    return (; capped, uncapped=balance, rolls=n)
+end
+
+rng = Xoshiro(666)
+ledger = [game(rng, 666) for _ in 1:1_000_000]
+profit = [g.capped - g.uncapped for g in ledger]
+
+(; capped=mean(g -> g.capped, ledger),
+   uncapped=mean(g -> g.uncapped, ledger),
+   mismatches=count(!iszero, profit),
+   longest=maximum(g -> g.rolls, ledger))
+```
+
+</details>
+
+We know the first ticket is worth €666.
+Our simulation is out by more than €200 on the one we can do in our heads.
+
+For the cap to matter we need at least 333 sixes in the first 666 rolls.
+The bound from the duration calculation gives
+
+$$
+P(T>666)\leq (5/9)^{333}.
+$$
+
+That's less than one chance in $10^{85}$.
+Those are the *only* games on which the tickets can differ.
+
+"How many more simulations would you like?" asks Baal.
+
+You have a look at your watch.
+
+**Where did the argument on the whiteboard go wrong? What's the desk's expected profit?**
+
+<details>
+<summary class="text-body mb-2">A hint from Baal</summary>
+
+Baal opens a drawer and produces a second die.
+
+"Is that one loaded?"
+
+"Yes. We draw its probability of a six uniformly between 0 and 1, once per game."
+
+"And which of the two contracts uses it?"
+
+"Neither."
+
+Suppose we'd been rolling that die all along.
+After $s$ sixes in $n$ rolls, what probability would you put on a six next?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Find the missing money</strong></summary>
+
+The last equality is the problem.
+We've taken a limit through an expectation.
+The time at which we stop has a lovely short tail.
+We haven't said a damned thing about the amount of money in the pot when we do.
+
+Let's see what we've been betting on.
+
+All we record is whether each roll was a six.
+Call the law of those rolls under the fair die $P$.
+
+Now imagine a second die.
+Draw its probability $p$ of a six uniformly between 0 and 1, once per game.
+Given $p$, the rolls are independent.
+Call this model $Q$.
+
+After $s$ sixes in $n$ rolls its posterior density is proportional to
+
+$$
+p^s(1-p)^{n-s}.
+$$
+
+That's a $\mathrm{Beta}(s+1,n-s+1)$.
+Its mean, and hence our predictive probability of a six, is
+
+$$
+\frac{s+1}{n+2}.
+$$
+
+That's the fraction of the pot we put on a six.
+
+"Oh, for God's sake."
+
+"We tend not to use that expression on the desk."
+
+Suppose the next roll is a six.
+The pot gets multiplied by $6f$.
+That's the probability of a six under $Q$ given the rolls so far, divided by its probability under $P$.
+
+For a non-six the same ratio is $(1-f)/(5/6)$.
+That's the other multiplier.
+
+Multiply along any particular sequence $x$ up to the point we're paid.
+The conditional probabilities multiply to give the probability of the sequence.
+So the entire payout is €666 times a *likelihood ratio*,
+
+$$
+666\,\frac{Q(x)}{P(x)}.
+$$
+
+Now average over the real die.
+Each sequence occurs with probability $P(x)$, which cancels the denominator.
+
+For the capped ticket, the possible endings exhaust all the ways the game can go under either die.
+We get €666, as promised.
+
+For the uncapped ticket we're summing over all the ways the game can **end**.
+
+$$
+\mathbb E_P[W_T]=666\,Q(T<\infty).
+$$
+
+We've already proved that the game ends with probability one.
+
+For the wrong bloody die.
+
+Fix the imaginary die's probability of a six at $p$.
+Write $h(p)$ for the chance the game ever ends.
+
+If $p<1/2$, the non-sixes eventually take the lead with probability one by the law of large numbers.
+
+If $1/2<p<1$, pick any sequence on which we stop.
+If it has $k$ sixes it must have exactly $k+1$ non-sixes.
+So its probability under $p$, divided by its probability under $1-p$, is
+
+$$
+\frac{p^k(1-p)^{k+1}}{(1-p)^k p^{k+1}}
+=\frac{1-p}{p}.
+$$
+
+That's the same for *every* ending.
+Under $1-p$ these probabilities sum to one, so under $p$ they sum to $(1-p)/p$.
+
+A die with $p=1$ never finishes.
+At $p=1/2$, we either finish immediately or need to make up two steps.
+The chance of doing both is $h^2$, so $h=(1+h^2)/2$ and $h=1$.
+
+Average over $p$ to get $Q(T<\infty)$.
+
+$$
+\frac12+\int_{1/2}^1\frac{1-p}{p}\,dp
+=\log 2.
+$$
+
+The desk collects €666 in expectation and pays out $666\log 2$ euros, about €461.64.
+
+**Expected profit, €204.36.**
+
+Here's where the money went.
+At any finite cap $n$, the games still going contribute
+
+$$
+666\,Q(T>n)
+$$
+
+euros to the expected payout, by the very same cancellation.
+
+Under the real die, the chance of seeing one of those games tends to zero.
+Their contribution to the mean tends to **€204.36**.
+
+You could move the cap to the heat death of the universe and still be out by the same amount.
+
+Baal asks if you'd care to put that in writing.
+
+</details>
+
+## Another million
+
+"I can get you another million draws," says Baal.
+"What would you like me to draw?"
+
+**Can you get a useful estimate of the desk's expected profit with that budget?**
+
+<details>
+<summary class="text-body mb-2"><strong>Run the second simulation</strong></summary>
+
+"A million values of $p$."
+
+"And how many times do we roll each die?"
+
+"None."
+
+For each $p$ we've just worked out the chance $h(p)$ of ever finishing.
+We can average that number directly.
+If we actually played the games under $Q$, a fair few of us would be here for eternity.
+
+Baal says this hasn't historically been a problem with retention.
+
+Let's use [Wren](https://juliabayes.org/Wren.jl/).
+For each draw of $p$, we track the contributions to the uncapped price and to the desk's profit.
+The capped ticket always settles, so its contribution is €666 for every $p$.
+
+```{julia}
+using Random: Xoshiro
+using Statistics: mean, std
+using Wren, Wren.Dists, FlexiChains
+
+finish(p) = p <= 0.5 ? 1.0 : (1 - p) / p
+
+@wren function other_die()
+    p ~ Uniform(0, 1)
+    @track uncapped = 666 * finish(p)
+    @track pnl = 666 - uncapped
+end
+
+draws = prior(Xoshiro(666), other_die(), 1_000_000; progress=false)
+pnl = vec(draws[@vn(pnl)])
+(; capped=666, uncapped=mean(draws[@vn(uncapped)]),
+   profit=mean(pnl), se=std(pnl) / sqrt(length(pnl)))
+```
+
+I get €204.03 with a Monte Carlo standard error of €0.24.
+
+The rectangle represents the full €666.
+The two areas give the exact split.
+The bit we keep is the probability that a game with the imaginary die goes on for ever, multiplied by €666.
+
+```{julia}
+#| echo: false
+#| fig-alt: "A game ends almost surely for any chance of a six up to one half. Above one half, the chance of finishing falls to zero. The two areas correspond to €461.64 and €204.36."
+using CairoMakie
+
+p = range(0, 1; length=501)
+h = finish.(p)
+
+fig = Figure(size=(570, 370), fontsize=19, backgroundcolor="#fffaf2")
+ax = Axis(fig[1, 1];
+    xlabel="Chance of a six on the imaginary die",
+    ylabel="Chance the game ends",
+    limits=(0, 1, 0, 1),
+    xticks=(0:0.25:1, ["0", "¼", "½", "¾", "1"]),
+    yticks=(0:0.25:1, ["0%", "25%", "50%", "75%", "100%"]),
+    xgridvisible=false, ygridvisible=false)
+band!(ax, p, zero(h), h; color="#d5e5fa")
+band!(ax, p, h, ones(length(p)); color="#f4cbba")
+lines!(ax, p, h; color="#312437", linewidth=2.5)
+text!(ax, 0.30, 0.44; text="Uncapped payout\n€461.64",
+    align=(:center, :center), color="#193963", font=:bold)
+text!(ax, 0.82, 0.73; text="Desk P&L\n€204.36",
+    align=(:center, :center), color="#802323", font=:bold)
+fig
+```
+
+</details>
+
+## Risk
+
+It's five to six.
+You put your coat on.
+
+"Quick one," says Azazel from Risk.
+
+You take your coat off.
+
+"What's the standard deviation of the P&L on the trade?"
+
+You glance at Baal's million rows of zeroes.
+
+**What's the actual standard deviation? Prove it.**
+
+<details>
+<summary class="text-body mb-2">A hint from Azazel</summary>
+
+Suppose the first $m$ rolls are all sixes.
+How much of the expected payout on the uncapped ticket comes from those games?
+
+You only need a lower bound.
+Try the imaginary dice with $p<1/2$.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Show the proof</strong></summary>
+
+Let $X=W_T/666$ be the uncapped payout per euro and $A_m$ the event that the first $m$ rolls are all sixes.
+
+Under the real die, $P(A_m)=6^{-m}$.
+
+How much do those games contribute to the mean of $X$?
+Use the same cancellation as before, summing only over endings that start with $m$ sixes.
+
+$$
+\mathbb E_P[X\mathbf 1_{A_m}]
+= Q(A_m, T<\infty).
+$$
+
+Even after $m$ sixes, every die with $p<1/2$ eventually finishes with probability one.
+Restrict the integral to those dice and we get
+
+$$
+\begin{aligned}
+\mathbb E_P[X\mathbf 1_{A_m}]
+&\geq \int_0^{1/2} p^m\,dp\\
+&=\frac{2^{-(m+1)}}{m+1}.
+\end{aligned}
+$$
+
+Now suppose $X$ has a finite second moment.
+Cauchy–Schwarz gives
+
+$$
+\mathbb E_P[X\mathbf 1_{A_m}]^2
+\leq \mathbb E_P[X^2]\,6^{-m}.
+$$
+
+Combining the two,
+
+$$
+\mathbb E_P[X^2]\geq
+\frac{(3/2)^m}{4(m+1)^2}.
+$$
+
+Pick $m$ as large as you fancy.
+
+The uncapped payout has an infinite second moment.
+The capped one is bounded, admittedly by the rather generous sum of $666\times 6^{666}$ euros.
+If their difference had a finite second moment, so would the uncapped payout.
+
+The desk's profit has a finite mean and **infinite variance**.
+There's a ceiling on what it can make and no limit to what it can lose.
+
+And that rather tidy standard error we got from Wren?
+That measures the uncertainty in our estimate of the mean.
+The numbers we averaged all lie between €0 and €666.
+
+Azazel turns the zero on the risk report on its side and gives it a wee squeeze in the middle.
+
+</details>
+
+It's six o'clock.
+
+You thank Baal for his time and go back down to reception.
+The turnstile won't budge.
+
+"My pass seems to have expired."
+
+"Yes."
+
+"I'm trying to *leave*."
+
+"Yes, you'll need a valid pass for that."

@@ -6,7 +6,9 @@ description: "Would you rather toss one coin six times or six coins once each? L
 categories: [Wren, FlexiChains]
 ---
 
-I'll give you €10 if you manage to toss $n$ heads in a row.
+Fancy a game?
+You pay me €1 for $n$ tosses.
+If they all land heads, I'll pay you €10.
 
 Unfortunately, I've got a rather dubious collection of coins.
 Each coin has its own probability of landing heads, drawn independently from `Uniform(0, 1)`.
@@ -100,6 +102,11 @@ The exact probability is $\tfrac{1}{4} \times \tfrac{1}{3} \times \tfrac{1}{2} =
 
 The tosses are independent *conditional on the bias*.
 Seeing heads tells us something about the coin we're holding, but absolutely nothing about the next one in the bag.
+
+So, was it worth the euro?
+Your expected profit in euros is $10\,P(H=n) - 1$.
+With six different coins you lose about 84 cents on average, and with our $3+2+1$ split you lose about 58 cents.
+Toss the same coin six times and suddenly *I'm* losing about 43 cents a game!
 
 I really should have specified different coins.
 

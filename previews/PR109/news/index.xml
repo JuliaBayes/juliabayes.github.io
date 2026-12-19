@@ -33,15 +33,14 @@ Skip to main content
 <p>When I was a quant, one of the bits of the job I rather enjoyed was interviewing people.</p>
 <p>I was particularly fond of questions to which you could give me the right answer in about five seconds. That left us the rest of the interview for the follow-up.</p>
 <p>“Why?”</p>
-<p>I’ve made one up for the blog in much the same vein. There are a couple of minor differences in the recruitment process.</p>
+<p>I’ve made up a question for the blog in much the same vein. There are a couple of minor differences in the recruitment process.</p>
 <p>For instance, we used to let people go home.</p>
 <section id="the-appointment" class="level2">
 <h2 class="anchored" data-anchor-id="the-appointment">The appointment</h2>
 <p>You’ve made it to the final round of interviews for a quantitative research position at Styx Securities (StyxSec).</p>
-<p>Your interviewer is Asmodeus. He hands you a quarter-zip and asks if you had any trouble with the crossing. He’d like to talk you through a problem the desk has been working on.</p>
+<p>Your interviewer is Asmodeus. He hands you a quarter-zip and asks if you had any trouble with the crossing. He’d like your opinion on a matter the desk has been looking into.</p>
 <p>The client is the Infernal Revenue Service.</p>
-<p>Mammon, Prince of Avarice and proprietor of the Ninth Circle’s most profitable casino, is under investigation.</p>
-<p>Asmodeus suspects that one of his games is rigged. Unfortunately, several million independent inspections have produced absolutely no evidence of wrongdoing.</p>
+<p>They’re investigating Mammon, Prince of Avarice and proprietor of the Ninth Circle’s most profitable casino. Asmodeus suspects Mammon has rigged one of the games. Unfortunately, several million independent inspections have turned up absolutely nothing.</p>
 <p>“For the purposes of this exercise,” says Asmodeus, “you’re the junior quant on the account.”</p>
 <p>He passes you a copy of the rules and your predecessor’s report. The report reads, in its entirety, “The game is fair by symmetry.”</p>
 <p>You ask what became of him.</p>
@@ -54,107 +53,26 @@ Skip to main content
 <section id="the-game" class="level2">
 <h2 class="anchored" data-anchor-id="the-game">The game</h2>
 <p>Mammon has a pack of 52 cards, numbered 1 to 52, and a roulette wheel with 53 pockets, numbered 0 to 52 in clockwise order. The wheel is nailed to the table. He shuffles the cards and deals them face up, one at a time.</p>
-<p>Start with a score of 1. Each time Mammon deals a card, do the following for <strong>each</strong> card already on the table.</p>
+<p>The score starts at 1. Whenever Mammon deals a new card, do the following for <strong>each</strong> card dealt before it.</p>
 <ol type="1">
-<li>Count the steps clockwise round the wheel from the earlier card to the new one.</li>
-<li>Multiply your score by that number.</li>
+<li>Count the steps clockwise round the wheel from the earlier card’s number to the new one.</li>
+<li>Multiply the score by that number of steps.</li>
 <li>Keep the remainder on division by 53.</li>
 </ol>
 <p>Suppose the first three cards are 51, 2 and 7.</p>
 <ul>
 <li>The 51 does bugger all.</li>
-<li>From 51 to 2 you go <img src="https://latex.codecogs.com/png.latex?51%20%5Cto%2052%20%5Cto%200%20%5Cto%201%20%5Cto%202">. Your score is now 4.</li>
-<li>From 51 to 7 is nine steps, and from 2 to 7 is five. Your score is now <img src="https://latex.codecogs.com/png.latex?4%20%5Ctimes%209%20%5Ctimes%205%20%5Cbmod%2053%20=%2021">.</li>
+<li>From 51 to 2 you go <img src="https://latex.codecogs.com/png.latex?51%20%5Cto%2052%20%5Cto%200%20%5Cto%201%20%5Cto%202">. The score is now 4.</li>
+<li>From 51 to 7 is nine steps, and from 2 to 7 is five. The score is now <img src="https://latex.codecogs.com/png.latex?4%20%5Ctimes%209%20%5Ctimes%205%20%5Cbmod%2053%20=%2021">.</li>
 </ul>
-<p>After all 52 cards, the house wins if the score is between 1 and 26 inclusive. Otherwise Asmodeus wins.</p>
+<p>Once all 52 cards have been dealt, the house wins if the score is between 1 and 26 inclusive. Otherwise the punter wins.</p>
+<p>The punter, it emerges, is Asmodeus.</p>
 <blockquote class="blockquote">
 <p><strong>Asmodeus, 09:12</strong></p>
 <p>Yes, I’ve declared my interest in the outcome of the investigation to Compliance. They’ve asked to be dealt in.</p>
 </blockquote>
-<p><strong>1.</strong> Suppose every possible order of the cards is equally likely. How often does the house win? What’s the probability of <em>each possible final score</em>?</p>
-<p><strong>2.</strong> Mammon claims he can set the probability of a house win to any <img src="https://latex.codecogs.com/png.latex?q"> he likes, including 0 and 1. He sets it once and shuffles independently for each game.</p>
-<p>Once he’s committed to an order, an inspector can ask to see the cards in any 50 distinct positions. They can choose each position after seeing the answers so far. Mammon can’t touch the pack. After the inspection, the pack is destroyed. The inspector never sees the score, the winner or anything else about that pack.</p>
-<p>Mammon guarantees that the <em>entire record</em> of any such inspection has exactly the same distribution as it would under a fair shuffle.</p>
-<p>Can he do it? What could you learn about <img src="https://latex.codecogs.com/png.latex?q"> from a billion such inspections? What would a warrant for <strong>one more card per pack</strong> buy you?</p>
-<p><strong>3.</strong> Find <em>every</em> way Mammon can distribute probability over the possible orders whilst keeping that guarantee.</p>
-<p>His solicitor, Mephistopheles, applies for a patent on the game. Could you change the rule for deciding who wins and pull the same stunt? Your rule must name a winner for every order of the cards. Mammon must still be able to guarantee a win for either side, at his discretion, and pass every inspection.</p>
-<p>Exchanging the names of the winners does not constitute a new invention.</p>
-<p><strong>4.</strong> A search of the premises uncovers two sets of accounts. Belphegor, it transpires, runs a franchise.</p>
-<p>These are complete records of separate, uninspected games.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Proprietor</th>
-<th style="text-align: right;">Games</th>
-<th style="text-align: right;">House wins</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Mammon</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">65</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Belphegor</td>
-<td style="text-align: right;">1,000,000</td>
-<td style="text-align: right;">501,500</td>
-</tr>
-</tbody>
-</table>
-<p>The court assigns each proprietor, independently, a prior probability of honesty of <img src="https://latex.codecogs.com/png.latex?1/2">. An honest proprietor shuffles fairly. A dishonest one draws <img src="https://latex.codecogs.com/png.latex?q"> <strong>once</strong> from a uniform distribution on <img src="https://latex.codecogs.com/png.latex?%5B0,1%5D"> and uses it for all his games. Games are independent given <img src="https://latex.codecogs.com/png.latex?q">.</p>
-<p>What’s the posterior probability that each proprietor is honest? The court convicts if the posterior probability of dishonesty exceeds 90%. Who gets convicted, and why?</p>
-<p><strong>Show your working throughout.</strong></p>
+<p>“I shall need to see your working,” says Asmodeus.</p>
 <p>The burden of proof rests with the prosecution. The burden of eternal damnation rests with the reader.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Request assistance with the wheel
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>What happens to the score if you exchange two neighbouring cards? What happens if you reverse the pack?</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Request assistance with the search warrant
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Write down everything the inspector saw. How many different packs could you have started with?</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Request assistance with the accounts
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Generate <img src="https://latex.codecogs.com/png.latex?n"> independent uniform random numbers and count how many fall below <img src="https://latex.codecogs.com/png.latex?q">. Now include <img src="https://latex.codecogs.com/png.latex?q"> in the list and sort it.</p>
-</div>
-</div>
-</div>
-<p>If you’d like to have a go, stop here.</p>
 </section>
 <section id="the-preliminary-investigation" class="level2">
 <h2 class="anchored" data-anchor-id="the-preliminary-investigation">The preliminary investigation</h2>
@@ -162,32 +80,45 @@ Skip to main content
 <p><strong>Asmodeus, 09:18</strong></p>
 <p>You may assume that 53 is prime. We had it checked by a second firm.</p>
 </blockquote>
-<p>Well, it’s a half, isn’t it? Just deal the cards in reverse order and the other chap wins.</p>
-<p>Let’s see how that’s going to work for us.</p>
-<p>Write <img src="https://latex.codecogs.com/png.latex?a_i"> for the <img src="https://latex.codecogs.com/png.latex?i">th card. Working modulo 53, the clockwise distance from <img src="https://latex.codecogs.com/png.latex?a_i"> to <img src="https://latex.codecogs.com/png.latex?a_j"> is just <img src="https://latex.codecogs.com/png.latex?a_j-a_i">. So that rather tedious business with the wheel gives us the score</p>
+<p>Suppose Mammon shuffles fairly, so that every order of the cards is equally likely. How often does the house win? What’s the probability of <em>each possible final score</em>?</p>
+<details>
+<summary class="text-body mb-2">
+A hint from Asmodeus
+</summary>
+<p>What happens to the score if you exchange two neighbouring cards? What happens if you reverse the pack?</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Show the working</strong>
+</summary>
+<p>“Half the time,” you say.</p>
+<p>“Why?”</p>
+<p>Well, that’s easy. Just deal the cards in reverse order and the other chap wins.</p>
+<p>Best check that before you say it out loud.</p>
+<p>Write <img src="https://latex.codecogs.com/png.latex?a"> for the order of the pack and <img src="https://latex.codecogs.com/png.latex?a_i"> for the <img src="https://latex.codecogs.com/png.latex?i">th card dealt. Working modulo 53, the clockwise distance from <img src="https://latex.codecogs.com/png.latex?a_i"> to <img src="https://latex.codecogs.com/png.latex?a_j"> is just <img src="https://latex.codecogs.com/png.latex?a_j-a_i">. We multiply once for each pair of cards, so the final score is</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0AS(a)%20=%20%5Cprod_%7Bi%3Cj%7D(a_j-a_i).%0A"></p>
 <p>Reversing the pack changes the sign of every single factor. There are <img src="https://latex.codecogs.com/png.latex?%5Cbinom%7B52%7D%7B2%7D=1326"> of them.</p>
 <p>Ah.</p>
 <p>Reversing the pack gives us <em>exactly the same score</em>.</p>
-<p>What if we exchange just the first two cards? The first factor changes sign. Every subsequent card sees the same two earlier cards, so all we’ve done to the remaining factors is change the order we multiply them in.</p>
-<p>The same argument works for any two neighbouring cards. In fact, swapping <em>any</em> two cards negates the score. If they’re <img src="https://latex.codecogs.com/png.latex?d"> places apart, move one along <img src="https://latex.codecogs.com/png.latex?d"> places, then move the other back <img src="https://latex.codecogs.com/png.latex?d-1"> places. That’s an odd number of neighbouring swaps.</p>
+<p>What if we exchange just the first two cards? The factor <img src="https://latex.codecogs.com/png.latex?a_2-a_1"> changes sign. Every subsequent card still sees the same two earlier cards, so all we’ve done to the remaining factors is change the order we multiply them in.</p>
+<p>The same argument works for any two neighbouring cards. In fact, swapping <em>any</em> two cards negates the score. If they’re <img src="https://latex.codecogs.com/png.latex?d"> places apart, move the first along <img src="https://latex.codecogs.com/png.latex?d"> places, then move the second back <img src="https://latex.codecogs.com/png.latex?d-1"> places. That’s an odd number of neighbouring swaps.</p>
 <p>If you’ve spotted a <a href="https://mathworld.wolfram.com/VandermondeDeterminant.html">Vandermonde determinant</a>, you’ve just saved yourself a paragraph.</p>
-<p>We can get to any order by swapping cards. So if the pack in order scores <img src="https://latex.codecogs.com/png.latex?V">, the only possible scores are <img src="https://latex.codecogs.com/png.latex?V"> and <img src="https://latex.codecogs.com/png.latex?-V">. Neither can be zero, since 53 is prime and none of the factors is zero modulo 53.</p>
-<p>One of those scores wins and one loses. Swapping the first two cards pairs every winning pack with a losing one. Under a fair shuffle each is as likely as its partner.</p>
-<p>So your predecessor was right.</p>
+<p>We can get to any order by swapping cards. So if the sorted pack scores <img src="https://latex.codecogs.com/png.latex?V">, the only possible scores are <img src="https://latex.codecogs.com/png.latex?V"> and <img src="https://latex.codecogs.com/png.latex?-V">. Neither can be zero, since 53 is prime and none of the factors is zero modulo 53.</p>
+<p>On the wheel those two numbers add up to 53. One is between 1 and 26 and the other between 27 and 52. Swapping the first two cards therefore pairs every win for the house with a win for Asmodeus. Under a fair shuffle each deal is as likely as its partner.</p>
+<p>“So my predecessor was right.”</p>
 <p>You glance down.</p>
-<p>“About the half,” you add.</p>
-<section id="which-half" class="level3">
-<h3 class="anchored" data-anchor-id="which-half">Which half?</h3>
+<p>“Assuming a fair shuffle,” you add.</p>
+<p><strong>Which pockets?</strong></p>
 <p>In the pack <img src="https://latex.codecogs.com/png.latex?1,2,%5Cldots,52">, the card numbered <img src="https://latex.codecogs.com/png.latex?j+1"> contributes <img src="https://latex.codecogs.com/png.latex?j%20%5Ctimes%20(j-1)%20%5Ctimes%20%5Ccdots%20%5Ctimes%201">. So, working modulo 53 throughout,</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0AV%20=%201!%5C,2!%5C,%5Ccdots%5C,51!.%0A"></p>
 <p>You could quite reasonably reach for Julia at this point. Asmodeus has given you a piece of chalk.</p>
-<p>Pair each non-zero residue with its multiplicative inverse. The only ones which are their own inverses are <img src="https://latex.codecogs.com/png.latex?1"> and <img src="https://latex.codecogs.com/png.latex?-1">, since <img src="https://latex.codecogs.com/png.latex?x%5E2-1=(x-1)(x+1)">. Hence <img src="https://latex.codecogs.com/png.latex?52!%20%5Cequiv%20-1">. That’s <a href="https://mathworld.wolfram.com/WilsonsTheorem.html">Wilson’s theorem</a>.</p>
+<p>To save a bit of chalk, start with <img src="https://latex.codecogs.com/png.latex?52!"> and pair each non-zero residue with its multiplicative inverse. The only ones which are their own inverses are <img src="https://latex.codecogs.com/png.latex?1"> and <img src="https://latex.codecogs.com/png.latex?-1">, since <img src="https://latex.codecogs.com/png.latex?x%5E2-1=(x-1)(x+1)">. Hence <img src="https://latex.codecogs.com/png.latex?52!%20%5Cequiv%20-1">. That’s <a href="https://mathworld.wolfram.com/WilsonsTheorem.html">Wilson’s theorem</a>.</p>
 <p>Now take the last <img src="https://latex.codecogs.com/png.latex?j"> factors off <img src="https://latex.codecogs.com/png.latex?52!">. They’re <img src="https://latex.codecogs.com/png.latex?-j,%5Cldots,-2,-1">, so</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Bgathered%7D%0A-1%20%5Cequiv%20(52-j)!%5C,(-1)%5Ej%20j!%20%5C%5C%0Aj!%5C,(52-j)!%20%5Cequiv%20(-1)%5E%7Bj+1%7D.%0A%5Cend%7Bgathered%7D%0A"></p>
-<p>Pair <img src="https://latex.codecogs.com/png.latex?1!"> with <img src="https://latex.codecogs.com/png.latex?51!">, <img src="https://latex.codecogs.com/png.latex?2!"> with <img src="https://latex.codecogs.com/png.latex?50!"> and so on, up to <img src="https://latex.codecogs.com/png.latex?25!"> with <img src="https://latex.codecogs.com/png.latex?27!">. Twelve pairs give <img src="https://latex.codecogs.com/png.latex?-1">, the rest give <img src="https://latex.codecogs.com/png.latex?1">. That leaves <img src="https://latex.codecogs.com/png.latex?26!"> sitting on its own.</p>
+<p>Pair <img src="https://latex.codecogs.com/png.latex?1!"> with <img src="https://latex.codecogs.com/png.latex?51!">, <img src="https://latex.codecogs.com/png.latex?2!"> with <img src="https://latex.codecogs.com/png.latex?50!"> and so on, up to <img src="https://latex.codecogs.com/png.latex?25!"> with <img src="https://latex.codecogs.com/png.latex?27!">. Twelve pairs give <img src="https://latex.codecogs.com/png.latex?-1"> and the rest give <img src="https://latex.codecogs.com/png.latex?1">, so the whole lot multiply to <img src="https://latex.codecogs.com/png.latex?1">. That leaves <img src="https://latex.codecogs.com/png.latex?26!"> sitting on its own.</p>
 <p>A wee bit of multiplication, taking remainders as we go, gives <img src="https://latex.codecogs.com/png.latex?25!%5Cequiv%207">. So <img src="https://latex.codecogs.com/png.latex?V%5Cequiv%2026%5Ctimes%207%5Cequiv%2023">.</p>
-<p>The house wins on <strong>23</strong> and Asmodeus wins on <strong>30</strong>. Each has probability <img src="https://latex.codecogs.com/png.latex?1/2">. The other 51 pockets are ornamental.</p>
+<p>The house wins on <strong>23</strong> and Asmodeus wins on <strong>30</strong>. Under a fair shuffle each has probability <img src="https://latex.codecogs.com/png.latex?1/2">. The other 51 pockets are ornamental.</p>
+<p>For those of you issued with Julia, here’s the pack in order, in reverse order and with just the first two cards exchanged.</p>
 <div id="2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><span class="kw" style="color: #003B4F;
 background-color: null;
@@ -283,38 +214,55 @@ font-style: inherit;">...</span>])</span></code></pre></div></div>
 <pre><code>(23, 23, 30)</code></pre>
 </div>
 </div>
-<p>An order we can reach from the sorted pack with an even number of swaps is called an <em>even permutation</em>. An odd number gives an <em>odd permutation</em>. We can’t get to the same order both ways, since we’d get two different scores.</p>
+<p>Starting from the sorted pack, an even number of swaps gives us an <em>even permutation</em> and a score of 23. An odd number gives us an <em>odd permutation</em> and a score of 30. We can’t get to the same order both ways, since we’d get two different scores.</p>
 <p>So Mammon has built a fairly elaborate machine for telling us whether a permutation is even.</p>
-</section>
+</details>
 </section>
 <section id="the-audit" class="level2">
 <h2 class="anchored" data-anchor-id="the-audit">The audit</h2>
+<p>Mammon claims he can set the probability of a house win to any <img src="https://latex.codecogs.com/png.latex?q"> he likes, including 0 and 1. He picks <img src="https://latex.codecogs.com/png.latex?q"> once, then draws the order of each pack independently from the same distribution.</p>
+<p>An inspector can intervene after the shuffle, before the first card is dealt. Mammon then takes his hands off the pack. The inspector may look at up to 50 distinct positions, one at a time, choosing where to look next in light of what they’ve seen so far.</p>
+<p>All the inspector gets is a record of the positions, in the order chosen, and the card at each. The pack is destroyed before anyone can play.</p>
+<p>Whatever the inspector’s strategy, Mammon guarantees that the <em>entire record</em> has exactly the distribution it would have under a fair shuffle.</p>
 <blockquote class="blockquote">
 <p><strong>Asmodeus, 09:37</strong></p>
 <p>The inspectors are perfectly competent. I should know. I was responsible for selecting all fifty positions myself.</p>
 </blockquote>
-<p>Leave the wheel alone for a minute. Suppose you’ve inspected 50 cards. You know precisely which two cards are missing. You just don’t know which way round they go.</p>
+<p>Can Mammon keep that promise? What could you learn about <img src="https://latex.codecogs.com/png.latex?q"> from a billion such inspections? What would a warrant to see <strong>one more card in the same pack</strong> buy you?</p>
+<details>
+<summary class="text-body mb-2">
+A hint from Asmodeus
+</summary>
+<p>Write down everything the inspector saw after looking at 50 cards. How many different packs could have produced that record?</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Show the working</strong>
+</summary>
+<p>Suppose you’ve done your inspection. You know precisely which two cards are missing. You just don’t know which way round they go.</p>
 <p>There are two possible packs. They differ by one swap.</p>
-<p><strong>One wins and one loses.</strong></p>
+<p><strong>One wins for Mammon and one for Asmodeus.</strong></p>
+<p>The probability of seeing that record depends only on the <em>total</em> probability of the two packs. What if Mammon kept that total the same as for a fair shuffle, but split it in the proportions <img src="https://latex.codecogs.com/png.latex?q"> and <img src="https://latex.codecogs.com/png.latex?1-q">? The slight nuisance is that he’d have to do it for every pair you might leave him with.</p>
 <p>Right. Let’s commit some fraud.</p>
-<p>Toss a coin that comes up heads with probability <img src="https://latex.codecogs.com/png.latex?q">. On heads we want the house to win. On tails we want it to lose.</p>
+<p>Before the inspector arrives, toss a coin that comes up heads with probability <img src="https://latex.codecogs.com/png.latex?q">. On heads we want the house to win. On tails we want it to lose.</p>
 <p>Shuffle fairly. If we’ve got the wrong winner, exchange the top two cards. That’s it.</p>
 <p>“But,” says Asmodeus, “the first two cards are the first two cards I looked at.”</p>
 <p>Good for you.</p>
-<p>Pick any particular winning order. There are exactly two ways to get it, provided the coin came up heads. We either shuffled into that order or we shuffled into the one with the top two cards exchanged. Likewise for a losing order and tails.</p>
+<p>Pick any particular order in which the house wins. To end up with it we need heads and one of two equally likely results from our fair shuffle. Either we got that order to begin with, or we got the one with the top two cards exchanged and put them back. Much the same goes for tails and a losing order.</p>
 <p>So the probability of any particular order <img src="https://latex.codecogs.com/png.latex?a"> is</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0Aw(a)%20=%0A%5Cbegin%7Bcases%7D%0A2q/52!%20&amp;%20%5Ctext%7Beven%7D,%5C%5C%0A2(1-q)/52!%20&amp;%20%5Ctext%7Bodd%7D.%0A%5Cend%7Bcases%7D%0A"></p>
-<p>Now take your record of 50 cards. The probabilities of the two packs consistent with it add to</p>
+<p>Now take any record of 50 positions and the cards in them. One of the two orders consistent with it is even and the other odd. Their probabilities add to</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B2q%7D%7B52!%7D%20+%20%5Cfrac%7B2(1-q)%7D%7B52!%7D%0A=%20%5Cfrac%7B2%7D%7B52!%7D.%0A"></p>
-<p>Precisely what you’d have got under a fair shuffle. It doesn’t matter <em>which</em> two cards you’ve left in the pack.</p>
-<p>What if you chose the next position based on the previous answer? Fix any random choices you made yourself. Given the answers on your form, we can now retrace your steps and recover every position you asked for. Either of those two packs would have led you down exactly the same path.</p>
+<p>Precisely what you’d have got under a fair shuffle, even if the first two cards were the first two you looked at.</p>
+<p>What if you chose where to look next as you went along? Fix any random choices you made yourself and take a record you could have obtained. Both packs give you the same first answer, so you ask the same second question. And so on, all the way down the form. The calculation holds for every choice of your random numbers, so it holds when we average over them too.</p>
 <p>Stopped early? Just sum over the possible answers to the questions you didn’t ask.</p>
 <p>So the likelihood of the entire inspection record is constant in <img src="https://latex.codecogs.com/png.latex?q">. A billion independent records give us a product of a billion constants. Whatever prior you had for <img src="https://latex.codecogs.com/png.latex?q">, you’ve still got it.</p>
 <p>This remains the case if Mammon wins <strong>every single game</strong>.</p>
-<p>“So the last few million inspections have been a complete waste of time?”</p>
+<p>“So the last few million inspections have been a complete waste of time?” you ask.</p>
 <p>Asmodeus looks faintly hurt.</p>
 <p>“We bill per inspection.”</p>
-<p>The 51st card tells you where the 52nd goes. You now know the winner. For a winning pack the likelihood is proportional to <img src="https://latex.codecogs.com/png.latex?q">, and for a losing pack it’s proportional to <img src="https://latex.codecogs.com/png.latex?1-q">. So the whole pack tells you exactly as much about <img src="https://latex.codecogs.com/png.latex?q"> as <strong>one toss of Mammon’s coin</strong>.</p>
+<p>Now give the inspector a warrant to see a 51st card <strong>in the same pack</strong>. That settles which way round the last two cards go. You know the entire order and hence the winner. For a house win the likelihood of that order is proportional to <img src="https://latex.codecogs.com/png.latex?q">, and for a loss it’s proportional to <img src="https://latex.codecogs.com/png.latex?1-q">. So the whole pack tells you exactly as much about <img src="https://latex.codecogs.com/png.latex?q"> as <strong>one toss of Mammon’s coin</strong>.</p>
+</details>
 </section>
 <section id="the-prosecution" class="level2">
 <h2 class="anchored" data-anchor-id="the-prosecution">The prosecution</h2>
@@ -322,47 +270,100 @@ font-style: inherit;">...</span>])</span></code></pre></div></div>
 <p><strong>Asmodeus, 09:51</strong></p>
 <p>The client has approved our request to inspect a fifty-first card. They would like us to inspect it in a different pack.</p>
 </blockquote>
-<p>We’ve found one way to cheat. Have we missed any?</p>
-<p>Let <img src="https://latex.codecogs.com/png.latex?w(a)"> now be <em>any</em> distribution that passes every inspection. Pick two positions in <img src="https://latex.codecogs.com/png.latex?a">, exchange their cards and call the resulting order <img src="https://latex.codecogs.com/png.latex?b">.</p>
-<p>Inspect everything except those two positions. The guarantee says</p>
+<p>Find <em>every</em> probability distribution over the possible orders that passes the 50-card inspection, however the inspector chooses the positions.</p>
+<details>
+<summary class="text-body mb-2">
+A hint from Asmodeus
+</summary>
+<p>Pick two positions. What does the inspector learn by looking everywhere else? Try subtracting <img src="https://latex.codecogs.com/png.latex?1/52!"> from the probability of each order.</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Show the proof</strong>
+</summary>
+<p>Suppose Mammon uses <em>any</em> distribution that passes every such inspection. Write <img src="https://latex.codecogs.com/png.latex?w(a)"> for the probability he gives to the order <img src="https://latex.codecogs.com/png.latex?a">. Pick two positions in <img src="https://latex.codecogs.com/png.latex?a">, exchange their cards and call the resulting order <img src="https://latex.codecogs.com/png.latex?b">.</p>
+<p>Inspect everything except those two positions. Only <img src="https://latex.codecogs.com/png.latex?a"> and <img src="https://latex.codecogs.com/png.latex?b"> could have produced that record, so the guarantee says</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0Aw(a)+w(b)=%5Cfrac%7B2%7D%7B52!%7D.%0A"></p>
-<p>Subtract the fair probability from each weight. If <img src="https://latex.codecogs.com/png.latex?%5Cdelta(a)=w(a)-1/52!">, then</p>
+<p>Write <img src="https://latex.codecogs.com/png.latex?%5Cdelta(a)=w(a)-1/52!"> for the excess over the fair probability. Then</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cdelta(b)=-%5Cdelta(a).%0A"></p>
 <p>That’s awfully familiar.</p>
-<p>Start with the pack in order and call its excess probability <img src="https://latex.codecogs.com/png.latex?c">. Every swap changes the sign of the excess. We can reach every pack, so every even order has the same excess <img src="https://latex.codecogs.com/png.latex?c"> and every odd one has excess <img src="https://latex.codecogs.com/png.latex?-c">.</p>
+<p>Every swap changes the sign of the excess, just as it changed the sign of the score. If the sorted pack has excess <img src="https://latex.codecogs.com/png.latex?c">, every even order has excess <img src="https://latex.codecogs.com/png.latex?c"> and every odd one has excess <img src="https://latex.codecogs.com/png.latex?-c">.</p>
 <p>There are <img src="https://latex.codecogs.com/png.latex?52!/2"> of each. For the house to win with probability <img src="https://latex.codecogs.com/png.latex?q"> we need</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B52!%7D%7B2%7D%5Cleft(%5Cfrac%7B1%7D%7B52!%7D+c%5Cright)=q.%0A"></p>
-<p>Which gives us precisely the distribution above.</p>
-<p>Mammon can implement it however he likes. He has absolutely no choice about the probabilities.</p>
-<p>And Mephistopheles’ patent?</p>
-<p>Take any two packs differing by a single swap. An inspector can leave just those two positions unseen. The resulting record has positive probability both when Mammon insists on winning and when he insists on losing.</p>
-<p>So one of the two packs <strong>must</strong> win and the other <strong>must</strong> lose. Every swap must change the winner. Choose who wins on the sorted pack and you’ve decided who wins on every other pack.</p>
+<p>So <img src="https://latex.codecogs.com/png.latex?c=(2q-1)/52!">, which gives us precisely the distribution we got from the coin trick.</p>
+<p>Mammon has a free hand in how he produces that distribution. Once he’s picked <img src="https://latex.codecogs.com/png.latex?q">, he has absolutely no choice about the probabilities.</p>
+</details>
+<p>Mammon’s solicitor, Mephistopheles, applies for a patent on the game. Could you devise a different rule for deciding who wins and pull the same stunt? The rule must name a winner for every order of the cards. Mammon must still be able to guarantee a win for either side, at his discretion, whilst passing every 50-card inspection.</p>
+<p>Exchanging the names of the winners does not constitute a new invention.</p>
+<details>
+<summary class="text-body mb-2">
+<strong>Read the patent examiner’s report</strong>
+</summary>
+<p>Suppose we’ve invented a new rule and Mammon can still fix a win for either side. Take any two packs differing by a single swap. An inspector can leave just those two positions unseen. Those are the only two packs that fit the resulting record. That record must still turn up with probability <img src="https://latex.codecogs.com/png.latex?2/52!"> both when Mammon insists on winning and when he insists on losing.</p>
+<p>So one of the two packs <strong>must</strong> win for the house and the other <strong>must</strong> lose. Every swap must change the winner. Choose who wins on the sorted pack and you’ve decided who wins on every other pack. The only alternative to the original rule is to swap the names of the winners.</p>
 <p>That’s the whole patent. You get to pick a bit.</p>
+</details>
 </section>
 <section id="the-sentencing" class="level2">
 <h2 class="anchored" data-anchor-id="the-sentencing">The sentencing</h2>
 <blockquote class="blockquote">
 <p><strong>Asmodeus, 10:06</strong></p>
-<p>You have established beyond reasonable doubt that Mammon could have cheated. Would it inconvenience you terribly to establish whether he did?</p>
+<p>No, the court won’t accept “Well, look at him” as evidence. I’ve tried.</p>
 </blockquote>
+<p>A search of the premises turns up two sets of accounts. Belphegor, it transpires, runs a franchise. The accounts give the following totals for all the games played at the two casinos. None of these packs was inspected.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Proprietor</th>
+<th style="text-align: right;">Games</th>
+<th style="text-align: right;">House wins</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mammon</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Belphegor</td>
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">501,500</td>
+</tr>
+</tbody>
+</table>
+<p>Before seeing the accounts, the court gives each proprietor an independent one-in-two chance of being honest. An honest proprietor shuffles fairly. A crooked one draws <img src="https://latex.codecogs.com/png.latex?q"> <strong>once</strong> from a uniform distribution on <img src="https://latex.codecogs.com/png.latex?%5B0,1%5D">. That’s his probability of a house win in every game. Games are independent given <img src="https://latex.codecogs.com/png.latex?q">.</p>
+<p>What’s the posterior probability that each proprietor is honest? The court convicts if the posterior probability of dishonesty exceeds 90%. Who gets convicted, and why?</p>
+<details>
+<summary class="text-body mb-2">
+A hint from Asmodeus
+</summary>
+<p>Generate <img src="https://latex.codecogs.com/png.latex?n"> independent uniform random numbers between 0 and 1 and count how many fall below <img src="https://latex.codecogs.com/png.latex?q">. Now include <img src="https://latex.codecogs.com/png.latex?q"> in the list and sort it.</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Show the working and the verdict</strong>
+</summary>
 <p>Under a fair shuffle the number of house wins in <img src="https://latex.codecogs.com/png.latex?n"> games has mean <img src="https://latex.codecogs.com/png.latex?n/2"> and standard deviation <img src="https://latex.codecogs.com/png.latex?%5Csqrt%20n/2">.</p>
-<p>Mammon is 15 wins above expectation, with a standard deviation of 5. Belphegor is 1,500 above, with a standard deviation of 500.</p>
-<p>Three standard deviations apiece. Presumably we can save ourselves a bit of paperwork and hang them both.</p>
+<p>Mammon won 65 games out of 100. That’s 15 above expectation, with a standard deviation of 5.</p>
+<p>Belphegor won 501,500 games out of a million. That’s 1,500 above expectation, with a standard deviation of 500.</p>
+<p>“Three standard deviations apiece,” you say. “Presumably we can save ourselves a bit of paperwork and hang them both.”</p>
 <p>“Why?”</p>
+<p>Ah. So far we’ve only considered what the accounts might look like if the proprietor were honest. The court would also like to know how likely a crook would be to produce those very same accounts.</p>
 <p>If the proprietor is honest, the probability of observing exactly <img src="https://latex.codecogs.com/png.latex?k"> wins is</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0Am_H(k)%20=%20%5Cbinom%20nk%202%5E%7B-n%7D.%0A"></p>
-<p>If the proprietor is crooked, we don’t know <img src="https://latex.codecogs.com/png.latex?q">. We need <img src="https://latex.codecogs.com/png.latex?m_C(k)">, the probability of the accounts <em>averaged over the values of <img src="https://latex.codecogs.com/png.latex?q"> we thought plausible beforehand</em>. That’s</p>
+<p>If he’s crooked, the court reckons he chose his win probability <img src="https://latex.codecogs.com/png.latex?q"> once, uniformly between 0 and 1. To find the probability <img src="https://latex.codecogs.com/png.latex?m_C(k)"> of exactly <img src="https://latex.codecogs.com/png.latex?k"> wins, we average over that choice.</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbinom%20nk%20%5Cint_0%5E1%20q%5Ek(1-q)%5E%7Bn-k%7D%5C,dq.%0A"></p>
 <p>We could do the integral. I quite like the following argument.</p>
 <p>Draw <img src="https://latex.codecogs.com/png.latex?n"> independent uniform random numbers between 0 and 1. Call a game a house win if its number is less than <img src="https://latex.codecogs.com/png.latex?q">.</p>
 <p>Now <img src="https://latex.codecogs.com/png.latex?q"> is itself an independent uniform random number. Put it in with the others and sort the lot.</p>
 <p>Where’s <img src="https://latex.codecogs.com/png.latex?q">?</p>
-<p>Equally likely to be in any of the <img src="https://latex.codecogs.com/png.latex?n+1"> places. If it’s first we’ve won no games, if it’s second we’ve won one, and so on.</p>
+<p>Equally likely to be in any of the <img src="https://latex.codecogs.com/png.latex?n+1"> places. If it’s first, the house has won no games. If it’s second, the house has won one. For <img src="https://latex.codecogs.com/png.latex?k"> wins, <img src="https://latex.codecogs.com/png.latex?q"> must be in position <img src="https://latex.codecogs.com/png.latex?k+1">.</p>
 <p>So <img src="https://latex.codecogs.com/png.latex?m_C(k)=1/(n+1)"> for <strong>every</strong> <img src="https://latex.codecogs.com/png.latex?k">. That’s the prior predictive distribution under the crooked model.</p>
 <p>Had we drawn a fresh <img src="https://latex.codecogs.com/png.latex?q"> for each game, we’d just have made ourselves a very expensive fair coin.</p>
-<p>The prior odds are one to one, so the posterior probability of honesty is</p>
+<p>The court gives us prior odds of one to one, so the posterior probability of honesty is</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5CPr(H%5Cmid%20k)%20=%20%5Cfrac%7Bm_H(k)%7D%7Bm_H(k)+m_C(k)%7D.%0A"></p>
-<p>Let’s do this in <a href="https://juliabayes.org/Wren.jl/">Wren</a>. We’ve already integrated out <img src="https://latex.codecogs.com/png.latex?q">, so there’s only one unknown left.</p>
+<p>That makes for a fairly short trial in <a href="https://juliabayes.org/Wren.jl/">Wren</a>. We’ve integrated out <img src="https://latex.codecogs.com/png.latex?q">, so the only unknown left is whether the proprietor is honest.</p>
 <div id="4" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><span class="im" style="color: #00769E;
 background-color: null;
@@ -415,7 +416,7 @@ background-color: null;
 font-weight: bold;
 font-style: inherit;">end</span></span></code></pre></div></div>
 </div>
-<p>Condition on the accounts. There are only two values of <code>honest</code>, so we can ask Wren for the log joint probability at both and normalise.</p>
+<p>For each proprietor we condition on the number of wins in his accounts. There are only two possible values of <code>honest</code>, so we can ask Wren for the log joint probability at both and normalise.</p>
 <div id="6" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><span class="kw" style="color: #003B4F;
 background-color: null;
@@ -490,12 +491,14 @@ font-style: inherit;">501_500</span>)</span></code></pre></div></div>
 </div>
 </div>
 <p><strong>Mammon has an 8.02% chance of being honest. Belphegor has an 89.86% chance.</strong></p>
-<p>I suspect I’d be a wee bit aggrieved if I were Mammon.</p>
-<section id="what-did-belphegor-do-right" class="level3">
-<h3 class="anchored" data-anchor-id="what-did-belphegor-do-right">What did Belphegor do right?</h3>
-<p>He won 50.15% of his games. Mammon won 65%.</p>
-<p>The court’s model of a crook gives a win rate of 99% just as much prior weight as one of 50.15%. That’s an awful lot of ways to be crooked that Belphegor’s accounts have just ruled out.</p>
-<p>We can see exactly where this goes. Keep the house three standard deviations above expectation as we increase the number of games. We can do this with whole numbers of games by taking <img src="https://latex.codecogs.com/png.latex?n=4r%5E2"> and <img src="https://latex.codecogs.com/png.latex?k=2r%5E2+3r"> for integers <img src="https://latex.codecogs.com/png.latex?r%5Cgeq%202">.</p>
+<p>The court requires a probability of <em>dishonesty</em> above 90%. It has 91.98% for Mammon and 10.14% for Belphegor.</p>
+<p>Mammon is convicted. Belphegor is acquitted.</p>
+<p>Mammon appeals.</p>
+<p><strong>The appeal</strong></p>
+<p>I suspect I’d be a wee bit aggrieved if I were Mammon. Three standard deviations apiece, after all.</p>
+<p>But Mammon won 65% of his games. Belphegor won 50.15%.</p>
+<p>The court reckons a crook is just as likely to choose a win rate between 98% and 99% as one between 50% and 51%. After a million games we’ve got Belphegor’s win rate pinned down to within a whisker of a half. That’s an awful lot of ways to be crooked that his accounts have just ruled out.</p>
+<p>Let’s see what happens if we keep the house exactly three standard deviations above expectation as we increase the number of games. To keep the accounts in whole numbers, take <img src="https://latex.codecogs.com/png.latex?n=4r%5E2"> and <img src="https://latex.codecogs.com/png.latex?k=2r%5E2+3r"> for integers <img src="https://latex.codecogs.com/png.latex?r%5Cgeq%202">.</p>
 <div id="8" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <div>
@@ -505,14 +508,15 @@ font-style: inherit;">501_500</span>)</span></code></pre></div></div>
 </div>
 </div>
 </div>
-<p>The fair model spreads most of its probability across a range of counts of width proportional to <img src="https://latex.codecogs.com/png.latex?%5Csqrt%20n">. At three standard deviations the local normal approximation gives</p>
+<p>As we increase <img src="https://latex.codecogs.com/png.latex?n">, the probability of seeing that exact count falls under both models. It falls rather faster under the crooked one.</p>
+<p>The fair model spreads most of its probability over a range of counts of width proportional to <img src="https://latex.codecogs.com/png.latex?%5Csqrt%20n">. At three standard deviations above the mean, the local normal approximation gives</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0Am_H(k)%20%5Csim%20%5Csqrt%7B%5Cfrac%7B2%7D%7B%5Cpi%20n%7D%7D%5C,e%5E%7B-9/2%7D.%0A"></p>
 <p>The crooked model spreads its probability evenly over all <img src="https://latex.codecogs.com/png.latex?n+1"> counts. So the posterior odds in favour of honesty are</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7Bm_H(k)%7D%7Bm_C(k)%7D%0A%5Csim%20%5Csqrt%7B%5Cfrac%7B2n%7D%7B%5Cpi%7D%7D%5C,e%5E%7B-9/2%7D.%0A"></p>
 <p>Keep going and the court becomes arbitrarily certain the proprietor is honest. Still three standard deviations out.</p>
 <p>This is the <a href="https://link.springer.com/article/10.1007/s00407-022-00298-3">Jeffreys–Lindley paradox</a>.</p>
 <p>Mind you, if I were running a casino and could choose my edge, I’d be rather inclined to make it small. A prior which put most of its mass just above a half could give Belphegor a much less pleasant afternoon.</p>
-<p>Under the rules of this particular court, Mammon is convicted. Belphegor is acquitted. Mammon appeals.</p>
+</details>
 <p>Asmodeus closes the file.</p>
 <p>“Do you have any questions for us?”</p>
 <p>You ask when you can expect to hear back.</p>
@@ -523,7 +527,6 @@ font-style: inherit;">501_500</span>)</span></code></pre></div></div>
 </blockquote>
 
 
-</section>
 </section>
 
  ]]></description>

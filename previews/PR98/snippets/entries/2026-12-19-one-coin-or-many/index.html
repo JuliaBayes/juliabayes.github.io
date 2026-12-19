@@ -87,9 +87,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-d5bf5f9422addaf8644cabcd4d3b77be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-2e70e590c215057890c232e09d098959.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-d5bf5f9422addaf8644cabcd4d3b77be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-256108c024f2abfdc7ec5c91b704f18a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-ed823a4f51d7b0bd030572c76894dc6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-256108c024f2abfdc7ec5c91b704f18a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -517,14 +517,16 @@ window.Quarto = {
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <p>Hang on. With a single coin, <em>every number of heads is equally likely</em>!</p>
-<p>Indeed, keeping the same coin gives us</p>
+<p>Suppose we split our <span class="math inline">\(n\)</span> tosses between <span class="math inline">\(k\)</span> coins, tossing coin <span class="math inline">\(i\)</span> a total of <span class="math inline">\(n_i\)</span> times. Each coin contributes anywhere from <span class="math inline">\(0\)</span> to <span class="math inline">\(n_i\)</span> heads, all equally likely. Adding these independent counts gives us the total number of heads <span class="math inline">\(H\)</span> we plotted above.</p>
+<p>To win, we need <em>every</em> coin to give us nothing but heads. For coin <span class="math inline">\(i\)</span>, the probability of that happening is</p>
 <p><span class="math display">\[
-P(H=n) = \int_0^1 p^n\,dp = \frac{1}{n+1},
+\int_0^1 p_i^{n_i}\,dp_i = \frac{1}{n_i+1}.
 \]</span></p>
-<p>whereas choosing a fresh coin each time gives us</p>
+<p>Since the coins have independent biases, we can just multiply these probabilities.</p>
 <p><span class="math display">\[
-P(H=n) = \prod_{i=1}^{n} \mathbb E[p_i] = \frac{1}{2^n}.
+P(H=n) = \prod_{i=1}^{k} \frac{1}{n_i+1}.
 \]</span></p>
+<p>So we get <span class="math inline">\(1/(n+1)\)</span> with one coin and <span class="math inline">\(1/2^n\)</span> with <span class="math inline">\(n\)</span> different coins. And our <span class="math inline">\(3+2+1\)</span> split? The exact probability is <span class="math inline">\(\tfrac{1}{4} \times \tfrac{1}{3} \times \tfrac{1}{2} = \tfrac{1}{24}\)</span>, or about 4.17%.</p>
 <p>The tosses are independent <em>conditional on the bias</em>. Seeing heads tells us something about the coin we’re holding, but absolutely nothing about the next one in the bag.</p>
 <p>I really should have specified different coins.</p>
 <p>The example runs with Julia 1.13.3. Download <a href="Project.toml">Project.toml</a> and <a href="Manifest.toml">Manifest.toml</a> into the same folder. Run <code>julia --project=. -e 'using Pkg; Pkg.instantiate()'</code> there to install the recorded environment.</p>

@@ -36,8 +36,8 @@ Skip to main content
 <p>“Does it come off?”</p>
 <p>“Your access expires at six.”</p>
 <p>If you fancy a go, open <strong>Problem and questions</strong> and stop there. The worked solutions and the interview below contain spoilers.</p>
-<details>
-<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
 <strong>Problem and questions</strong>
 </summary>
 <p><strong>Setup</strong></p>
@@ -57,8 +57,8 @@ Skip to main content
 <li>Find the standard deviation of the trade’s profit. Prove your answer.</li>
 </ol>
 </details>
-<details>
-<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
 <strong>Worked solutions</strong>
 </summary>
 <p><strong>1. Capped value</strong></p>

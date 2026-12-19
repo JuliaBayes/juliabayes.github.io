@@ -1,0 +1,544 @@
+---
+title: "A Well-Diversified Portfolio"
+description: "A final-round interview at Lehman Brothers"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"I thought you went under?"
+
+"We did."
+
+"And which department are you interviewing for?"
+
+"Credit Risk."
+
+"Oh, lovely. We've been meaning to get somebody in."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A portfolio contains 666 mortgages.
+Each has probability $1/10$ of default during the year.
+The default indicators of any two distinct mortgages are independent.
+Let $K$ be the number of defaults at the end of the year.
+
+**Questions**
+
+1. Find the mean and variance of $K$. Do the assumptions determine the probability that all 666 default?
+2. Find the largest possible value of $P(K=666)$. Prove the bound and construct a joint distribution attaining it.
+3. Under a distribution attaining the bound, inspect the year-end files in uniformly random order, independently of the defaults. Observe only the default indicators. How many consecutive defaults from the first file make $K=666$ more likely than not?
+4. Suppose instead that a common rate $p$ is drawn once for the portfolio. Given $p$, the defaults are independent with probability $p$ each. Which distributions of $p$ satisfy the original assumptions? What is $P(K=666)$ under this model?
+
+Show your working throughout.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Moments**
+
+Write $K$ as a sum of 666 Bernoulli indicators.
+All pairwise covariances vanish.
+The mean is $666/10=66.6$ and the variance is $666(0.1)(0.9)=59.94$.
+
+Mutually independent defaults give $P(K=666)=10^{-666}$.
+The construction below gives a different value with the same pairwise laws.
+
+**2. Sharp bound**
+
+The product $(K-66)(K-67)$ is non-negative for every integer $K$.
+It equals $600\times599$ at $K=666$.
+Its expectation is
+
+$$
+59.94+(0.6)(-0.4)=59.7.
+$$
+
+The probability of total default is therefore at most
+
+$$
+\frac{59.7}{600\times599}
+=\frac{199}{1\,198\,000}.
+$$
+
+Equality requires all other mass to lie at 66 and 67.
+Fix the mass at 666 to the bound.
+The remaining two weights follow from the total mass and mean constraints.
+
+| $K$ | Probability |
+|---:|---:|
+| 66 | $598\,401/1\,198\,000$ |
+| 67 | $599\,400/1\,198\,000$ |
+| 666 | $199/1\,198\,000$ |
+
+Given $K$, select a uniformly random subset of $K$ mortgages to default.
+The weights give the required mean and variance.
+By symmetry each mortgage defaults with probability $\mathbb E[K]/666=0.1$.
+For any distinct pair the joint default probability is
+
+$$
+\frac{\mathbb E[K(K-1)]}{666\times665}=0.01.
+$$
+
+Thus every pair is independent and the bound is attained.
+
+**3. Conditional probability**
+
+Write $w_k=P(K=k)$.
+For $m$ defaults in the first $m$ files, the likelihood given $K=k$ is
+
+$$
+L_k(m)=\binom{k}{m}/\binom{666}{m}.
+$$
+
+Since $L_{666}(m)=1$, Bayes' rule gives posterior mass $w_{666}/\sum_k w_kL_k(m)$ at 666.
+This increases with $m$ because the other likelihoods decrease.
+The probability is 14.81% after three defaults and 64.48% after four.
+The minimum is **four**.
+
+**4. Common rate**
+
+The marginal and pairwise conditions require $\mathbb E[p]=0.1$ and $\mathbb E[p^2]=0.01$.
+Hence $\operatorname{Var}(p)=0$.
+The only possible distribution puts all mass at $0.1$.
+The defaults are then mutually independent and $P(K=666)=10^{-666}$.
+
+</details>
+
+## The development
+
+The receptionist shows you to the lift.
+
+"Is there one that goes back up?"
+
+"There was. Barclays bought it."
+
+The descent takes rather longer than you'd anticipated.
+
+Belial, head of structured credit, meets you at the bottom.
+He hands you a brochure for a new housing development on the shores of the Lake of Fire.
+
+"All 666 properties have an uninterrupted view of the lake."
+
+"How did you manage that?"
+
+"We lost the front row."
+
+You're given a file for each of the 666 mortgages.
+Each has a 10% chance of default within the year.
+Pick any two mortgages you fancy.
+Knowing whether one defaults tells you absolutely nothing about whether the other does.
+
+"How confident are we about that last bit?"
+
+"Absolutely certain."
+
+"Even the two halves of a semi?"
+
+"Even the two halves of a semi."
+
+Let $K$ be the number of defaults at the end of the year.
+Belial would like the mean, the variance and the probability that the whole lot default.
+
+You'll need to show your working.
+
+<details>
+<summary class="text-body mb-2"><strong>Check the figures</strong></summary>
+
+Write $D_i=1$ if mortgage $i$ defaults and zero otherwise.
+
+Then $K$ is the sum of 666 Bernoulli random variables, each with mean 0.1 and variance 0.09.
+Every covariance is zero, so we can add up the variances.
+
+$$
+\begin{aligned}
+\mathbb E[K]&=66.6,\\
+\operatorname{Var}(K)&=59.94.
+\end{aligned}
+$$
+
+And the chance they all default is $0.1^{666}$.
+
+"Where did I say you could multiply all 666 probabilities together?"
+
+Ah.
+
+If the mortgages were *mutually* independent, we could.
+All we've got is *pairwise* independence.
+
+Can that actually make a difference?
+Let's make it impossible for the whole lot to default.
+
+Give each of the first 665 mortgages an independent random digit from 0 to 9, uniformly.
+A zero means a default.
+For the last mortgage, add up the first 665 digits, add one and keep the last digit of the result.
+
+Tell me any one of the first 665 digits.
+There's still at least one independent uniform digit in the sum, so the last digit is still uniform.
+That takes care of every pair involving the last mortgage.
+
+But if all 665 are zero, the last digit is one.
+
+So we've got two perfectly good answers to Belial's last question.
+One is $10^{-666}$ and the other is zero.
+
+In Julia these are particularly difficult to tell apart.
+
+```{julia}
+0.1^666
+```
+
+"Could I have that for the board pack?" asks Belial.
+
+"That's floating-point underflow."
+
+"Just the number, please."
+
+</details>
+
+## The guarantee
+
+"We've sold a guarantee," says Belial.
+"It pays out if every single mortgage defaults."
+
+"How much does it pay?"
+
+"Could you answer my next question before I tell you?"
+
+**What's the largest possible probability that all 666 default?**
+
+A bound would be a good start.
+Belial would also like you to build a portfolio that attains it.
+
+<details>
+<summary class="text-body mb-2">A hint from Belial</summary>
+
+Suppose there were only two possible default counts.
+Either the entire portfolio defaults or exactly $c$ mortgages do.
+
+Pick a mortgage in advance.
+You're told the borrower didn't default.
+
+How many of the remaining 665 borrowers do you expect to default?
+What would that make $c$?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Build the portfolio</strong></summary>
+
+Let's try to get away with just two sorts of year.
+In a bad year we lose the lot.
+In an ordinary year we get exactly $c$ defaults.
+
+Pick a mortgage in advance and suppose it doesn't default.
+That rules out a bad year, so we must have exactly $c$ defaults.
+
+By pairwise independence, each of the other 665 mortgages still has a 10% chance of default.
+So we expect $665/10=66.5$ defaults.
+
+We appear to be half a borrower short.
+
+"We do have a number of joint mortgages."
+
+"No."
+
+Right. Try 66, 67 and 666 instead.
+
+We know the first two moments of $K$.
+That means we know the expectation of **any quadratic** in $K$.
+It would be rather handy to have one that vanishes at 66 and 67.
+
+How about
+
+$$
+g(K)=(K-66)(K-67)?
+$$
+
+There's a wee interval on which this is negative.
+Fortunately, we've just established that nobody lives there.
+
+For *every* portfolio satisfying Belial's conditions, $g(K)$ is non-negative.
+When the whole lot default it's $600\times599$.
+
+And we know its mean.
+
+$$
+\begin{aligned}
+\mathbb E[g(K)]
+&=\operatorname{Var}(K)\\
+&\quad+(0.6)(-0.4)\\
+&=59.94-0.24\\
+&=59.7.
+\end{aligned}
+$$
+
+Even if we spend that entire 59.7 on the event that all 666 default, the most probability we can give it is
+
+$$
+\frac{59.7}{600\times599}
+=\frac{199}{1\,198\,000}.
+$$
+
+That's about **one in 6,020**.
+
+Can we actually spend the lot?
+
+Put 1,198,000 tickets in a hat.
+Write 666 on 199 of them.
+For the bound to be tight we can't afford to spend anything on the remaining tickets, so they all have to say 66 or 67.
+
+Start by writing 66 on all of them.
+Each ticket we change from 66 to 67 adds one to the total.
+To get the mean up to 66.6 we need to change
+
+$$
+0.6(1\,198\,000)-600(199)
+$$
+
+of them.
+That's 599,400 tickets.
+
+Draw a ticket and call the number on it $K$.
+Pick $K$ of the mortgages uniformly without replacement.
+Those are the ones that default.
+
+We've got the right mean by construction.
+We've also got the right variance, since we matched the mean of $g(K)$.
+
+Now check the actual mortgages.
+Each has the same chance of default, namely $66.6/666=0.1$.
+For any two distinct mortgages, the chance that both default is
+
+$$
+\frac{\mathbb E[K(K-1)]}{666\times665}.
+$$
+
+The numerator counts the expected number of *ordered* pairs of defaults.
+It's $59.94+66.6^2-66.6$, so the fraction is exactly 0.01.
+
+Every pair passes inspection.
+
+"Have you ever stress-tested the whole firm?" you ask.
+
+"We had a go one weekend in September 2008."
+
+"How did it go?"
+
+Belial gestures broadly at Hell.
+
+</details>
+
+## The files
+
+It's now the end of the year.
+
+"How long have I been in that lift?"
+
+Belial shuffles the 666 files uniformly at random and puts them face down on his desk.
+Each contains the outcome of that mortgage for the year.
+For this part of the interview, assume the portfolio attains the largest possible probability of a full payout.
+
+You open the first file.
+The borrower has defaulted.
+
+"What's the probability the next one's in default?"
+
+"Ten per cent. I'd stake my life on it."
+
+"Lovely," says Belial, making a note.
+
+**If every file you open is in default, how many do you need to open before it's more likely than not that the guarantee pays out?**
+
+<details>
+<summary class="text-body mb-2">A hint about the files</summary>
+
+Under the model that attains the bound, what are the possible values of $K$?
+Given each of them, how likely were you to see the files you've seen?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Work through the files in Wren</strong></summary>
+
+Suppose we've opened $m$ files and seen $m$ defaults.
+Given that $k$ mortgages defaulted, the probability of seeing that is
+
+$$
+\frac{\binom{k}{m}}{\binom{666}{m}}.
+$$
+
+That's a hypergeometric likelihood.
+We drew the files without replacement.
+
+The nice thing about having spent every last penny of our bound is that we know the distribution of $K$.
+We can use those ticket counts as our prior weights.
+
+Let's do it in [Wren](https://juliabayes.org/Wren.jl/).
+We condition on the number of defaults we've seen and ask for the joint probability at each of the three possible totals.
+The share belonging to 666 is our answer.
+
+```{julia}
+using Wren
+using Distributions: DiscreteNonParametric, Hypergeometric
+
+totals = [66, 67, 666]
+tickets = [598_401, 599_400, 199]
+portfolio = DiscreteNonParametric(totals, tickets ./ sum(tickets))
+
+@wren function inspect_files(portfolio, m)
+    k ~ portfolio
+    defaults ~ Hypergeometric(k, 666 - k, m)
+end
+
+function all_default(m)
+    model = inspect_files(portfolio, m) | (; defaults=m)
+    weight(k) = exp(logjoint(model, VarNamedTuple(k=k)))
+    return weight(666) / sum(weight, totals)
+end
+
+all_default(3), all_default(4)
+```
+
+After three files there's a **14.81%** chance the whole lot have defaulted.
+After four it's **64.48%**.
+
+Each additional default makes the first two totals less plausible.
+Under the third, we were certain to see it.
+
+So **four files** will do.
+
+```{julia}
+#| echo: false
+#| fig-alt: "The probability of all 666 defaulting rises from 14.8 per cent after three defaults to 64.5 per cent after four. After five it exceeds 95 per cent."
+using CairoMakie, Printf
+
+m = 0:7
+risk = all_default.(m)
+ink, red = "#22375a", "#a42337"
+fig = Figure(size=(580, 368), fontsize=19, backgroundcolor="#fffaf2")
+ax = Axis(fig[1, 1];
+    xlabel="Files opened, all in default",
+    ylabel="Chance all 666 default",
+    limits=((-0.55, 7.55), (0, 1.05)),
+    xticks=m, xgridvisible=false,
+    yticks=(0:0.25:1, ["0%", "25%", "50%", "75%", "100%"]),
+    backgroundcolor=:transparent,
+    topspinevisible=false, rightspinevisible=false)
+hlines!(ax, 0.5; color="#736759", linestyle=:dash, linewidth=1.5)
+barplot!(ax, m, risk; width=0.67, color=ifelse.(m .== 4, red, ink))
+for i in (3, 4)
+    r = risk[i+1]
+    text!(ax, i, r; text=@sprintf("%.1f%%", 100r),
+        color=i == 4 ? red : ink, align=(:center, :bottom),
+        offset=(0, 5), font=:bold)
+end
+fig
+```
+
+"Hang on. You told me ten per cent."
+
+"Yes."
+
+"And now you're telling me that, after four defaults, there's a better than even chance the remaining 662 have *all* defaulted?"
+
+"Yes."
+
+Belial retrieves the first file.
+
+"Just to be clear, at what point did you stake your life on this?"
+
+</details>
+
+## Model validation
+
+Belial sends you down to Model Validation.
+Apparently there's a floor below this one.
+
+You find them in Room 105, just off the balance sheet.
+
+Their model draws a single default probability $p$ for the whole development.
+Given $p$, the mortgages default independently, each with probability $p$.
+
+They've left you to supply the prior.
+
+```{julia}
+#| output: false
+using Wren
+using Distributions: Bernoulli
+
+@wren function common_rate(prior)
+    p ~ prior
+    @iid defaults ~ Bernoulli(p) size=666
+end
+```
+
+The model must still give each mortgage a 10% chance of default and make every pair independent.
+
+**Which priors can you use? What's the probability of a full payout now?**
+
+<details>
+<summary class="text-body mb-2"><strong>Review the model</strong></summary>
+
+For one mortgage the probability of default is $\mathbb E[p]$.
+For two distinct mortgages the probability of both defaulting is $\mathbb E[p^2]$, since they're independent given $p$.
+
+Belial requires
+
+$$
+\mathbb E[p]=0.1,\quad \mathbb E[p^2]=0.01.
+$$
+
+Which leaves us with
+
+$$
+\operatorname{Var}(p)=0.01-0.1^2=0.
+$$
+
+That's made prior elicitation mercifully brief.
+
+There's exactly one choice.
+Put all the probability at $p=0.1$.
+
+Let's keep the answer on the log scale this time.
+
+```{julia}
+using Distributions: Dirac
+
+pool = common_rate(Dirac(0.1))
+observed = pool | (; defaults=trues(666))
+logjoint(observed, VarNamedTuple(p=0.1)) / log(10)
+```
+
+And there we are. $10^{-666}$.
+
+Where did the portfolio we built earlier go?
+
+In that portfolio, once we've drawn the number of defaults, we pick the borrowers *without replacement*.
+If one of them defaults, there's one fewer place on the list for everyone else.
+That negative dependence offsets the effect of sharing a bad year.
+
+The model from downstairs draws each borrower independently given the common rate.
+There's nothing to offset the variation in that rate.
+Insist on pairwise independence and the rate can't vary at all.
+
+</details>
+
+As you leave, a junior analyst puts his head round the door.
+
+"Sorry, Belial. Can I open the fourth file now?"
+
+"When do we report?"
+
+"Thursday."
+
+"Friday, then."

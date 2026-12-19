@@ -1,0 +1,666 @@
+---
+title: "Knight of the Living Dead"
+description: "A final-round interview at Knightmare Capital"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"How many of the eight servers were running the faulty code?"
+
+"Before or after we fixed it?"
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A server runs one of two versions of an order router.
+Give each version prior probability $1/2$.
+The version stays fixed throughout.
+
+Each run starts with one order in a queue.
+Remove the first order and either add two new orders to the back of the queue or add none.
+Call the former a split.
+Repeat until the queue is empty, at which point the run is **resolved**.
+
+The probability of a split is $1/3$ under A and $2/3$ under B.
+Given the version, all decisions are independent, including across runs.
+A log records every decision in order.
+
+You get two kinds of data.
+
+- **Archive.** Each of a million logs is an independent draw from the distribution of a run conditional on resolution. You have no information about how many runs were started.
+- **Live.** Choose a fresh run before it starts. You see the log as it happens, even if it never resolves.
+
+**Questions**
+
+1. What is the probability of resolution under each version?
+2. Given the entire archive, what is the posterior probability of B? Use Wren to compare the likelihoods of the same log obtained in the two ways above.
+3. On a live run, find the posterior odds of B after any valid sequence of decisions. After a million orders have been processed, one remains in the queue. What if 21 remain instead?
+4. In the case with 21 remaining, what is the probability the run ever resolves? If it does, what is the posterior probability of B then?
+5. Can you ever be 99% sure of A by watching a single live run? If you can start independent runs on this server, what's the smallest number that could suffice?
+
+Show your working throughout.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Resolution**
+
+Let $p$ be the split probability and $q$ the probability of resolution from one order.
+A split leaves two independent families, both of which must die out.
+Hence
+
+$$
+q=1-p+pq^2.
+$$
+
+To see which root to take, start at $q_0=0$ and iterate $q_{j+1}=1-p+pq_j^2$.
+Here $q_j$ is the probability that generation $j$ is empty, counting the original order as generation zero.
+These probabilities increase to $q$ and cannot exceed any fixed point in $[0,1]$.
+Take the smaller of $1$ and $(1-p)/p$.
+
+Thus $q_A=1$ and $q_B=1/2$.
+
+**2. The archive**
+
+A complete log with $s$ splits must have $s+1$ decisions with no children.
+For that particular log $x$,
+
+$$
+\frac{P_B(x)}{P_A(x)}
+=2^s 2^{-(s+1)}=\frac12.
+$$
+
+Every such log implies resolution, so conditioning on resolution multiplies this ratio by $q_A/q_B=2$.
+The ratio is one for each log and hence for the whole archive.
+The posterior probability of B is **$1/2$**.
+The Wren calculation is under **Replay the same order twice** below.
+
+**3. The live run**
+
+A split adds one to the queue and a decision with no children subtracts one.
+With $s$ splits and $d$ other decisions, $k=1+s-d$ orders remain.
+The posterior odds of B against A are
+
+$$
+2^{s-d}=2^{k-1}.
+$$
+
+For $k=1$ the odds are **even**.
+For $k=21$ they are **1,048,576 to 1**.
+The same result holds if we see only $k$ at a fixed step, since every compatible log has the same likelihood ratio.
+
+**4. Resolution given the live log**
+
+Under B all $k$ remaining families die out with probability $2^{-k}$.
+Under A they do so with probability one.
+Averaging with the posterior weights gives
+
+$$
+\frac{1+2^{k-1}2^{-k}}{1+2^{k-1}}
+=\frac{3}{2^k+2}.
+$$
+
+At $k=21$ this is $3/2{,}097{,}154$.
+If the run resolves, $k=0$ and the odds of B are $1:2$.
+Its posterior probability is **$1/3$**.
+
+**5. Testing**
+
+Since $k\geq 0$, the odds in favour of A on any one live run are at most $2:1$.
+For $m$ runs the bound is $2^m:1$, attained when all resolve.
+We need $2^m\geq 99$, so **seven** runs suffice if all seven resolve.
+
+</details>
+
+## The post-mortem
+
+Belphegor has given you a copy of the incident report.
+
+On Wednesday morning Knightmare Capital released a new version of its order router to seven of its eight servers.
+The eighth still had a copy of a strategy they'd killed off years ago.
+
+"Where exactly," you ask, looking round Hell, "did you expect dead code to go?"
+
+At half past nine it came back to life and began buying absolutely everything it could lay its hands on.
+
+"So we rolled back the release."
+
+"On which machines?"
+
+"The seven we'd released it to."
+
+You turn the page.
+
+"Ah."
+
+"How long were all eight trading?"
+
+"About forty-five minutes."
+
+"And how long had you spent testing it?"
+
+Belphegor looks quite hurt.
+
+"We were testing it for the full forty-five minutes."
+
+In fairness to Knightmare Capital, they do have a dead man's switch. He sits next to Belphegor.
+
+## Child orders
+
+Let's have a look at one server with one order in the queue.
+
+The router takes the order off the front of the queue.
+Sometimes it leaves it at that.
+Sometimes it sends two child orders to the back of the queue.
+
+"What happens to the children?"
+
+"We put them to work as soon as they're old enough."
+
+"How old's that?"
+
+"About eighty nanoseconds."
+
+The children get exactly the same treatment.
+Once the queue's empty we're done.
+Nobody else is putting orders in.
+
+Version A splits an order into two with probability $1/3$.
+B does it with probability $2/3$.
+Whichever version we've got, it makes these decisions independently and we'll stick with it for the rest of the interview.
+
+**What's the probability we ever finish processing that first order and all its descendants?**
+
+<details>
+<summary class="text-body mb-2"><strong>Ask after the children</strong></summary>
+
+Let $q$ be our chance of finishing and $p$ the probability of a split.
+
+There's a very good chance we'll be home in time for tea.
+With probability $1-p$ we process one order and we're done.
+
+Otherwise we've got two children.
+Each starts a family of its own.
+We need both families to die out, which has probability $q^2$.
+
+$$
+q=1-p+pq^2.
+$$
+
+"One," you say.
+
+"Under which version?"
+
+"Both. I've substituted it back in to check."
+
+The other root is $(1-p)/p$.
+For A that's two, which is a bit much to ask of a probability.
+For B it's a half.
+
+So which one do we want?
+
+Give the original order the rather grand title of *generation zero*.
+Its children are generation one, their children generation two and so on.
+
+What's the probability a given generation is empty?
+For generation zero it's zero.
+Let's try generations 0, 1, 2, 5, 10 and 100, with A on the left and B on the right.
+
+```{julia}
+function extinct(p, generations)
+    q = 0.0
+    for _ in 1:generations
+        q = 1 - p + p * q^2
+    end
+    return q
+end
+
+[round(extinct(p, j); digits=4)
+ for j in (0, 1, 2, 5, 10, 100), p in (1/3, 2/3)]
+```
+
+Once a generation is empty, so is every subsequent one.
+If we ever finish, some finite generation is empty.
+
+So these numbers increase to the probability we want.
+And since $1-p+pq^2$ is increasing in $q$ on $[0,1]$, we can't get past the first fixed point.
+
+**A finishes almost surely. B runs for ever half the time.**
+
+"Presumably you'd have noticed by now if you'd installed B?"
+
+"Well, we've got the logs."
+
+</details>
+
+## A million incident reports
+
+Belphegor gives you a million complete logs from this server.
+Every split, every child, right down to the last order.
+
+You'd put even money on A or B before you saw them.
+
+"Can I see the unresolved incidents?"
+
+"We classify those as trading."
+
+You get a fixed number of independent reports drawn from the resolved runs.
+You've no idea how many runs they had to start to get them.
+
+**Which version do you reckon they've installed?**
+
+<details>
+<summary class="text-body mb-2">A hint from Operations</summary>
+
+Start with a report containing a single order.
+
+What's the probability that a run consists of a single order?
+What's the probability that a *report* consists of a single order?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Read the shortest report</strong></summary>
+
+Under A, two thirds of runs finish straight away.
+Under B, a third do.
+
+But only half of B's runs ever get as far as a report.
+That third of the runs makes up **two thirds of the reports**.
+
+Fine.
+What about the rather more expensive incidents?
+
+Every time we split, we've taken one order off the queue and put two back on.
+We're up one.
+Every time we don't split, we're down one.
+
+We started with one order and finished with none.
+However horrendous the intervening period was, there must have been precisely one more step down than up.
+
+Here's a particularly modest catastrophe.
+
+```text
+Orders waiting      1   2   1   2   1   0
+Children produced     2   0   2   0   0
+```
+
+Every step up is twice as likely under B as under A.
+Every step down is twice as likely under A as under B.
+
+Pair them off.
+We've got one step down left over.
+That makes this particular log half as likely under B.
+
+And getting into the archive in the first place is also half as likely under B.
+
+Those halves cancel for **every possible report**.
+You can have the order numbers, the entire family tree and a little photograph of each of the children.
+It's still evens.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Replay the same order twice</strong></summary>
+
+Let's give [Wren](https://juliabayes.org/Wren.jl/) those five decisions.
+A `true` means we had twins.
+
+We'll let the router process up to `n` orders and return the number left in the queue.
+It's quite important to give B an upper limit if you're going to run this on your laptop.
+
+```{julia}
+using Wren
+using Distributions: Bernoulli, Binomial
+
+@wren function router(n)
+    b ~ Bernoulli(0.5)
+    p = b ? 2/3 : 1/3
+    k = 1
+    split = Vector{Bool}(undef, n)
+    for i in 1:n
+        k == 0 && break
+        split[i] ~ Bernoulli(p)
+        k += split[i] ? 1 : -1
+    end
+    return k
+end
+
+A, B = VarNamedTuple(b=false), VarNamedTuple(b=true)
+logbf(m) = loglikelihood(m, B) - loglikelihood(m, A)
+replay(split) = router(length(split)) | (; split)
+
+tape = Bool[1, 0, 1, 0, 0]
+report = replay(tape)
+return_value(report, A), round(exp(logbf(report)); digits=6)
+```
+
+We condition on `split`, so the only unknown is `b`.
+There are precisely two values it can take, so we can afford to try both.
+
+The queue's empty, and exponentiating the difference in log likelihoods gives us the Bayes factor for B against A.
+It's a half.
+
+That's the right answer if we said *beforehand* that we'd like to watch the next order go through.
+
+Now suppose we've asked for a report.
+We need to divide the likelihood of our log by the probability of getting a report under each version.
+
+Let's write a second model.
+Give the server `m` separate orders and count how many of the families eventually die out.
+We'll condition on all `m` of them doing so.
+
+```{julia}
+@wren function batch(m)
+    b ~ Bernoulli(0.5)
+    resolved ~ Binomial(m, b ? 0.5 : 1.0)
+end
+
+allclear(m) = batch(m) | (; resolved=m)
+logclear(m) = logbf(allclear(m))
+
+round(exp(logbf(report) - logclear(1)); digits=6)
+```
+
+We've subtracted the log Bayes factor for the one thing we knew before we opened the file.
+The incident was resolved.
+
+Our Bayes factor is now one.
+
+"Can I keep the laptop?"
+
+"Of course. What would you like to run on it?"
+
+"A."
+
+</details>
+
+## Production access
+
+"I'd like to watch the next one from the start, please."
+
+Belphegor swivels his monitor round.
+
+"Will that have to go through Change Control?"
+
+"Goodness, no. You're only watching."
+
+He hands you the keyboard.
+
+"What can I do with that?"
+
+"Anything you like."
+
+You pick the next order before it goes in.
+You watch a million orders go through.
+There's one left in the queue.
+
+**What odds would you give me on B?**
+
+"Sorry," says Belphegor. "I've got my thumb over the two."
+
+There are **21** left.
+
+**Same question.**
+
+<details>
+<summary class="text-body mb-2"><strong>Move your thumb</strong></summary>
+
+A million orders and we're back where we started.
+Half a million splits and half a million orders with no children.
+**Evens.**
+
+Ah. Twenty-one.
+
+There are now 500,010 splits and 499,990 orders with no children.
+Cancel the pairs and we're left with 20 splits.
+Each doubles the odds of B.
+
+**1,048,576 to 1 in favour of B.**
+
+In fact, if there are $k$ orders in the queue, our odds on B against A are
+
+$$
+2^{k-1}:1.
+$$
+
+We can dispense with the entire log.
+Just read the number in the corner of the screen.
+
+"Does it matter how many orders we've processed?"
+
+"How much do you pay the exchange per order?"
+
+"Ah. I meant statistically."
+
+</details>
+
+## Estimated time to resolution
+
+An email arrives from Risk.
+
+> What's the probability this thing ever stops?
+
+There's a second email.
+
+> And if it does, which version do you reckon we've got?
+
+**There are still 21 orders waiting. What do you tell them?**
+
+<details>
+<summary class="text-body mb-2">A hint from Risk</summary>
+
+If you're quite sure it's B, what's the probability that all 21 families die out?
+
+How does that compare with the probability that you're wrong about B?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Reply all</strong></summary>
+
+I'd be sorely tempted to say $2^{-21}$.
+
+After all, I'm over 99.9999% sure it's B.
+And if it's B, we've got to get rid of 21 independent families, each of which dies out with probability a half.
+
+That's about one chance in two million.
+
+There's about one chance in a million that we're running A.
+In which case we're going to finish.
+
+Bollocks.
+
+Let's keep both possibilities.
+Give A a weight of one and B a weight of $2^{20}$.
+To get the probability of finishing, multiply each weight by the corresponding chance of clearing the queue, add them and divide by the total weight.
+
+$$
+\frac{1+2^{20} 2^{-21}}{1+2^{20}}
+=\frac{3}{2{,}097{,}154}.
+$$
+
+That tiny little probability we were about to chuck away accounts for **two thirds of the probability of finishing**.
+
+We can ask the second Wren model for the chance that all $k$ families die out under each version.
+For the calculation I'll give B weight one and A weight $2^{1-k}$, so neither weight gets terribly large.
+
+```{julia}
+using Printf
+
+function resolution(k)
+    m = allclear(k)
+    a = exp(loglikelihood(m, A))
+    b = exp(loglikelihood(m, B))
+    odds_a = 2.0^(1 - k)
+    return (odds_a * a + b) / (1 + odds_a)
+end
+
+for k in (1, 21)
+    @printf("%2d waiting   P(clear) = %.8f\n", k, resolution(k))
+end
+```
+
+And if we do finish?
+
+Well, there'll be no orders left in the queue.
+Put $k=0$ into our odds.
+The odds of B against A are $1:2$, so the posterior probability of B is **one third**.
+
+It doesn't matter if the queue got to 21, a million, or the population of the known universe on the way there.
+
+"Hang on. Isn't that a resolved incident? I thought you said it was evens?"
+
+We picked this one **before** we knew how it ended.
+The fact it ended is news to us.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Watch the recording</strong></summary>
+
+Here's the same run as seen by two people.
+You're watching it live.
+I'm reading it a line at a time in the archive.
+
+After each line you multiply your odds by two or a half.
+
+I can do exactly the same thing, but I also know there's a last page.
+With $k$ orders still to go, the chance of getting to that last page under B is $2^{-k}$.
+Under A it's one.
+
+And since I picked a report, I still need to divide by the original chance of getting one.
+My odds of B are
+
+$$
+2^{k-1}\frac{2^{-k}}{1/2}=1.
+$$
+
+```{julia}
+#| echo: false
+#| fig-alt: "The live probability of B rises from a half to nearly one and ends at a third. The same run read from the archive gives a half throughout."
+using CairoMakie
+
+function histories(tape)
+    live, archive = Float64[], Float64[]
+    for i in 0:length(tape)
+        log = replay(tape[1:i])
+        k = return_value(log, A)
+        r = logbf(log)
+        push!(live, 1 / (1 + exp(-r)))
+        push!(archive, 1 / (1 + exp(-(r + logclear(k) - logclear(1)))))
+    end
+    return live, archive
+end
+
+example = Bool[1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0]
+live, archive = histories(example)
+steps = 0:length(example)
+ink, red = "#22375a", "#a42337"
+fig = Figure(size=(630, 350), fontsize=22, backgroundcolor="#fffaf2")
+ax = Axis(fig[1, 1]; xlabel="Orders processed", ylabel="Probability of B",
+    xticks=[0, 3, 6, 9, 12, 15, 17], yticks=([1/3, 0.5, 0.75, 1], ["1/3", "1/2", "3/4", "1"]),
+    limits=((-0.45, 17.45), (0.25, 1.035)), backgroundcolor=:transparent,
+    topspinevisible=false, rightspinevisible=false, xgridvisible=false)
+scatterlines!(ax, steps, live; label="Watching live", color=ink,
+    linewidth=3, markersize=10)
+lines!(ax, steps, archive; label="Reading the report", color=red,
+    linestyle=:dash, linewidth=3)
+Legend(fig[2,1], ax; orientation=:horizontal, framevisible=false, padding=0)
+rowgap!(fig.layout, 7)
+fig
+```
+
+At the ninth order you're nearly 97% sure it's B.
+I've learnt absolutely nothing.
+
+At the seventeenth order you're twice as keen on A as you are on B.
+I've finished the report.
+
+"How long have you been doing this?"
+
+"Since they moved me to Research."
+
+</details>
+
+## User acceptance testing
+
+Belphegor has a release to sign off.
+
+"How long would I have to watch a live run to be at least 99% sure we've got A?"
+
+**Can you do it? You're welcome to decide when to stop watching.**
+
+<details>
+<summary class="text-body mb-2"><strong>Wait for a really good run</strong></summary>
+
+The best possible news for A is that the queue's empty.
+Even then we're only two thirds sure.
+
+For 99% we'd need at least $99:1$ in favour of A.
+We'd have to get the queue down to minus six.
+
+"Can you do that?"
+
+"I'm afraid not."
+
+"We've managed it with shares."
+
+</details>
+
+"Fine. How many separate runs would give us a fighting chance?"
+
+Same server, same version.
+You have to nominate each run before it starts.
+
+**What's the smallest number of runs that could get you to 99%?**
+
+<details>
+<summary class="text-body mb-2"><strong>Sign the release</strong></summary>
+
+Every run that finishes doubles the odds in favour of A.
+That's the very best each one can do.
+
+There's a single `b` in our batch model.
+All the runs use that version.
+This time the fact they all finished is precisely what we're interested in.
+
+```{julia}
+for m in 6:7
+    prob_a = 1 / (1 + exp(logclear(m)))
+    @printf("%d runs   P(A) = %.2f%%\n", m, 100prob_a)
+end
+```
+
+We need **seven**.
+
+</details>
+
+"Seven," says Belphegor. "That's handy. We've done seven."
+
+"On this server?"
+
+"One on each of the first seven."
+
+"And how do you know all eight are running the same version?"
+
+"We get an email if anything goes wrong."
+
+There's a little red 97 on the envelope in the corner of his screen.
+
+"Those?"
+
+"Oh, that's only one email."
+
+"It says ninety-seven."
+
+"Yes, but they're all the same."

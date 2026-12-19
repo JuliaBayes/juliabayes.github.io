@@ -19,6 +19,158 @@ There are a couple of minor differences in the recruitment process.
 
 For instance, we used to let people go home.
 
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A pack contains one card of each value from 1 to 52.
+A wheel has 53 pockets, numbered 0 to 52 clockwise.
+Start with a score of 1 and deal the cards one at a time.
+For each earlier card, multiply the score by the clockwise distance from its pocket to the new card's pocket.
+Reduce the score modulo 53 after each multiplication.
+
+The house wins if the final score lies between 1 and 26 inclusive.
+Otherwise the player wins.
+
+**1. Fair play**
+
+All orders are equally likely.
+Find the distribution of the final score and the probability of a house win.
+
+**2. Inspections**
+
+The house chooses a fixed win probability $q\in[0,1]$.
+It shuffles each pack independently using the same distribution.
+After the shuffle, an inspector can request up to 50 distinct positions, choosing each after seeing the previous replies.
+The inspector sees only the requested cards.
+The pack is then destroyed.
+
+Can the house achieve any $q$ while the full record of positions and replies has exactly the same distribution as under a fair shuffle, for every inspection strategy?
+Give a construction or prove it impossible.
+What can a billion inspections tell you about $q$?
+What changes if you can see a 51st card in the same pack?
+
+**3. Uniqueness**
+
+Find all distributions over the orders of the pack that pass every such 50-card inspection.
+
+**4. Other games**
+
+A new rule must assign one winner to each order.
+Can the house still force either side to win with certainty while passing every 50-card inspection?
+Exclude the original rule and its reversal.
+
+**5. Inference**
+
+Two casinos play the original game.
+The first wins 65 of 100 games and the second wins 501,500 of 1,000,000.
+These counts cover all games played, on separate, uninspected packs.
+
+Each proprietor independently has prior probability $1/2$ of honesty.
+An honest proprietor shuffles fairly.
+A dishonest one draws $q$ uniformly on $[0,1]$ once.
+Games are independent given $q$.
+
+Find each proprietor's posterior probability of honesty.
+Convict if the posterior probability of dishonesty exceeds 90%.
+Give the verdicts and explain any difference.
+
+Show your working throughout.
+
+</details>
+
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3"><strong>Worked solutions</strong></summary>
+
+**1. Fair play**
+
+For the order $a_1,\ldots,a_{52}$ the score modulo 53 is
+
+$$
+S=\prod_{i<j}(a_j-a_i).
+$$
+
+Swapping neighbours negates their factor and leaves the product of the other factors unchanged.
+Any swap takes an odd number of neighbouring swaps.
+All orders are reachable by swaps, so the scores are $V$ and $-V$, where $V$ is the sorted pack's score.
+
+In the sorted pack, card $j+1$ contributes $j!$.
+Thus $V=1!\,2!\cdots51!$.
+Pairing inverses gives $52!\equiv-1$ modulo 53.
+The last $j$ factors of $52!$ multiply to $(-1)^j j!$, so
+
+$$
+j!(52-j)!\equiv(-1)^{j+1}.
+$$
+
+For $j=1,\ldots,25$ the signs multiply to 1.
+That leaves $26!\equiv23$.
+Swapping the first two cards pairs each score of 23 with one of 30.
+Each occurs with probability $1/2$, all other scores have probability zero, and the house wins half the time.
+
+**2. Inspections**
+
+Choose a house win with probability $q$, then shuffle fairly.
+If the winner is wrong, swap the first two cards.
+Each order has two possible initial shuffles for its chosen winner.
+Each winning order therefore has weight $2q/52!$ and each losing order $2(1-q)/52!$.
+
+Any record of 50 cards permits two completions differing by a swap.
+One wins and one loses, so their weights sum to $2/52!$, as under a fair shuffle.
+Fixing the inspector's random choices, both completions produce the same sequence of requests and replies.
+Average over those choices and sum over any unrequested replies for shorter inspections.
+
+The likelihood is constant in $q$ for any number of such inspections.
+A 51st card determines the entire order.
+Its likelihood is proportional to $q$ for a win and $1-q$ for a loss.
+That's one Bernoulli observation per pack.
+
+**3. Uniqueness**
+
+If orders $a,b$ differ by any swap, inspecting the other 50 positions forces
+
+$$
+w(a)+w(b)=2/52!.
+$$
+
+The excess $w(a)-1/52!$ therefore changes sign at each swap.
+All orders with score 23 have the same weight, as do all orders with score 30.
+There are $52!/2$ of each, so the weights in solution 2 are the only possibilities.
+
+**4. Other games**
+
+Every 50-card record must be possible both when the house forces a win and when it forces a loss.
+Its two completions must therefore have opposite winners.
+Every swap changes the winner.
+Since swaps connect all orders, the winner on the sorted pack fixes the whole rule.
+There is no third option.
+
+**5. Inference**
+
+For $k$ wins in $n$ games the honest model assigns probability $b=\binom nk 2^{-n}$.
+The dishonest model assigns probability $1/(n+1)$.
+To see this, draw $n$ independent uniform numbers and count those below $q$.
+The rank of $q$ among all $n+1$ numbers is uniform.
+
+With equal prior odds, the posterior probability of honesty is
+
+$$
+\frac{(n+1)b}{1+(n+1)b}.
+$$
+
+The probabilities are **8.02%** and **89.86%** respectively.
+Convict the first proprietor only.
+
+Both counts are three standard deviations above the fair mean.
+At that fixed standardised deviation, the fair model's probability of the observed count scales as $1/\sqrt n$.
+The dishonest model's probability scales as $1/n$, so the larger sample favours honesty more strongly.
+
+</details>
+
 ## The appointment
 
 You've made it to the final round of interviews for a quantitative research position at Styx Securities (StyxSec).

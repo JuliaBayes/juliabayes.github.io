@@ -1,0 +1,788 @@
+---
+title: "Do Read the Wording"
+description: "A final-round interview at Death, Ruin & Woe"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"I thought you'd won your case?"
+
+"We did. The judge said we understood the contract better than the people who wrote it."
+
+"So what are you doing in Hell?"
+
+"Pride."
+
+"Did you appeal?"
+
+"Of course. We felt He'd misunderstood pride."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+Draw $p$ uniformly on $[0,1]$ once, in secret.
+Toss the same coin on each of $n=666$ evenings.
+Given $p$, the tosses are independent with probability $p$ of heads.
+Only the tosses are public.
+
+Let $H_t$ be the number of heads after $t$ tosses and $K=H_n$.
+All amounts are in US dollars.
+Each evening the following events occur in order.
+
+1. Toss the coin.
+2. Settle any payments due that evening.
+3. Double every bank balance overnight on heads. Leave it unchanged on tails. This applies to debts too.
+
+Judgement Day is the morning after the last night.
+To value a payment today, divide it by the growth of \$1 in the bank up to the time of payment, then take the expectation.
+Apply this rule conditionally at later dates.
+A fair quote makes the contract worth zero on entry.
+
+Two contracts have no upfront payment.
+
+- **Daily.** The opening quote is $F_0$. After toss $t$ the quote becomes $F_t$ and the buyer receives $F_t-F_{t-1}$ immediately. The final quote is $F_n=K$. After each settlement either party may close the position at no cost. The next period must be fair at every possible history.
+- **Deferred.** The buyer receives $K-q$ on Judgement Day. There are no earlier payments.
+
+Allow either side of either contract, fractional positions, unrestricted borrowing and lending, and no transaction costs.
+
+**Questions**
+
+1. Find the fair daily quote initially and after any sequence of tosses.
+2. Find the fair deferred quote. What would it be if a fresh, independent $p$ were drawn before each toss? Use Wren to price both contracts at the start and after three heads and a tail with the original coin.
+3. The exchange offers the original deferred contract at exactly \$1. Which side would you take? Find the present value of that position exactly.
+4. You may adjust your daily position before each toss. Construct a hedge that lets you withdraw \$1 today, with no initial capital and no outstanding balance on Judgement Day, whatever the sequence of tosses. How many deferred contracts do you need?
+
+Show your working throughout.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Daily settlement**
+
+The discount factor for the next daily payment is known before the toss.
+Fairness therefore makes each quote the conditional expectation of the next, hence of $K$.
+
+After $h$ heads in $t$ tosses, the posterior for $p$ is $\mathrm{Beta}(h+1,t-h+1)$.
+Thus
+
+$$
+F_t(h)=h+(n-t)\frac{h+1}{t+2}.
+$$
+
+In particular $F_0=n/2=333$ and $F_4(3)=444\tfrac13$.
+
+**2. Deferred settlement**
+
+The terminal discount factor is $2^{-K}$.
+The fair deferred quote satisfies
+
+$$
+q=\frac{\mathbb E[K2^{-K}]}{\mathbb E[2^{-K}]}.
+$$
+
+Given $K$, let $R$ be binomial with $K$ trials and success probability $1/2$.
+Since $P(R=0\mid K)=2^{-K}$, the quote is $\mathbb E[K\mid R=0]$.
+
+With one coin, $K$ has a beta-binomial distribution with both shape parameters equal to one.
+It is uniform on $0,\ldots,n$.
+Use the identity
+
+$$
+\frac{k-1}{2^k}
+=\frac{k}{2^{k-1}}-\frac{k+1}{2^k}.
+$$
+
+Summing from zero to $n$ gives $-(n+1)/2^n$.
+Dividing by the sum of the weights gives
+
+$$
+q=1-\frac{n+1}{2^{n+1}-1}.
+$$
+
+With fresh coins, $K$ is binomial with parameters $n,1/2$.
+Multiplying its probabilities by $2^{-k}$ and normalising gives a binomial distribution with parameters $n,1/3$.
+The quote is $n/3=222$.
+
+After $h$ heads in $t$ tosses with the original coin, the remaining number of heads is beta-binomial with parameters $n-t,h+1,t-h+1$.
+Apply the same weighting to the remaining tosses and add $h$.
+At $t=4,h=3$ this gives about \$6.99.
+The Wren calculations are under **Mark the daily in Wren** and **Open the audit file** below.
+
+**3. The \$1 quote**
+
+Sell the deferred contract.
+The seller receives $1-K$, worth
+
+$$
+\frac1{n+1}\sum_{k=0}^n\frac{1-k}{2^k}
+=2^{-n}
+$$
+
+today.
+
+**4. The hedge**
+
+Replicate the buyer's payment with the bank and the daily contract.
+Let $V_t(h)$ be the balance needed after $t$ nights, before the next toss.
+Start the backward calculation with $V_n(h)=h-1$.
+
+The required balances immediately after the next settlement, before interest, are
+
+$$
+\begin{aligned}
+u&=V_{t+1}(h+1)/2,\\
+d&=V_{t+1}(h).
+\end{aligned}
+$$
+
+Write $r=(h+1)/(t+2)$.
+The next two possible daily quotes differ by $(n+2)/(t+3)$.
+Set
+
+$$
+\begin{aligned}
+V_t(h)&=ru+(1-r)d,\\
+\Delta_t(h)&=\frac{(u-d)(t+3)}{n+2}.
+\end{aligned}
+$$
+
+Hold $\Delta_t(h)$ daily contracts for the next toss.
+The daily quote change has conditional mean zero, so the two resulting balances have mean $V_t(h)$ and difference $u-d$.
+They must be $u$ and $d$.
+After interest the balance is correct in either state.
+
+The initial replicating balance is $-2^{-n}$ per contract.
+Sell $2^n$ deferred contracts at \$1, borrow \$1, withdraw it and scale every daily position by $2^n$.
+The bank balance and the deferred payments cancel on every path.
+
+</details>
+
+## The graduate scheme
+
+"Death, Ruin and Woe. Are those the founding partners?"
+
+"Those are the rotations."
+
+You'll be spending the morning with Mammon on the rates desk.
+He gives you a coin and a copy of the exchange rules.
+
+Somebody has picked a number $p$ uniformly between zero and one.
+That's the probability the coin comes up heads.
+You don't get to see $p$.
+
+We'll toss the coin once each evening for 666 evenings.
+Given $p$, the tosses are independent.
+Everybody sees the results.
+
+On heads, the bank doubles the money in your account overnight.
+On tails, it leaves it alone.
+
+"What's the borrowing rate?"
+
+"Same."
+
+You put the mortgage application back in your bag.
+
+The morning after the last toss is Judgement Day.
+Let $K$ be the total number of heads.
+
+"This is the figure we're trading," says Mammon.
+
+## The daily
+
+The contract works rather like a future.
+You agree a number with Mammon this morning.
+There's nothing to pay up front.
+
+Each evening, just after the toss, the exchange publishes a new quote.
+If you're long, you get the change in the quote, in dollars.
+If it's gone down, you pay.
+The money goes through your bank account **before** the bank applies that night's interest.
+
+You can walk away after any settlement.
+Someone taking your place has to be getting a fair deal.
+
+After the final toss everybody knows $K$.
+That's the last quote.
+
+"How do you value a payment round here?"
+
+"Work out what you'd have had to put in the bank today to have that much when it's due. Then take the average."
+
+So if I owe you \$8 tomorrow morning, you'll value that at \$4 today on the paths where we get a head this evening and \$8 on the others.
+Average over the possibilities.
+
+**Where do you open the market? And where do you make it after, say, three heads and a tail?**
+
+<details>
+<summary class="text-body mb-2"><strong>Make Mammon a market</strong></summary>
+
+The exchange pays us before the bank applies tonight's interest.
+
+So if I buy one contract this morning and close it this evening, there's no interest to worry about.
+The expected change in the quote has to be zero.
+
+That applies every day.
+Work backwards from the last quote and we want the expected number of heads given what we've seen so far.
+
+To start with, **\$333**.
+
+After $h$ heads in $t$ tosses, the posterior for $p$ is
+
+$$
+\mathrm{Beta}(h+1,t-h+1).
+$$
+
+We've banked $h$ heads and have $n-t$ goes left, where $n=666$.
+Our quote is
+
+$$
+F_t(h)=h+(n-t)\frac{h+1}{t+2}.
+$$
+
+Three heads and a tail take us to \$444⅓.
+
+"Would it matter which way round they came?"
+
+"For the quote? No."
+
+Mammon underlines *for the quote*.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Mark the daily in Wren</strong></summary>
+
+Let's do it backwards.
+
+Suppose I tell you there were 400 heads in total.
+What's the probability of seeing three of them in the first four tosses?
+
+Every ordering of those 400 heads and 266 tails is equally likely.
+Take four entries without replacement and count the heads.
+That's a hypergeometric distribution.
+
+We can write down exactly that story in [Wren](https://juliabayes.org/Wren.jl/).
+Draw the final total, then draw how many of those heads we've already seen.
+A uniform prior on $p$ gives us a beta-binomial distribution for the total.
+
+```{julia}
+using Wren
+using Distributions: BetaBinomial, Hypergeometric
+
+@wren function ledger(law, t)
+    heads ~ law
+    seen ~ Hypergeometric(heads, maximum(law) - heads, t)
+    return heads
+end
+
+function weights(model, states)
+    logw = [logjoint(model, s) for s in states]
+    w = exp.(logw .- maximum(logw))
+    return w ./ sum(w)
+end
+
+n = 666
+coin = BetaBinomial(n, 1, 1)
+states = [VarNamedTuple(heads=k) for k in 0:n]
+
+function daily_quote(t, h)
+    book = ledger(coin, t) | (; seen=h)
+    return sum((0:n) .* weights(book, states))
+end
+
+round.((daily_quote(0, 0), daily_quote(4, 3)); digits=4)
+```
+
+We've conditioned `seen` on the number of heads so far.
+There's only one unknown left, `heads`, and it can only take 667 values.
+We ask Wren for the log joint probability at each.
+Subtracting the largest value before exponentiating gives the most likely total a weight of one.
+Then we normalise and take the mean.
+
+"Why have you got a return statement in there?"
+
+Mammon's been reading over your shoulder.
+
+"We'll need it when the auditors arrive."
+
+</details>
+
+## Judgement Day
+
+Mammon has a second contract.
+Same coin, same tosses.
+You agree a number $q$ now and receive $K-q$ dollars on Judgement Day.
+
+"What's the difference?"
+
+"We save ourselves 665 bank transfers."
+
+On the daily, if we open at $q$, the payments add up to
+
+$$
+\begin{aligned}
+&(F_1-q)+(F_2-F_1)\\
+&\quad+\cdots+(K-F_{n-1})\\
+&=K-q.
+\end{aligned}
+$$
+
+Every last cent agrees, whatever the coin does.
+
+"Shall I put you down for \$333 again?"
+
+**What would you quote for the second contract?**
+
+<details>
+<summary class="text-body mb-2">A hint from Mammon</summary>
+
+If all 666 tosses come up heads you'll be due an awful lot of dollars.
+How much would you have to put in the bank this morning to cover them?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Read the payment dates</strong></summary>
+
+Let's have a look at the first two nights.
+Buy the daily at \$333.
+After one head the quote is \$444⅓.
+After one tail it's \$221⅔.
+After one of each we're back at \$333.
+
+So we can get back to exactly the same quote in two ways.
+
+- **Heads, tails.** We receive \$111⅓, which doubles overnight. We give back \$111⅓ the next evening and keep the rest.
+- **Tails, heads.** We borrow \$111⅓ to make the first payment. There's no interest. The next payment clears the debt.
+
+Same quote, same total payments, same number of heads.
+One of us is \$111⅓ better off.
+
+On the deferred contract we get the lot **after** the last night's interest.
+If there have been $K$ heads, every dollar we started with has turned into $2^K$ dollars.
+
+For a fair deal we need
+
+$$
+\mathbb E[(K-q)2^{-K}]=0,
+$$
+
+or, rearranging,
+
+$$
+q=\frac{\mathbb E[K2^{-K}]}{\mathbb E[2^{-K}]}.
+$$
+
+We still need the distribution of $K$.
+
+Here's a particularly nice property of the beta-binomial we gave Wren.
+Pick any particular ordering of $k$ heads and $n-k$ tails.
+Averaging over the unknown bias, the probability of that ordering is
+
+$$
+\int_0^1 p^k(1-p)^{n-k}\,dp
+$$
+
+which is $k!(n-k)!/(n+1)!$.
+Multiply by the $\binom nk$ possible orderings and you get $1/(n+1)$.
+
+All 667 possible totals are equally likely.
+They're very far from equally important when we come to pay the bill.
+
+The common factor of $1/667$ cancels.
+We're left with
+
+$$
+q=\frac{\sum_{k=0}^n k/2^k}{\sum_{k=0}^n 1/2^k}.
+$$
+
+"About a dollar," you say.
+
+Mammon writes down *about*.
+
+</details>
+
+## A difference of opinion
+
+The chap on the next desk has made it \$222.
+
+He's got a lovely short argument.
+On any given day it's evens whether we get a head or a tail.
+A head halves the present value of a dollar due on Judgement Day.
+A tail leaves it alone.
+
+So give a head half the weight of a tail.
+That's one third of the weight on heads.
+Multiply by 666.
+
+**He's priced a perfectly sensible contract. What would you have to change in the wording to make it ours?**
+
+<details>
+<summary class="text-body mb-2"><strong>Compare the term sheets</strong></summary>
+
+His says
+
+> Each evening, toss **a fresh coin**.
+
+Ours says
+
+> Each evening, toss **the coin**.
+
+If we draw a new $p$ independently every day, each toss is an independent fair toss once we've averaged over its own $p$.
+We can do the weighting one day at a time.
+His argument works beautifully.
+
+With our coin, seeing the first head changes the probability of getting a second one.
+The chap next door has integrated out $p$ 666 times.
+
+He was only issued with one.
+
+</details>
+
+## An audit
+
+"Do you lot ever get audited?"
+
+"Constantly. They send somebody down for every head that comes up."
+
+"How many reports do they file?"
+
+"Each auditor has a fifty-fifty chance of filing one, independently."
+
+"And the others?"
+
+"They tend to stay. We pay considerably better."
+
+Mammon gives you access to the register.
+
+**On runs where no reports are filed, how many heads do you expect? Try it under both sets of terms.**
+
+<details>
+<summary class="text-body mb-2"><strong>Open the audit file</strong></summary>
+
+Given $k$ heads, the probability of no reports is $2^{-k}$.
+
+That's our discount factor.
+The numerator and denominator we got earlier are precisely what we need for a posterior mean.
+
+Remember the `return heads` in our ledger?
+
+We can put that whole model on the right of a `~`.
+In `k = (desk ~ book)`, Wren puts the variables from the ledger under `desk` and gives us its return value in `k`.
+The auditor can use that number directly.
+
+```{julia}
+using Distributions: Binomial
+using Printf
+
+@wren function audit(book)
+    k = (desk ~ book)
+    reports ~ Binomial(k, 0.5)
+end
+
+function audited(law, t=0, h=0)
+    book = ledger(law, t) | (; seen=h)
+    model = audit(book) | (; reports=0)
+    inputs = (VarNamedTuple(desk=VarNamedTuple(heads=k))
+              for k in 0:maximum(law))
+    return weights(model, inputs)
+end
+
+function deferred_quote(law, t=0, h=0)
+    return sum((0:maximum(law)) .* audited(law, t, h))
+end
+
+@printf("Fresh coins   \$%.2f\nSame coin     \$%.2f",
+    deferred_quote(Binomial(n, 0.5)), deferred_quote(coin))
+```
+
+**\$222 and \$1**, to the nearest cent.
+
+Here's the same calculation with a dozen tosses, so you can actually see what's going on.
+
+```{julia}
+#| echo: false
+#| fig-alt: "Over twelve tosses, observing no reports shifts the mean from six heads to four for fresh coins. For one shared coin it shifts from six to just under one, with over half the weight at zero."
+using CairoMakie
+using Distributions: pdf
+
+ink, red = "#22375a", "#a42337"
+fig = Figure(size=(680, 358), fontsize=17, backgroundcolor="#fffaf2")
+ks = 0:12
+laws = (Binomial(12, 0.5), BetaBinomial(12, 1, 1))
+titles = ("A fresh coin each day", "The same coin")
+for (i, law) in enumerate(laws)
+    ax = Axis(fig[1, i];
+        title=titles[i], xlabel="Heads in 12 tosses",
+        xticks=0:3:12, yticks=(0:0.1:0.5, ["0%", "10%", "20%", "30%", "40%", "50%"]),
+        limits=((-0.65, 12.65), (0, 0.54)), backgroundcolor=:transparent,
+        topspinevisible=false, rightspinevisible=false, xgridvisible=false)
+    i == 2 && hideydecorations!(ax; grid=false)
+    barplot!(ax, ks .- 0.21, pdf.(law, ks); width=0.38, color=ink)
+    barplot!(ax, ks .+ 0.21, audited(law); width=0.38, color=red)
+end
+Legend(fig[2, 1:2], [PolyElement(color=c) for c in (ink, red)],
+    ["Before the audit", "Given no reports"]; orientation=:horizontal,
+    framevisible=false, padding=0)
+rowgap!(fig.layout, 6)
+fig
+```
+
+If the auditors stay awfully quiet, there might have been very few heads.
+With one coin for the whole run, there's a perfectly good explanation for that.
+We drew a very small $p$.
+
+With fresh coins we'd have to get lucky rather a lot of times.
+
+"Now make me both prices after those three heads and a tail."
+
+We can pass the very same observations to the two models.
+We've already had three doublings, so the discount factor from here is $2^{-(K-3)}$.
+That's eight times our old weight for every possible $K$.
+The eight cancels when we normalise.
+
+```{julia}
+@printf("Daily      \$%.2f\nDeferred   \$%.2f",
+    daily_quote(4, 3), deferred_quote(coin, 4, 3))
+```
+
+"Remind me how much we're saving on bank transfers?"
+
+Mammon changes the subject.
+
+</details>
+
+## About a dollar
+
+The exchange accepts your calculation for the original coin and offers to trade the deferred contract at **exactly \$1**.
+
+"Buyer or seller?"
+
+You reach for your laptop.
+
+"By all means," says Mammon. "We're quite happy for you to use arbitrary precision."
+
+**Which side do you take? What's one contract worth to you today?**
+
+<details>
+<summary class="text-body mb-2">A hint from the chap next door</summary>
+
+At a quote of \$1 the buyer gets $k-1$ dollars.
+Write $k-1$ as $2k-(k+1)$.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Keep the last term</strong></summary>
+
+The buyer's position is worth
+
+$$
+\frac1{n+1}\sum_{k=0}^n\frac{k-1}{2^k}.
+$$
+
+The trick is to write each summand as
+
+$$
+\frac{k}{2^{k-1}}-\frac{k+1}{2^k}.
+$$
+
+The second bit of each term cancels the first bit of the next one.
+At the start we've got zero.
+At the other end we've got $-(n+1)/2^n$.
+
+Divide by $n+1$ and the buyer is down $2^{-n}$ dollars in present value.
+
+**Sell.**
+
+"But I thought you got a dollar?"
+
+"*About* a dollar."
+
+We can recover the exact fair quote by dividing the sum we just telescoped by the sum of the discount weights and adding one.
+
+$$
+q=1-\frac{n+1}{2^{n+1}-1}.
+$$
+
+```{julia}
+function deferred(n)
+    return 1 - (n + 1) // (big(2)^(n + 1) - 1)
+end
+
+q = deferred(n)
+Float64(q), BigFloat(q), q < 1
+```
+
+Even converting the exact rational to a `BigFloat` at its default precision gives us one.
+
+Let's subtract first, whilst we still have the rational.
+
+```{julia}
+Float64(1 - q)
+```
+
+There's a difference of about $1.09\times10^{-198}$ dollars in the **quotes**.
+We get that difference on Judgement Day.
+Its value **today** is $2^{-666}$ dollars.
+
+Mammon asks you to leave both numbers on the board.
+
+</details>
+
+## The petty cash tin
+
+"I'd like a dollar," says Mammon.
+
+"When?"
+
+"Now."
+
+He'll let you sell as many deferred contracts at \$1 as you like.
+You can trade the daily at the fair quotes you worked out earlier, changing your position before each toss.
+You can borrow or lend any amount, trade fractions of a contract and ignore fees.
+
+You start with nothing.
+Mammon wants to take his dollar away with him this morning.
+On Judgement Day he wants the bank balance, after settling everything, to be exactly zero.
+
+"What if we get 666 heads?"
+
+Mammon looks at you rather oddly.
+
+"Where do you think you are?"
+
+**How many contracts do you sell? How do you make good on the promise?**
+
+<details>
+<summary class="text-body mb-2">A hint from Mammon</summary>
+
+If you've sold one deferred contract, you need $K-1$ dollars in the bank on Judgement Day.
+
+How much do you need in there the evening before, just *after* the last daily payment?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Find Mammon his dollar</strong></summary>
+
+The number of deferred contracts is the easy bit.
+Each sale is worth $2^{-666}$ today.
+Sell $2^{666}$ of them.
+
+There's a small matter of making quite sure we're good for the money.
+On a run of all heads we owe \$665 on every single one.
+
+Let's deal with one contract first.
+
+Suppose that, after $t$ nights and $h$ heads, we need a bank balance of $V_t(h)$ to meet our obligations.
+A negative balance is fine.
+We know exactly where we want to end up.
+
+$$
+V_n(h)=h-1.
+$$
+
+Now work back one night.
+If tomorrow morning we need \$8, then this evening we need either \$4 or \$8, depending on the toss.
+
+In general, the two amounts we want in the bank immediately after this evening's daily payment are
+
+$$
+\begin{aligned}
+u&=V_{t+1}(h+1)/2,\\
+d&=V_{t+1}(h).
+\end{aligned}
+$$
+
+How do we arrange that before we've seen the toss?
+
+We have two things we can choose.
+How much to leave in the bank this morning, and how many daily contracts to hold.
+
+The daily trade is fair, so its expected payment this evening is zero.
+Leave the expected amount in the bank.
+With $r=(h+1)/(t+2)$ our chance of heads, that's
+
+$$
+V_t(h)=ru+(1-r)d.
+$$
+
+Now we just need the two possible payments on the daily position to differ by $u-d$.
+
+For one contract, subtract this evening's tails quote from its heads quote.
+This morning's quote cancels.
+
+$$
+\begin{aligned}
+&F_{t+1}(h+1)-F_{t+1}(h)\\
+&\quad=1+\frac{n-t-1}{t+3}\\
+&\quad=\frac{n+2}{t+3}.
+\end{aligned}
+$$
+
+So take the following number of daily contracts, selling if it's negative.
+
+$$
+\Delta_t(h)=\frac{(u-d)(t+3)}{n+2}.
+$$
+
+We've got the right average and the right difference.
+With only two possible outcomes, that's both balances pinned down.
+The bank does the rest overnight.
+
+Let's check how much we need at the start.
+We can reuse one row of the tree since we're reading it from left to right.
+We'll use exact rationals again.
+
+```{julia}
+function opening_balance(n)
+    v = [big(h - 1) // 1 for h in 0:n]
+    for t in (n-1):-1:0
+        for h in 0:t
+            u = v[h+2] / 2
+            d = v[h+1]
+            v[h+1] = ((h + 1) * u + (t - h + 1) * d) / (t + 2)
+        end
+    end
+    return first(v)
+end
+
+opening_balance(n) * big(2)^n
+```
+
+That's the opening balance for the whole lot.
+**Minus one dollar.**
+
+Borrow the dollar and give it to Mammon.
+Hold $2^{666}\Delta_t(h)$ daily contracts at each step.
+On Judgement Day the bank balance is exactly what we owe, down to the last cent, whatever happened to the coin.
+
+"Did you need to get the bias of the coin right?"
+
+To set the exchange quotes, yes.
+Once the exchange has committed to that table of quotes, the hedge works for every sequence of heads and tails.
+
+</details>
+
+"All that for a dollar?"
+
+"Oh, we gave the dollar back. We wanted them to correct the price."
+
+"Did they?"
+
+Mammon shows you the exchange circular.
+
+> **Correction**
+>
+> Where the previous notice read \$1.00, it should have read \$1.00.

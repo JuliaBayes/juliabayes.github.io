@@ -87,9 +87,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-468badf5a2200d178940fe5827bf17ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-06c2e9bf765362efddb7c953258a7d93.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-468badf5a2200d178940fe5827bf17ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-08c0b8aadf3288d8d5f37094db5b6368.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-3d8c040eb76d41c31bff6250d1a31d21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-08c0b8aadf3288d8d5f37094db5b6368.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -474,6 +474,65 @@ window.Quarto = {
 <p>“Why?”</p>
 <p>I’ve made up a question for the blog in much the same vein. There are a couple of minor differences in the recruitment process.</p>
 <p>For instance, we used to let people go home.</p>
+<p>If you fancy a go, open <strong>Problem and questions</strong> and stop there. The worked solutions and the interview below contain spoilers.</p>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Problem and questions</strong>
+</summary>
+<p><strong>Setup</strong></p>
+<p>A pack contains one card of each value from 1 to 52. A wheel has 53 pockets, numbered 0 to 52 clockwise. Start with a score of 1 and deal the cards one at a time. For each earlier card, multiply the score by the clockwise distance from its pocket to the new card’s pocket. Reduce the score modulo 53 after each multiplication.</p>
+<p>The house wins if the final score lies between 1 and 26 inclusive. Otherwise the player wins.</p>
+<p><strong>1. Fair play</strong></p>
+<p>All orders are equally likely. Find the distribution of the final score and the probability of a house win.</p>
+<p><strong>2. Inspections</strong></p>
+<p>The house chooses a fixed win probability <span class="math inline">\(q\in[0,1]\)</span>. It shuffles each pack independently using the same distribution. After the shuffle, an inspector can request up to 50 distinct positions, choosing each after seeing the previous replies. The inspector sees only the requested cards. The pack is then destroyed.</p>
+<p>Can the house achieve any <span class="math inline">\(q\)</span> while the full record of positions and replies has exactly the same distribution as under a fair shuffle, for every inspection strategy? Give a construction or prove it impossible. What can a billion inspections tell you about <span class="math inline">\(q\)</span>? What changes if you can see a 51st card in the same pack?</p>
+<p><strong>3. Uniqueness</strong></p>
+<p>Find all distributions over the orders of the pack that pass every such 50-card inspection.</p>
+<p><strong>4. Other games</strong></p>
+<p>A new rule must assign one winner to each order. Can the house still force either side to win with certainty while passing every 50-card inspection? Exclude the original rule and its reversal.</p>
+<p><strong>5. Inference</strong></p>
+<p>Two casinos play the original game. The first wins 65 of 100 games and the second wins 501,500 of 1,000,000. These counts cover all games played, on separate, uninspected packs.</p>
+<p>Each proprietor independently has prior probability <span class="math inline">\(1/2\)</span> of honesty. An honest proprietor shuffles fairly. A dishonest one draws <span class="math inline">\(q\)</span> uniformly on <span class="math inline">\([0,1]\)</span> once. Games are independent given <span class="math inline">\(q\)</span>.</p>
+<p>Find each proprietor’s posterior probability of honesty. Convict if the posterior probability of dishonesty exceeds 90%. Give the verdicts and explain any difference.</p>
+<p>Show your working throughout.</p>
+</details>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Worked solutions</strong>
+</summary>
+<p><strong>1. Fair play</strong></p>
+<p>For the order <span class="math inline">\(a_1,\ldots,a_{52}\)</span> the score modulo 53 is</p>
+<p><span class="math display">\[
+S=\prod_{i&lt;j}(a_j-a_i).
+\]</span></p>
+<p>Swapping neighbours negates their factor and leaves the product of the other factors unchanged. Any swap takes an odd number of neighbouring swaps. All orders are reachable by swaps, so the scores are <span class="math inline">\(V\)</span> and <span class="math inline">\(-V\)</span>, where <span class="math inline">\(V\)</span> is the sorted pack’s score.</p>
+<p>In the sorted pack, card <span class="math inline">\(j+1\)</span> contributes <span class="math inline">\(j!\)</span>. Thus <span class="math inline">\(V=1!\,2!\cdots51!\)</span>. Pairing inverses gives <span class="math inline">\(52!\equiv-1\)</span> modulo 53. The last <span class="math inline">\(j\)</span> factors of <span class="math inline">\(52!\)</span> multiply to <span class="math inline">\((-1)^j j!\)</span>, so</p>
+<p><span class="math display">\[
+j!(52-j)!\equiv(-1)^{j+1}.
+\]</span></p>
+<p>For <span class="math inline">\(j=1,\ldots,25\)</span> the signs multiply to 1. That leaves <span class="math inline">\(26!\equiv23\)</span>. Swapping the first two cards pairs each score of 23 with one of 30. Each occurs with probability <span class="math inline">\(1/2\)</span>, all other scores have probability zero, and the house wins half the time.</p>
+<p><strong>2. Inspections</strong></p>
+<p>Choose a house win with probability <span class="math inline">\(q\)</span>, then shuffle fairly. If the winner is wrong, swap the first two cards. Each order has two possible initial shuffles for its chosen winner. Each winning order therefore has weight <span class="math inline">\(2q/52!\)</span> and each losing order <span class="math inline">\(2(1-q)/52!\)</span>.</p>
+<p>Any record of 50 cards permits two completions differing by a swap. One wins and one loses, so their weights sum to <span class="math inline">\(2/52!\)</span>, as under a fair shuffle. Fixing the inspector’s random choices, both completions produce the same sequence of requests and replies. Average over those choices and sum over any unrequested replies for shorter inspections.</p>
+<p>The likelihood is constant in <span class="math inline">\(q\)</span> for any number of such inspections. A 51st card determines the entire order. Its likelihood is proportional to <span class="math inline">\(q\)</span> for a win and <span class="math inline">\(1-q\)</span> for a loss. That’s one Bernoulli observation per pack.</p>
+<p><strong>3. Uniqueness</strong></p>
+<p>If orders <span class="math inline">\(a,b\)</span> differ by any swap, inspecting the other 50 positions forces</p>
+<p><span class="math display">\[
+w(a)+w(b)=2/52!.
+\]</span></p>
+<p>The excess <span class="math inline">\(w(a)-1/52!\)</span> therefore changes sign at each swap. All orders with score 23 have the same weight, as do all orders with score 30. There are <span class="math inline">\(52!/2\)</span> of each, so the weights in solution 2 are the only possibilities.</p>
+<p><strong>4. Other games</strong></p>
+<p>Every 50-card record must be possible both when the house forces a win and when it forces a loss. Its two completions must therefore have opposite winners. Every swap changes the winner. Since swaps connect all orders, the winner on the sorted pack fixes the whole rule. There is no third option.</p>
+<p><strong>5. Inference</strong></p>
+<p>For <span class="math inline">\(k\)</span> wins in <span class="math inline">\(n\)</span> games the honest model assigns probability <span class="math inline">\(b=\binom nk 2^{-n}\)</span>. The dishonest model assigns probability <span class="math inline">\(1/(n+1)\)</span>. To see this, draw <span class="math inline">\(n\)</span> independent uniform numbers and count those below <span class="math inline">\(q\)</span>. The rank of <span class="math inline">\(q\)</span> among all <span class="math inline">\(n+1\)</span> numbers is uniform.</p>
+<p>With equal prior odds, the posterior probability of honesty is</p>
+<p><span class="math display">\[
+\frac{(n+1)b}{1+(n+1)b}.
+\]</span></p>
+<p>The probabilities are <strong>8.02%</strong> and <strong>89.86%</strong> respectively. Convict the first proprietor only.</p>
+<p>Both counts are three standard deviations above the fair mean. At that fixed standardised deviation, the fair model’s probability of the observed count scales as <span class="math inline">\(1/\sqrt n\)</span>. The dishonest model’s probability scales as <span class="math inline">\(1/n\)</span>, so the larger sample favours honesty more strongly.</p>
+</details>
 <section id="the-appointment" class="level2">
 <h2 class="anchored" data-anchor-id="the-appointment">The appointment</h2>
 <p>You’ve made it to the final round of interviews for a quantitative research position at Styx Securities (StyxSec).</p>

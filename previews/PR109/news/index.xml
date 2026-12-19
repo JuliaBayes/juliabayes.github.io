@@ -35,6 +35,57 @@ Skip to main content
 <p>“Why?”</p>
 <p>I’ve made up a question for the blog in much the same vein. There are a couple of minor differences in the recruitment process.</p>
 <p>For instance, we used to let people go home.</p>
+<p>If you fancy a go, open <strong>Problem and questions</strong> and stop there. The worked solutions and the interview below contain spoilers.</p>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Problem and questions</strong>
+</summary>
+<p><strong>Setup</strong></p>
+<p>A pack contains one card of each value from 1 to 52. A wheel has 53 pockets, numbered 0 to 52 clockwise. Start with a score of 1 and deal the cards one at a time. For each earlier card, multiply the score by the clockwise distance from its pocket to the new card’s pocket. Reduce the score modulo 53 after each multiplication.</p>
+<p>The house wins if the final score lies between 1 and 26 inclusive. Otherwise the player wins.</p>
+<p><strong>1. Fair play</strong></p>
+<p>All orders are equally likely. Find the distribution of the final score and the probability of a house win.</p>
+<p><strong>2. Inspections</strong></p>
+<p>The house chooses a fixed win probability <img src="https://latex.codecogs.com/png.latex?q%5Cin%5B0,1%5D">. It shuffles each pack independently using the same distribution. After the shuffle, an inspector can request up to 50 distinct positions, choosing each after seeing the previous replies. The inspector sees only the requested cards. The pack is then destroyed.</p>
+<p>Can the house achieve any <img src="https://latex.codecogs.com/png.latex?q"> while the full record of positions and replies has exactly the same distribution as under a fair shuffle, for every inspection strategy? Give a construction or prove it impossible. What can a billion inspections tell you about <img src="https://latex.codecogs.com/png.latex?q">? What changes if you can see a 51st card in the same pack?</p>
+<p><strong>3. Uniqueness</strong></p>
+<p>Find all distributions over the orders of the pack that pass every such 50-card inspection.</p>
+<p><strong>4. Other games</strong></p>
+<p>A new rule must assign one winner to each order. Can the house still force either side to win with certainty while passing every 50-card inspection? Exclude the original rule and its reversal.</p>
+<p><strong>5. Inference</strong></p>
+<p>Two casinos play the original game. The first wins 65 of 100 games and the second wins 501,500 of 1,000,000. These counts cover all games played, on separate, uninspected packs.</p>
+<p>Each proprietor independently has prior probability <img src="https://latex.codecogs.com/png.latex?1/2"> of honesty. An honest proprietor shuffles fairly. A dishonest one draws <img src="https://latex.codecogs.com/png.latex?q"> uniformly on <img src="https://latex.codecogs.com/png.latex?%5B0,1%5D"> once. Games are independent given <img src="https://latex.codecogs.com/png.latex?q">.</p>
+<p>Find each proprietor’s posterior probability of honesty. Convict if the posterior probability of dishonesty exceeds 90%. Give the verdicts and explain any difference.</p>
+<p>Show your working throughout.</p>
+</details>
+<details>
+<summary class="text-body border rounded-3 px-3 py-2 mb-3">
+<strong>Worked solutions</strong>
+</summary>
+<p><strong>1. Fair play</strong></p>
+<p>For the order <img src="https://latex.codecogs.com/png.latex?a_1,%5Cldots,a_%7B52%7D"> the score modulo 53 is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AS=%5Cprod_%7Bi%3Cj%7D(a_j-a_i).%0A"></p>
+<p>Swapping neighbours negates their factor and leaves the product of the other factors unchanged. Any swap takes an odd number of neighbouring swaps. All orders are reachable by swaps, so the scores are <img src="https://latex.codecogs.com/png.latex?V"> and <img src="https://latex.codecogs.com/png.latex?-V">, where <img src="https://latex.codecogs.com/png.latex?V"> is the sorted pack’s score.</p>
+<p>In the sorted pack, card <img src="https://latex.codecogs.com/png.latex?j+1"> contributes <img src="https://latex.codecogs.com/png.latex?j!">. Thus <img src="https://latex.codecogs.com/png.latex?V=1!%5C,2!%5Ccdots51!">. Pairing inverses gives <img src="https://latex.codecogs.com/png.latex?52!%5Cequiv-1"> modulo 53. The last <img src="https://latex.codecogs.com/png.latex?j"> factors of <img src="https://latex.codecogs.com/png.latex?52!"> multiply to <img src="https://latex.codecogs.com/png.latex?(-1)%5Ej%20j!">, so</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aj!(52-j)!%5Cequiv(-1)%5E%7Bj+1%7D.%0A"></p>
+<p>For <img src="https://latex.codecogs.com/png.latex?j=1,%5Cldots,25"> the signs multiply to 1. That leaves <img src="https://latex.codecogs.com/png.latex?26!%5Cequiv23">. Swapping the first two cards pairs each score of 23 with one of 30. Each occurs with probability <img src="https://latex.codecogs.com/png.latex?1/2">, all other scores have probability zero, and the house wins half the time.</p>
+<p><strong>2. Inspections</strong></p>
+<p>Choose a house win with probability <img src="https://latex.codecogs.com/png.latex?q">, then shuffle fairly. If the winner is wrong, swap the first two cards. Each order has two possible initial shuffles for its chosen winner. Each winning order therefore has weight <img src="https://latex.codecogs.com/png.latex?2q/52!"> and each losing order <img src="https://latex.codecogs.com/png.latex?2(1-q)/52!">.</p>
+<p>Any record of 50 cards permits two completions differing by a swap. One wins and one loses, so their weights sum to <img src="https://latex.codecogs.com/png.latex?2/52!">, as under a fair shuffle. Fixing the inspector’s random choices, both completions produce the same sequence of requests and replies. Average over those choices and sum over any unrequested replies for shorter inspections.</p>
+<p>The likelihood is constant in <img src="https://latex.codecogs.com/png.latex?q"> for any number of such inspections. A 51st card determines the entire order. Its likelihood is proportional to <img src="https://latex.codecogs.com/png.latex?q"> for a win and <img src="https://latex.codecogs.com/png.latex?1-q"> for a loss. That’s one Bernoulli observation per pack.</p>
+<p><strong>3. Uniqueness</strong></p>
+<p>If orders <img src="https://latex.codecogs.com/png.latex?a,b"> differ by any swap, inspecting the other 50 positions forces</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aw(a)+w(b)=2/52!.%0A"></p>
+<p>The excess <img src="https://latex.codecogs.com/png.latex?w(a)-1/52!"> therefore changes sign at each swap. All orders with score 23 have the same weight, as do all orders with score 30. There are <img src="https://latex.codecogs.com/png.latex?52!/2"> of each, so the weights in solution 2 are the only possibilities.</p>
+<p><strong>4. Other games</strong></p>
+<p>Every 50-card record must be possible both when the house forces a win and when it forces a loss. Its two completions must therefore have opposite winners. Every swap changes the winner. Since swaps connect all orders, the winner on the sorted pack fixes the whole rule. There is no third option.</p>
+<p><strong>5. Inference</strong></p>
+<p>For <img src="https://latex.codecogs.com/png.latex?k"> wins in <img src="https://latex.codecogs.com/png.latex?n"> games the honest model assigns probability <img src="https://latex.codecogs.com/png.latex?b=%5Cbinom%20nk%202%5E%7B-n%7D">. The dishonest model assigns probability <img src="https://latex.codecogs.com/png.latex?1/(n+1)">. To see this, draw <img src="https://latex.codecogs.com/png.latex?n"> independent uniform numbers and count those below <img src="https://latex.codecogs.com/png.latex?q">. The rank of <img src="https://latex.codecogs.com/png.latex?q"> among all <img src="https://latex.codecogs.com/png.latex?n+1"> numbers is uniform.</p>
+<p>With equal prior odds, the posterior probability of honesty is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B(n+1)b%7D%7B1+(n+1)b%7D.%0A"></p>
+<p>The probabilities are <strong>8.02%</strong> and <strong>89.86%</strong> respectively. Convict the first proprietor only.</p>
+<p>Both counts are three standard deviations above the fair mean. At that fixed standardised deviation, the fair model’s probability of the observed count scales as <img src="https://latex.codecogs.com/png.latex?1/%5Csqrt%20n">. The dishonest model’s probability scales as <img src="https://latex.codecogs.com/png.latex?1/n">, so the larger sample favours honesty more strongly.</p>
+</details>
 <section id="the-appointment" class="level2">
 <h2 class="anchored" data-anchor-id="the-appointment">The appointment</h2>
 <p>You’ve made it to the final round of interviews for a quantitative research position at Styx Securities (StyxSec).</p>

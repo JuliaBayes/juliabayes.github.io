@@ -20,8 +20,8 @@ fig-format: svg
 If you fancy a go, open **Problem and questions** and stop there.
 The worked solutions and the interview below contain spoilers.
 
-<details>
-<summary class="text-body border rounded-3 px-3 py-2 mb-3"><strong>Problem and questions</strong></summary>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
 
 **Setup**
 
@@ -41,8 +41,8 @@ Show your working throughout.
 
 </details>
 
-<details>
-<summary class="text-body border rounded-3 px-3 py-2 mb-3"><strong>Worked solutions</strong></summary>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
 
 **1. Moments**
 

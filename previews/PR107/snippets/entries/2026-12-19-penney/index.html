@@ -465,55 +465,56 @@ window.Quarto = {
 <p>I pick <code>HTHH</code>. You pick a different sequence of four tosses. We toss the coin until one of our sequences appears on four consecutive tosses. First to see their sequence wins.</p>
 <p><strong>What do you pick?</strong></p>
 <p>Let’s give the probability of heads <span class="math inline">\(p\)</span> a uniform prior. Given <span class="math inline">\(p\)</span>, the tosses are independent, practice tosses and all.</p>
-<p>For any given <span class="math inline">\(p\)</span> we can calculate your chance of winning and the expected length of the game for all 15 replies. Let’s make both <a href="https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/">tracked quantities</a> in Wren.</p>
-<details open="" class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren</span>, <span class="bu">Wren.Dists</span>, <span class="bu">FlexiChains</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span>: Xoshiro</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Statistics</span>: mean</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DynamicHMC</span>: default_warmup_stages</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">ForwardDiff</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">game</span>(n, races)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    p <span class="op">~</span> <span class="fu">Beta</span>(<span class="fl">1</span>, <span class="fl">1</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    heads <span class="op">~</span> <span class="fu">Binomial</span>(n, p)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> wins <span class="op">=</span> <span class="fu">solve_race</span>.(races, p, <span class="op">:</span>win)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> times <span class="op">=</span> <span class="fu">solve_race</span>.(races, p, <span class="op">:</span>time)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<p>For any given <span class="math inline">\(p\)</span> we can calculate your chance of winning and the expected length of the game for all 15 replies.</p>
 <p>After each toss we only need to remember the longest suffix that starts either sequence. For instance, if you pick <code>HHTH</code> and we toss <code>HHH</code>, we’re back at <code>HH</code>.</p>
 <p>That gives us a small Markov chain for each reply. For win probabilities we average over the two possible next states. For the expected wait we also count the toss we just made.</p>
 <details class="code-fold">
 <summary>Define race and solve_race</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">race</span>(a, b)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    states <span class="op">=</span> <span class="fu">unique</span>([s[<span class="fl">1</span><span class="op">:</span>i] for s <span class="kw">in</span> (a, b) for i <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>(<span class="fu">length</span>(s) <span class="op">-</span> <span class="fl">1</span>)])</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">function</span> <span class="fu">next</span>(s)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        s <span class="op">==</span> a <span class="op">&amp;&amp;</span> <span class="cf">return</span> <span class="op">-</span><span class="fl">1</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        s <span class="op">==</span> b <span class="op">&amp;&amp;</span> <span class="cf">return</span> <span class="fl">0</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fu">argmax</span>([<span class="fu">endswith</span>(s, t) ? <span class="fu">length</span>(t) <span class="op">:</span> <span class="op">-</span><span class="fl">1</span> for t <span class="kw">in</span> states])</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [<span class="fu">next</span>(s <span class="op">*</span> c) for s <span class="kw">in</span> states, c <span class="kw">in</span> <span class="st">"HT"</span>]</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">solve_race</span>(race, p, quantity)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="fu">size</span>(race, <span class="fl">1</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> <span class="fu">zeros</span>(n, n)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    rhs <span class="op">=</span> <span class="fu">fill</span>(quantity <span class="op">==</span> <span class="op">:</span>time ? <span class="fl">1.0</span> <span class="op">:</span> <span class="fl">0.0</span>, n)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>n</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        A[i, i] <span class="op">=</span> <span class="fl">1</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> (j, prob) <span class="kw">in</span> <span class="fu">enumerate</span>((p, <span class="fl">1</span> <span class="op">-</span> p))</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>            dest <span class="op">=</span> race[i, j]</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> dest <span class="op">&gt;</span> <span class="fl">0</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                A[i, dest] <span class="op">-=</span> prob</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elseif</span> dest <span class="op">==</span> <span class="fl">0</span> <span class="op">&amp;&amp;</span> quantity <span class="op">==</span> <span class="op">:</span>win</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                rhs[i] <span class="op">+=</span> prob</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (A <span class="op">\</span> rhs)[<span class="fl">1</span>]</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">race</span>(a, b)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    states <span class="op">=</span> <span class="fu">unique</span>([s[<span class="fl">1</span><span class="op">:</span>i] for s <span class="kw">in</span> (a, b) for i <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>(<span class="fu">length</span>(s) <span class="op">-</span> <span class="fl">1</span>)])</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">function</span> <span class="fu">next</span>(s)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        s <span class="op">==</span> a <span class="op">&amp;&amp;</span> <span class="cf">return</span> <span class="op">-</span><span class="fl">1</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        s <span class="op">==</span> b <span class="op">&amp;&amp;</span> <span class="cf">return</span> <span class="fl">0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fu">argmax</span>([<span class="fu">endswith</span>(s, t) ? <span class="fu">length</span>(t) <span class="op">:</span> <span class="op">-</span><span class="fl">1</span> for t <span class="kw">in</span> states])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [<span class="fu">next</span>(s <span class="op">*</span> c) for s <span class="kw">in</span> states, c <span class="kw">in</span> <span class="st">"HT"</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">solve_race</span>(race, p, quantity)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="fu">size</span>(race, <span class="fl">1</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> <span class="fu">zeros</span>(n, n)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    rhs <span class="op">=</span> <span class="fu">fill</span>(quantity <span class="op">==</span> <span class="op">:</span>time ? <span class="fl">1.0</span> <span class="op">:</span> <span class="fl">0.0</span>, n)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>n</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        A[i, i] <span class="op">=</span> <span class="fl">1</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> (j, prob) <span class="kw">in</span> <span class="fu">enumerate</span>((p, <span class="fl">1</span> <span class="op">-</span> p))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            dest <span class="op">=</span> race[i, j]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> dest <span class="op">&gt;</span> <span class="fl">0</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>                A[i, dest] <span class="op">-=</span> prob</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elseif</span> dest <span class="op">==</span> <span class="fl">0</span> <span class="op">&amp;&amp;</span> quantity <span class="op">==</span> <span class="op">:</span>win</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                rhs[i] <span class="op">+=</span> prob</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (A <span class="op">\</span> rhs)[<span class="fl">1</span>]</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<p>That’s 15 little systems of linear equations per quantity. Fortunately Wren skips both calculations when it evaluates the gradient. Passing <code>track=false</code> to <code>nuts</code> skips them for the saved draws too. Once we’ve got our draws, let’s ask for just the win probabilities.</p>
+<p>That’s 15 little systems of linear equations per quantity. Let’s make both <a href="https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/">tracked quantities</a> in Wren.</p>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren</span>, <span class="bu">Wren.Dists</span>, <span class="bu">FlexiChains</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span>: Xoshiro</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Statistics</span>: mean</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DynamicHMC</span>: default_warmup_stages</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">ForwardDiff</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">game</span>(n, races)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    p <span class="op">~</span> <span class="fu">Beta</span>(<span class="fl">1</span>, <span class="fl">1</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    heads <span class="op">~</span> <span class="fu">Binomial</span>(n, p)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> wins <span class="op">=</span> <span class="fu">solve_race</span>.(races, p, <span class="op">:</span>win)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> times <span class="op">=</span> <span class="fu">solve_race</span>.(races, p, <span class="op">:</span>time)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<p>Fortunately Wren skips both calculations when it evaluates the gradient. Passing <code>track=false</code> to <code>nuts</code> skips them for the saved draws too. Once we’ve got our draws, let’s ask for just the win probabilities.</p>
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mine <span class="op">=</span> <span class="st">"HTHH"</span></span>

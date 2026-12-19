@@ -10,4 +10,5 @@ author: "JuliaBayes"
 format:
   html:
     body-classes: news-post
+    fig-format: svg
     appendix-cite-as: false

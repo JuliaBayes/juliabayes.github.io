@@ -1,0 +1,606 @@
+---
+title: "A Dead Ringer"
+description: "A final-round interview at G-Resurrection"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"The computer was cremated with its owner."
+
+"And they both ended up here?"
+
+"No. He went upstairs."
+
+"What on earth did the computer do?"
+
+"We were rather hoping you could tell us."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+Fix a particular sequence of $m=20$ buy or sell decisions before inspecting any data.
+There are $N=2^{22}$ places to look for it.
+Count every exact match, including overlapping ones.
+
+Initially give each of the following models probability $1/2$.
+
+- **Chance.** Generate each decision independently with equal probabilities of buying and selling.
+- **Copying.** Generate the same data, choose one of the $N$ places uniformly and independently, then overwrite its 20 decisions with the fixed sequence.
+
+A decision counts as copied if it was overwritten, even if its value stayed the same.
+
+**Questions**
+
+1. The data consist of $N$ separate files of 20 decisions each. Exactly one file matches. What is the posterior probability of copying?
+2. Instead, the data consist of one tape of $L=N+m-1$ decisions. Inspect all $N$ consecutive windows of length $m$. Exactly one matches. Does your answer change? Derive a formula for any number of matches and any fixed sequence.
+3. On a fresh tape the reference sequence consists of 20 buys. There is one run of 666 buys and no other matches outside it. Find the posterior probability of copying. What is the largest posterior probability that any particular day was copied?
+4. How plausible is a run of at least 666 buys anywhere on the tape under either model? Give upper bounds. Now allow a third model, specified in advance. A faulty recorder overwrites one uniformly chosen nonempty interval of the otherwise fair tape with buys. The prior weights for chance, copying and a fault are $10^6$, $10^6$ and 1. Bound the new posterior probability of copying for the tape in question 3.
+
+Show your working throughout.
+Question 4 carries half the marks.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Separate files**
+
+Write $p=2^{-m}$ and let $K$ count the matches.
+Under chance, $K$ is binomial with parameters $N,p$.
+Under copying, one file is guaranteed to match and the remaining $N-1$ files are independent.
+
+The likelihoods of $K=1$ under chance and copying, respectively, are
+
+$$
+\begin{aligned}
+\ell_0&=Np(1-p)^{N-1},\\
+\ell_1&=(1-p)^{N-1}.
+\end{aligned}
+$$
+
+The posterior probability of copying is $1/(1+Np)=1/5$.
+
+**2. One tape**
+
+Fix the whole observed tape $x$ and let $k$ be its number of matches.
+Its probability under chance is $2^{-L}$.
+
+Under copying, each matching start has prior probability $1/N$ and requires the other $L-m$ decisions to agree with $x$.
+Every other start is impossible.
+The likelihood ratio in favour of copying is therefore
+
+$$
+\frac{(k/N)2^{-(L-m)}}{2^{-L}}
+=\frac{k2^m}{N}.
+$$
+
+With equal prior odds the posterior probability is
+
+$$
+P(\text{copy}\mid x)=\frac{k}{k+Np}.
+$$
+
+The ratio is constant over tapes with the same $k$, so observing just the count gives the same answer.
+For one match this is again $1/5$.
+
+**3. The run**
+
+There are $666-20+1=647$ possible starts.
+The posterior probability of copying is $647/651$, about **99.39%**.
+
+The remaining $4/651$ belongs to chance.
+Each of the 647 possible starts has posterior probability $1/651$.
+At most 20 starts cover any one day.
+An interior day attains the maximum of $20/651$, about **3.07%**.
+
+**4. Model check**
+
+There are fewer than $2^{22}$ possible starts for a run of 666 buys.
+For a fixed start, chance requires 666 fair buys.
+Even conditional on the location of a copy, at least 646 fair buys are required.
+A union bound gives probabilities below $2^{-644}$ and $2^{-624}$ respectively.
+
+There are $M=L(L+1)/2$ nonempty intervals.
+One possible fault covers precisely the 666 buys.
+That interval alone gives the fault model a likelihood ratio of at least $2^{666}/M$ against chance.
+
+The copying model's likelihood ratio against chance is $647/4$.
+Divide its prior-weighted likelihood by the contribution from that one fault interval.
+The new posterior probability of copying is bounded above by
+
+$$
+\frac{10^6(647/4)M}{2^{666}}
+<5\times10^{-180}.
+$$
+
+This bound holds for every tape described in question 3.
+
+</details>
+
+## The exit interview
+
+You applied for a job in Quantitative Research.
+The calendar invitation says *Exit Interview*.
+
+"Shouldn't this be at the other end of the process?"
+
+"We find people rather more forthcoming at this end."
+
+Belphegor, head of research at G-Resurrection, hands you a list of 20 consecutive daily trading decisions.
+Each is either a buy or a sell.
+
+"This is one of ours. We'd like to know whether our late colleague took it with him."
+
+"Have you found it on his computer?"
+
+"Yes."
+
+"How many times?"
+
+"Once."
+
+"How many places did you look?"
+
+Belphegor checks his notes.
+
+"Four million, one hundred and ninety-four thousand, three hundred and four."
+
+## One in a million
+
+For the time being, suppose there are $2^{22}$ files, each containing 20 decisions.
+Belphegor gave you the sequence to look for *before* you saw the files.
+
+In the absence of any copying the machine made every decision by tossing a fair coin, independently.
+If somebody did copy the sequence, they picked a file uniformly at random and overwrote it.
+Everything else was left alone.
+
+You started at even odds on those two accounts of events.
+
+**Having found exactly one match, how likely do you think it is that somebody copied the sequence?**
+
+<details>
+<summary class="text-body mb-2">A hint from Belphegor</summary>
+
+You've accounted for the file we found it in.
+What about the 4,194,303 files we didn't find it in?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Read the search report</strong></summary>
+
+The probability of any particular file matching by chance is one in $2^{20}$.
+A little under one in a million.
+
+Unfortunately for Belphegor, we went looking a little over four million times.
+We'd expect **four** matches by chance.
+
+Let's call the probability of a chance match $p$.
+
+Suppose someone copied the sequence.
+We've got one match for free.
+For it to be the *only* match, every other file has to miss.
+The probability of that is
+
+$$
+(1-p)^{N-1}.
+$$
+
+Suppose nobody copied it.
+Pick the one file that's going to match.
+There are $N$ choices, that file has to match by chance, and every other file still has to miss.
+
+$$
+Np(1-p)^{N-1}.
+$$
+
+The second number is four times the first.
+
+Let's give [Wren](https://juliabayes.org/Wren.jl/) the two stories.
+If there's a copy, we set one file aside and add one to the number of chance matches.
+
+```{julia}
+using Wren
+using Distributions: Bernoulli, Binomial
+
+@wren function files(n, m)
+    copied ~ Bernoulli(0.5)
+    matches ~ Int(copied) + Binomial(n - copied, 0.5^m)
+end
+
+N = 2^22
+observed = files(N, 20) | (; matches=1)
+score(copied) = logjoint(observed, VarNamedTuple(; copied))
+
+p_copy = 1 / (1 + exp(score(false) - score(true)))
+round(p_copy; digits=4)
+```
+
+"Twenty per cent."
+
+"You've found an exact copy of our signal and you're *less* convinced it was stolen?"
+
+"I've found a quarter as many as I'd expect by accident."
+
+</details>
+
+## The original
+
+The solicitor for the deceased would like you to have a look at the hard drive.
+
+"Where are the four million files?"
+
+"There's only one file."
+
+"And the four million signals?"
+
+"We scrolled."
+
+There's a single tape of 4,194,323 daily decisions.
+Read days 1 to 20, then 2 to 21, then 3 to 22 and so on.
+If someone copied the signal they chose one of the possible starting days uniformly and wrote over 20 days.
+
+"You've got over sixteen thousand years of trading data?"
+
+"Mostly grain."
+
+The search still found exactly one match.
+Two neighbouring windows now share 19 of their 20 decisions.
+
+**Would you like to revise your evidence?**
+
+<details>
+<summary class="text-body mb-2">A hint from the solicitor</summary>
+
+You've got the whole tape.
+Why on earth are you trying to work out the probability of getting exactly one match?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Go through the tape</strong></summary>
+
+The binomial model is now thoroughly buggered.
+
+If the sequence is 20 buys and we've just found it, there's a half chance that the next window also matches under the fair coin model.
+If it's 19 buys followed by a sell, there's no chance whatsoever.
+
+Fortunately we're being paid by the hour.
+We could spend quite some time on this.
+
+Or we could ask how likely we were to get *this particular tape*.
+
+Say it's $L$ days long.
+If nobody copied anything then every one of those $L$ coin tosses had to come out the way we see it.
+That costs us a factor of $1/2$ per day.
+
+If somebody copied the sequence starting on day 37, there are two possibilities.
+
+- The sequence doesn't appear there. We can bin that explanation.
+- It does. That's 20 coin tosses we no longer have to get right.
+
+For each start that works, the tape is $2^{20}$ times as likely as it was under the fair coin model.
+But we had to choose that start out of $2^{22}$ possibilities.
+
+So each match contributes
+
+$$
+\frac{2^{20}}{2^{22}}=\frac14
+$$
+
+to the odds in favour of copying.
+
+"Even if two matches overlap?"
+
+Yes.
+Two windows can both match.
+The person doing the copying still only chose **one** starting day.
+The possible choices of that day are mutually exclusive, so we add their probabilities.
+
+For $k$ matches the odds are $k$ to four.
+Here we've got one.
+
+"Would you like to withdraw anything from your previous answer?"
+
+"All of the working."
+
+"And the figure?"
+
+"No."
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Try a shorter tape in Wren</strong></summary>
+
+Let's have a look at ten days of the grain trade.
+
+```text
+S S B B B B B S S S
+    └───┘
+      └───┘
+        └───┘
+```
+
+We're looking for three buys.
+There are eight places to start and three of them work.
+
+This time we'll ask Wren to account for every decision on the tape.
+We draw a starting position even if nobody copies anything.
+In that case we simply ignore it.
+
+Inside a copied window, `Dirac` puts all the probability on the corresponding decision in the original signal.
+
+```{julia}
+using Distributions: Dirac, DiscreteUniform
+
+@wren function archive(n, word)
+    copied ~ Bernoulli(0.5)
+    start ~ DiscreteUniform(1, n)
+    tape = Vector{Bool}(undef, n + length(word) - 1)
+    for i in eachindex(tape)
+        j = i - start + 1
+        if copied && 1 <= j <= length(word)
+            tape[i] ~ Dirac(word[j])
+        else
+            tape[i] ~ Bernoulli(0.5)
+        end
+    end
+end
+
+function verdict(tape, word)
+    n = length(tape) - length(word) + 1
+    model = archive(n, word) | (; tape)
+    function weight(copied)
+        sum(exp(logjoint(model, VarNamedTuple(; copied, start)))
+            for start in 1:n)
+    end
+    yes, no = weight(true), weight(false)
+    return yes / (yes + no)
+end
+
+bits(s) = collect(s) .== 'B'
+round(verdict(bits("SSBBBBBSSS"), bits("BBB")); digits=4)
+```
+
+That's $3/4$, just as we'd expect.
+Each match contributes $2^3/8=1$ to the odds.
+
+I wouldn't recommend reading four million days for each of four million possible starts.
+By the time you exponentiate the log probabilities, every single term in both sums will underflow to zero.
+
+That's a lot of work to get NaN.
+
+</details>
+
+## A second opinion
+
+Asmodeus, who is hearing the case, would like to try you on a fresh tape.
+
+Same length.
+Same two models.
+Back to even odds.
+
+This time G-Resurrection's proprietary signal is 20 consecutive buys.
+
+"How long did that take you to develop?"
+
+"Would you mind sticking to the question?"
+
+There's a single uninterrupted run of **666 buys**.
+Nowhere else on the tape are there even 20 in a row.
+
+**How confident are you that somebody copied the signal?**
+
+<details>
+<summary class="text-body mb-2"><strong>Give the court a figure</strong></summary>
+
+Number the buys in the run from 1 to 666.
+We can start at 1, at 2, all the way up to 647.
+The last of those covers buys 647 to 666 inclusive.
+
+```{julia}
+m = 20
+run_length = 666
+k = run_length - m + 1
+k // (k + 4)
+```
+
+**99.39%.**
+
+Belphegor looks considerably happier.
+
+</details>
+
+"Very good," says Asmodeus.
+"Pick a day."
+
+"Sorry?"
+
+"Any day on which you're more likely than not to be looking at a stolen decision."
+
+**Which day would you pick?**
+
+<details>
+<summary class="text-body mb-2"><strong>Identify a stolen trade</strong></summary>
+
+We've got 651 tickets in a hat.
+Four say nobody copied anything.
+Each of the other 647 has a different starting day written on it.
+
+The very first buy in the run is covered by one ticket.
+The second is covered by two.
+By the twentieth we're up to 20 tickets.
+
+And then we run out of room.
+Move along a day and, for every new window we get, we lose one off the other end.
+
+The best we can do, on any of days 20 through 647, is
+
+$$
+\frac{20}{651}\approx 3.07\%.
+$$
+
+If the run had stopped at 39 buys, day 20 would have been in *every* possible copy.
+Every extra buy makes us more confident somebody copied something and less confident they copied day 20.
+
+```{julia}
+#| echo: false
+#| fig-alt: "As the number of matching windows grows from 1 to 647, the probability of copying rises to 99.39 per cent. The highest probability for any single day peaks at 20 windows and falls to 3.07 per cent."
+using CairoMakie, Printf
+
+starts = 1:k
+any_copy = starts ./ (starts .+ 4)
+one_day = min.(starts, m) ./ (starts .+ 4)
+ink, red = "#22375a", "#a42337"
+fig = Figure(size=(660, 390), fontsize=18, backgroundcolor="#fffaf2")
+ax = Axis(fig[1, 1];
+    xlabel="Matching windows", ylabel="Posterior probability",
+    xscale=log10, xticks=[1, 4, 20, 100, k],
+    yticks=(0:0.25:1, ["0%", "25%", "50%", "75%", "100%"]),
+    limits=((0.93, 6200), (0, 1.06)), backgroundcolor=:transparent,
+    topspinevisible=false, rightspinevisible=false, xgridvisible=false)
+lines!(ax, starts, any_copy; color=ink, linewidth=3)
+lines!(ax, starts, one_day; color=red, linewidth=3, linestyle=:dash)
+for (probs, colour, label, offset, align) in [
+    (any_copy, ink, "Any copying", 5, (:left, :top)),
+    (one_day, red, "Most likely day", -5, (:left, :bottom)),
+]
+    y = last(probs)
+    scatter!(ax, k, y; color=colour, markersize=10)
+    text!(ax, k, y; text=@sprintf("%s\n%.2f%%", label, 100y),
+        color=colour, align, offset=(10, offset), font=:bold)
+end
+fig
+```
+
+"So you're virtually certain something was stolen?"
+
+"Yes."
+
+"Could you identify a single stolen trade?"
+
+"No."
+
+</details>
+
+## Half the marks
+
+Asmodeus takes his glasses off.
+
+"You've just watched a machine say buy 666 times on the trot."
+
+"Yes."
+
+"And the bit you found suspicious was that it said it twenty times?"
+
+**Do you actually believe either of your models?**
+
+<details>
+<summary class="text-body mb-2"><strong>Check the models</strong></summary>
+
+We were perfectly happy to use the probability of one particular tape to compare our two explanations.
+It would be a bit silly to reject either of them just because that probability was tiny.
+Under the first model every tape is equally bloody unlikely.
+
+Let's be rather generous.
+We'll take a run of 666 buys or more *anywhere* on the tape.
+
+Under the fair coin model, the chance of 666 buys at any given start is $2^{-666}$.
+We've got fewer than $2^{22}$ places to start.
+Even adding up all those probabilities gives us less than $2^{-644}$.
+
+Now let somebody copy the signal.
+Give them the most favourable position you can think of.
+They can account for 20 of the buys.
+
+What are we proposing happened on the other 646 days?
+
+```{julia}
+places = N + m - run_length
+fair_bound = places * 0.5^run_length
+copy_bound = places * 0.5^(run_length - m)
+fair_bound, copy_bound
+```
+
+Even the larger upper bound is about $1.44\times10^{-188}$.
+
+We asked which of two explanations did a better job.
+We've got a perfectly good answer to that question.
+
+It might be worth interviewing a third candidate.
+
+</details>
+
+The solicitor produces a maintenance report.
+Somebody had filed it before the computer was even switched on.
+
+Very occasionally the recorder gets stuck on BUY.
+It records buys for one uninterrupted stretch and behaves normally everywhere else.
+Every nonempty interval of the tape is equally likely to be the affected stretch.
+
+Before seeing the tape, the engineers gave that explanation one chance for every million they gave each of the other two.
+
+Belphegor would like to know whether it's really worth bothering with a fault that rare.
+
+**Can you get an upper bound on the probability of copying without seeing the rest of the tape?**
+
+<details>
+<summary class="text-body mb-2">A hint from Asmodeus</summary>
+
+How many possible faults do you actually need to consider to give a *lower* bound on the likelihood of a fault?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Read the maintenance report</strong></summary>
+
+One will do.
+
+There are $L$ intervals of length one, $L-1$ of length two and so on.
+That's $L(L+1)/2$ possible faults.
+
+Suppose the recorder got stuck at the first of those 666 buys and came unstuck just after the last one.
+
+That's 666 coin tosses we no longer have to get right, at the cost of picking one particular interval out of nearly nine trillion.
+We've even paid for the choice of length.
+
+Let's measure everything relative to the likelihood of the tape under the fair coin model.
+The copy gets $647/4$.
+That one possible fault, on its own, gets us at least the following contribution to the fault model's likelihood ratio.
+
+```{julia}
+L = N + m - 1
+intervals = L * (L + 1) ÷ 2
+fault_lower = 2.0^run_length / intervals
+```
+
+Now give copying its million to one head start.
+In the denominator keep just that one contribution from the faulty recorder.
+Everything we've left out would make the answer smaller.
+
+```{julia}
+1_000_000 * (k / 4) / fault_lower
+```
+
+So the probability of copying is **less than** $5\times10^{-180}$.
+
+We haven't changed a single observation.
+We haven't even changed the odds of copying relative to chance.
+Both have been absolutely trounced by a dodgy BUY key.
+
+</details>
+
+Asmodeus orders the immediate release of the computer.
+
+"Can it go upstairs now?"
+
+"Good Lord, no. It's still on garden leave."

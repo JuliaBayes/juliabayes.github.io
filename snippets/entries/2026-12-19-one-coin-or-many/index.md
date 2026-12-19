@@ -77,17 +77,26 @@ fig
 
 Hang on. With a single coin, *every number of heads is equally likely*!
 
-Indeed, keeping the same coin gives us
+Suppose we split our $n$ tosses between $k$ coins, tossing coin $i$ a total of $n_i$ times.
+Each coin contributes anywhere from $0$ to $n_i$ heads, all equally likely.
+Adding these independent counts gives us the total number of heads $H$ we plotted above.
+
+To win, we need *every* coin to give us nothing but heads.
+For coin $i$, the probability of that happening is
 
 $$
-P(H=n) = \int_0^1 p^n\,dp = \frac{1}{n+1},
+\int_0^1 p_i^{n_i}\,dp_i = \frac{1}{n_i+1}.
 $$
 
-whereas choosing a fresh coin each time gives us
+Since the coins have independent biases, we can just multiply these probabilities.
 
 $$
-P(H=n) = \prod_{i=1}^{n} \mathbb E[p_i] = \frac{1}{2^n}.
+P(H=n) = \prod_{i=1}^{k} \frac{1}{n_i+1}.
 $$
+
+So we get $1/(n+1)$ with one coin and $1/2^n$ with $n$ different coins.
+And our $3+2+1$ split?
+The exact probability is $\tfrac{1}{4} \times \tfrac{1}{3} \times \tfrac{1}{2} = \tfrac{1}{24}$, or about 4.17%.
 
 The tosses are independent *conditional on the bias*.
 Seeing heads tells us something about the coin we're holding, but absolutely nothing about the next one in the bag.

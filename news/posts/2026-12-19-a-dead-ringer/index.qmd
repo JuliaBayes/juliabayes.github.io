@@ -134,6 +134,12 @@ The calendar invitation says *Exit Interview*.
 
 "We find people rather more forthcoming at this end."
 
+The woman from HR hands you a non-disclosure agreement.
+
+"I see this survives my death."
+
+"Yes," she says. "That's a recent amendment."
+
 Belphegor, head of research at G-Resurrection, hands you a list of 20 consecutive daily trading decisions.
 Each is either a buy or a sell.
 
@@ -155,7 +161,7 @@ Belphegor checks his notes.
 
 ## One in a million
 
-For the time being, suppose there are $2^{22}$ files, each containing 20 decisions.
+For the time being, suppose there are $N=2^{22}$ files, each containing 20 decisions.
 Belphegor gave you the sequence to look for *before* you saw the files.
 
 In the absence of any copying the machine made every decision by tossing a fair coin, independently.
@@ -234,6 +240,9 @@ round(p_copy; digits=4)
 
 ## The original
 
+Your recruiter did warn you there'd be a panel interview.
+She neglected to mention that all twelve of them would have to be sworn in.
+
 The solicitor for the deceased would like you to have a look at the hard drive.
 
 "Where are the four million files?"
@@ -251,6 +260,9 @@ If someone copied the signal they chose one of the possible starting days unifor
 "You've got over sixteen thousand years of trading data?"
 
 "Mostly grain."
+
+The exchange was once closed for forty days and forty nights.
+The data vendor puts it down to excess liquidity.
 
 The search still found exactly one match.
 Two neighbouring windows now share 19 of their 20 decisions.
@@ -270,8 +282,9 @@ Why on earth are you trying to work out the probability of getting exactly one m
 
 The binomial model is now thoroughly buggered.
 
-If the sequence is 20 buys and we've just found it, there's a half chance that the next window also matches under the fair coin model.
-If it's 19 buys followed by a sell, there's no chance whatsoever.
+Take two neighbouring windows under the fair coin model.
+If the first contains 20 buys, there's a half chance the second matches it.
+If the first contains 19 buys followed by a sell, there's no chance whatsoever.
 
 Fortunately we're being paid by the hour.
 We could spend quite some time on this.
@@ -416,7 +429,11 @@ k // (k + 4)
 
 **99.39%.**
 
-Belphegor looks considerably happier.
+"Could I have that in writing?" asks Belphegor.
+
+"Certainly."
+
+"On a separate sheet of paper, if you wouldn't mind."
 
 </details>
 
@@ -597,6 +614,12 @@ We haven't changed a single observation.
 We haven't even changed the odds of copying relative to chance.
 Both have been absolutely trounced by a dodgy BUY key.
 
+"Could I have that in writing?" asks the solicitor.
+
+"Certainly."
+
+"On the same sheet of paper, please."
+
 </details>
 
 Asmodeus orders the immediate release of the computer.
@@ -604,3 +627,7 @@ Asmodeus orders the immediate release of the computer.
 "Can it go upstairs now?"
 
 "Good Lord, no. It's still on garden leave."
+
+"When does the non-compete expire?"
+
+"Six months after the Second Coming."

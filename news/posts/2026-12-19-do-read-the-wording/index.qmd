@@ -173,7 +173,11 @@ The bank balance and the deferred payments cancel on every path.
 "Those are the rotations."
 
 You'll be spending the morning with Mammon on the rates desk.
-He gives you a coin and a copy of the exchange rules.
+The judgment hangs in a rather nice gilt frame above his desk.
+
+In the margin, in red biro, Mammon has written *Correct, although there is a considerably shorter proof*.
+
+He hands you a coin and a copy of the exchange rules.
 
 Somebody has picked a number $p$ uniformly between zero and one.
 That's the probability the coin comes up heads.
@@ -213,6 +217,14 @@ Someone taking your place has to be getting a fair deal.
 
 After the final toss everybody knows $K$.
 That's the last quote.
+
+"How liquid is this thing?"
+
+"Last time we put in a bid, the only offer we got was from the regulator."
+
+"To sell?"
+
+"To settle."
 
 "How do you value a payment round here?"
 
@@ -447,6 +459,18 @@ The chap next door has integrated out $p$ 666 times.
 
 He was only issued with one.
 
+"Who spotted the difference?"
+
+"Our proofreader."
+
+"I hope you paid her well."
+
+"She asked for a percentage."
+
+"Did she get it?"
+
+"We rent this floor from her."
+
 </details>
 
 ## An audit
@@ -638,6 +662,10 @@ Its value **today** is $2^{-666}$ dollars.
 
 Mammon asks you to leave both numbers on the board.
 
+"At what point did the exchange consider the discrepancy material?"
+
+"When we told them how many we wanted."
+
 </details>
 
 ## The petty cash tin
@@ -679,6 +707,10 @@ How much do you need in there the evening before, just *after* the last daily pa
 The number of deferred contracts is the easy bit.
 Each sale is worth $2^{-666}$ today.
 Sell $2^{666}$ of them.
+
+"Does Risk know the size of this position?"
+
+"They asked for the present value."
 
 There's a small matter of making quite sure we're good for the money.
 On a run of all heads we owe \$665 on every single one.
@@ -777,7 +809,7 @@ Once the exchange has committed to that table of quotes, the hedge works for eve
 
 "All that for a dollar?"
 
-"Oh, we gave the dollar back. We wanted them to correct the price."
+"Oh, we agreed to give them the dollar back. We just wanted them to correct the price."
 
 "Did they?"
 
@@ -786,3 +818,9 @@ Mammon shows you the exchange circular.
 > **Correction**
 >
 > Where the previous notice read \$1.00, it should have read \$1.00.
+
+"Hang on. When do they get their dollar back?"
+
+Mammon puts a tick in the last box on your interview sheet.
+
+"When can you start?"

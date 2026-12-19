@@ -1,0 +1,588 @@
+---
+title: "No Redemptions"
+description: "A final-round interview at Gehenna Technologies"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"We're a systematic investment firm specialising in long-term capital gains."
+
+"Long-term investing?"
+
+"I chose my words quite carefully."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A fund holds one share of either A or B.
+It starts in A.
+At each of $2n$ ticks it either keeps its share or swaps it for a share of the other stock.
+Count a swap as one trade.
+Buying A back after selling it breaks the holding period.
+
+Draw $p$ uniformly on $[0,1]$ once.
+Given $p$, the fund trades independently at each tick with probability $p$.
+
+You observe the holding immediately after ticks $2,4,\ldots,2n$.
+Every statement shows A.
+Call this event $E$ and let $T$ be the total number of trades.
+Take $n=1{,}000{,}000$ for the numerical answers.
+
+**Questions**
+
+1. Find the posterior density of $p$ and the probability that the fund held its original share throughout.
+2. Find the posterior mean of $T$. How likely is it that the fund made exactly that many trades? A log probability will do.
+3. You obtain one additional statement for an odd tick chosen in advance. It also shows A. What is the new probability that the fund never traded? Does the choice of odd tick matter?
+
+Give exact expressions for general $n$ and show your working.
+Use Wren to plot the posterior of $p$ before and after the additional observation.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. The posterior**
+
+Each pair of ticks contains either zero or two trades.
+Given $p$, the probability of this is $r(p)=(1-p)^2+p^2$.
+Hence the posterior density on $[0,1]$ is
+
+$$
+f(p\mid E)=\frac{r(p)^n}{P(E)}.
+$$
+
+Before seeing the statements, $T$ is beta-binomial with both shape parameters equal to one, so it is uniform on $0,\ldots,2n$.
+Given $T=2k$, each choice of $2k$ trade times is equally likely.
+Of these choices, $\binom nk$ consist of $k$ whole pairs.
+
+Define
+
+$$
+w_k=\frac{\binom nk}{\binom{2n}{2k}},
+\qquad S=\sum_{k=0}^n w_k.
+$$
+
+Odd totals are impossible under $E$.
+It follows that
+
+$$
+\begin{aligned}
+P(E)&=\frac{S}{2n+1},\\
+P(T=2k\mid E)&=\frac{w_k}{S}.
+\end{aligned}
+$$
+
+In particular $P(T=0\mid E)=1/S$, about **49.999975%**.
+
+**2. The mean**
+
+Since $w_k=w_{n-k}$, the posterior mean of $T$ is $n$.
+For odd $n$ the probability of this total is zero.
+For even $n$ it is $w_{n/2}/S$.
+At a million pairs the base-ten logarithm of this probability is about $-301030.146$.
+
+**3. The odd tick**
+
+Complement every trade decision, swapping trades and holds.
+The resulting path has the same prior probability by symmetry of $p$ and $1-p$.
+This preserves all even holdings and exchanges A and B at every odd tick.
+
+Hence the probability of A at the specified odd tick given $E$ is exactly $1/2$.
+No trades implies A at that tick, so the new probability of no trades is $2/S$, about **99.99995%**.
+
+The chosen pair must now contain zero trades.
+The updated density is
+
+$$
+\frac{2(1-p)^2r(p)^{n-1}}{P(E)}.
+$$
+
+The Wren model and both densities are under **Open the books** and **Zoom in** below.
+
+</details>
+
+## The feeder fund
+
+You're through to the final round at Gehenna Technologies, known to its employees as GenTec.
+
+As is fairly common at these places, a portion of your remuneration will be invested in the firm's flagship fund.
+In this case it's the Obol Fund.
+
+"What's the minimum investment?"
+
+"One obol."
+
+"I've just given mine to Charon."
+
+"Yes. He runs the feeder fund."
+
+Mammon takes you through to a meeting room.
+On the table is a transcript of his last appearance before the Senate Finance Committee.
+Somebody's highlighted a bit.
+
+> "Did you actually hold any position for more than a year?"
+>
+> "Yes."
+>
+> "Which one?"
+>
+> "That the gains were long-term."
+
+"We'd like you to have a look at a slightly simplified version of the problem."
+
+## Buy and hold
+
+A year and a day ago, the Obol Fund bought one share of A.
+It still has one share of A.
+
+In the intervening period the fund has had two million opportunities to trade.
+We'll call these ticks.
+At each tick it can keep what it's got or swap it for a share of B.
+If it's holding B it can keep that or swap it back for A.
+
+Swapping counts as one trade.
+As far as the Infernal Revenue Service is concerned, once you've sold your original share, that's that.
+You're quite welcome to buy another one.
+The clock starts again.
+
+Before trading began, somebody drew a number $p$ uniformly between zero and one.
+That's the probability the fund trades at any given tick.
+The decisions are independent given $p$.
+We use the same $p$ throughout.
+
+"Do you have a record of the trades?"
+
+"We've got a million account statements."
+
+"How often do you get one?"
+
+"Every second tick."
+
+"Starting when?"
+
+"Tick two."
+
+Every single one says A.
+
+**What's the probability they've held that share for a year and a day?**
+
+<details>
+<summary class="text-body mb-2">A hint from the back office</summary>
+
+You've got the statement for tick two.
+
+What are the two possible entries on the one for tick one?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Read between the statements</strong></summary>
+
+Let's have a look at the first two ticks.
+
+| Tick one | Tick two | Probability given $p$ |
+|:---:|:---:|:---:|
+| A | A | $(1-p)^2$ |
+| B | A | $p^2$ |
+
+Those are the two ways of getting the statement we got.
+And we're back in A, ready to do it all again.
+
+Write $n$ for the number of statements and $E$ for the event that the whole lot say A.
+Our likelihood is
+
+$$
+P(E\mid p)=\big((1-p)^2+p^2\big)^n.
+$$
+
+The prior density is one, so that's also our posterior density up to a constant.
+
+Now, I don't know about you, but I'd be fairly happy to rule out a chap who tossed a fair coin every tick.
+He'd have had to get rather lucky a million times on the trot.
+
+Somebody who never trades has very little difficulty producing these statements.
+
+Neither does somebody who trades **every single time**.
+
+"Do you have a name for the second strategy?"
+
+"Active management."
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Open the books</strong></summary>
+
+Let's put this into [Wren](https://juliabayes.org/Wren.jl/).
+
+What we can see is how often the holding *changes between statements*.
+That's precisely when we trade once in a pair of ticks.
+There are two ways to do that, each with probability $p(1-p)$.
+
+We'll also allow the auditor to open up a pair and see the holding halfway through.
+For any pairs she opens, we can count the actual trades.
+
+```{julia}
+using Wren
+using Distributions: Uniform, Binomial
+
+@wren function obol(n, opened)
+    p ~ Uniform()
+    changes ~ Binomial(n - opened, 2p * (1 - p))
+    trades ~ Binomial(2opened, p)
+end
+
+n = 1_000_000
+
+function statements(opened)
+    return obol(n, opened) | (; changes=0, trades=0)
+end
+
+score(book, p) = logjoint(book, VarNamedTuple(; p))
+book = statements(0)
+score(book, 0.5) / log(2)
+```
+
+At the moment the auditor's opened precisely no pairs.
+We've observed zero changes across a million pairs, and zero trades in the zero pairs we got to inspect.
+
+There's one unknown left.
+`logjoint` gives us the log joint density at any `p` we fancy.
+Dividing by $\log 2$ gives us the answer in bits.
+
+The posterior density at $p=1/2$ is a factor of $2^{1{,}000{,}000}$ below its value at either end.
+
+"Could you plot that?"
+
+Yes, although I'd quite like to know where to put the axes first.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Find the missing constant</strong></summary>
+
+We could integrate the likelihood.
+I'm going to count the trades instead.
+
+Suppose we knew there had been exactly two.
+Out of all the $\binom{2n}{2}$ places we could put them, only $n$ work.
+They have to be in the same pair.
+
+For instance, trading on ticks three and four is fine.
+Trading on ticks four and five gets us a rather unfortunate statement at tick four.
+
+In general, if we've made $2k$ trades we need to pick $k$ whole pairs.
+Given the total, all choices of ticks are equally likely, so
+
+$$
+P(E\mid T=2k)
+=\frac{\binom nk}{\binom{2n}{2k}}
+=w_k.
+$$
+
+We still need a prior on the number of trades $T$.
+
+Well, we've already got one.
+We drew $p$ uniformly, then made $2n$ independent decisions given $p$.
+That gives $T$ a beta-binomial distribution with both shape parameters equal to one.
+
+Rather conveniently, it's uniform.
+For any $t$ from zero to $2n$,
+
+$$
+\begin{aligned}
+&\binom{2n}{t}\int_0^1 p^t(1-p)^{2n-t}\,dp\\
+&\quad=\binom{2n}{t}\frac{t!(2n-t)!}{(2n+1)!}\\
+&\quad=\frac{1}{2n+1}.
+\end{aligned}
+$$
+
+So take the $w_k$ and divide by their sum $S$.
+That's our posterior over the even totals.
+The odd ones are out of the running altogether.
+
+The weight for no trades is one.
+We want $1/S$.
+
+I wouldn't particularly recommend computing the binomial coefficients.
+Divide one weight by the previous one and an awful lot cancels.
+
+$$
+\frac{w_k}{w_{k-1}}
+=\frac{2k-1}{2(n-k)+1}.
+$$
+
+The weights start at one, get very small indeed, then recover to exactly one.
+We'll work in log space and fill in the second half by symmetry.
+
+```{julia}
+function logweights(n)
+    lw = zeros(n + 1)
+    for k in 1:(n ÷ 2)
+        step = log((2k - 1) / (2(n - k) + 1))
+        lw[k + 1] = lw[n - k + 1] = lw[k] + step
+    end
+    return lw
+end
+
+lw = logweights(n)
+s = sum(exp, lw)
+
+using Printf
+@printf("No trades       %.8f%%\n", 100 / s)
+@printf("Every tick      %.8f%%", 100 / s)
+```
+
+Between them, those two quite different approaches to portfolio management account for **99.99995%** of the posterior probability.
+
+"Could we say, on the balance of probabilities, that we held the share throughout?"
+
+I'd be a little careful how you round that first number.
+
+</details>
+
+## A reasonable estimate
+
+Risk would like a figure for the number of trades.
+
+"Is a posterior mean all right?"
+
+"That would be lovely."
+
+**What figure do you give them?**
+
+<details>
+<summary class="text-body mb-2"><strong>Send Risk a number</strong></summary>
+
+Take any trading history consistent with the statements.
+Trade every time they didn't and sit on your hands every time they did.
+
+You'll still be in A at the end of each pair.
+If the original history had $t$ trades, yours has $2n-t$.
+
+They're equally likely.
+Whatever probability the original history had at $p$, yours has at $1-p$.
+And we gave those two values of $p$ the same prior density.
+
+Average the two trade counts.
+
+**One million trades.**
+
+"Ah, so one trade between each pair of successive statements?"
+
+That's the one thing we know for certain they never did.
+
+</details>
+
+"How likely is it that they made exactly the number of trades you've just given me?"
+
+**Have a guess at the order of magnitude before you do the calculation.**
+
+<details>
+<summary class="text-body mb-2"><strong>Check the middle of the distribution</strong></summary>
+
+For odd $n$ it's impossible.
+Here $n$ is even, so we're after $k=n/2$ double trades.
+
+Have another look at that ratio of successive weights.
+It's less than one all the way to the middle, then greater than one the rest of the way.
+
+Of all the trade counts consistent with the statements, we've given Risk **the least likely one**.
+
+```{julia}
+log10prob = (lw[n ÷ 2 + 1] - log(s)) / log(10)
+@printf("log₁₀ probability = %.6f", log10prob)
+```
+
+That's a decimal point followed by 301,030 zeroes before you get to the first non-zero digit.
+
+"Could you put that in the box marked *Probability of estimate*?"
+
+"How big's the box?"
+
+"Eight characters."
+
+</details>
+
+## An odd request
+
+The chap from Risk has gone off to see about a bigger box.
+
+In the meantime, the auditor's arrived.
+She's brought the statement for tick **666,667**.
+She picked the tick before she saw what was on it.
+
+You know what the Obol Fund held at tick 666,666.
+You know what it held at tick 666,668.
+
+She turns the page over.
+
+A.
+
+"That makes a million and one," says Mammon. "I can't imagine it'll make a blind bit of difference."
+
+**What's the probability the fund never traded now? Would you have preferred a different odd tick?**
+
+<details>
+<summary class="text-body mb-2">A hint from the auditor</summary>
+
+Take those two equally likely trading histories you gave Risk.
+
+What are they holding halfway through any given pair of ticks?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Read the odd statement</strong></summary>
+
+One's holding A.
+The other's holding B.
+
+They start each pair in A and make opposite decisions on the first tick.
+So before she turned the page over, the probability of seeing A was **exactly a half**.
+
+We can throw away half the posterior mass.
+
+Did we throw away any of the probability of never trading?
+
+Well, no.
+If we never traded, we were jolly well holding A at tick 666,667.
+
+So the probability we've held the original share throughout has **exactly doubled**.
+
+It works for any odd tick.
+If you fancy checking it the long way, suppose we traded twice in $k$ of our $n$ pairs.
+The auditor had to land in one of the $n-k$ others.
+
+Multiply each weight by $(n-k)/n$ and normalise again.
+
+```{julia}
+function chance(extra)
+    w = exp.(lw)
+    if extra
+        w .*= (n:-1:0) ./ n
+    end
+    return first(w) / sum(w)
+end
+
+@printf("Even ticks   %.8f%%\n", 100 * chance(false))
+@printf("One extra    %.8f%%", 100 * chance(true))
+```
+
+A million statements and I wouldn't have taken an even-money bet on it.
+One more and I'd give you odds of nearly two million to one.
+
+"Does she know which tick she wants next?"
+
+"Why?"
+
+"No particular reason."
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Zoom in</strong></summary>
+
+I'd promised Mammon a plot.
+
+At this point it's worth thinking about what happens if you take, say, a thousand equally spaced points between zero and one.
+
+If you include the endpoints you'll see two spikes, each one point wide.
+Leave them out and you'll get a thousand zeroes in double precision.
+
+We know where to look, though.
+At $p=10^{-6}$ we expect two trades in two million ticks before seeing any statements.
+At $p=1-10^{-6}$ we expect to sit out two ticks.
+Let's have a look within a few millionths of either end.
+
+We can use exactly the same Wren model as before.
+This time one pair's open.
+We saw zero trades in that pair and zero changes of holding across the remaining 999,999 pairs.
+
+We've already done the normalisation.
+The original statements have probability $S/(2n+1)$.
+Getting those statements *and* the extra A is half as likely.
+
+```{julia}
+opened = statements(1)
+z = s / (2n + 1)
+
+before(p) = exp(score(book, p)) / z
+after(p) = exp(score(opened, p)) / (z / 2)
+
+ends(f) = round.((f(0.0), f(1.0)))
+ends(before), ends(after)
+```
+
+Those are densities.
+The probability is the area under the curve.
+You can quite happily have a density of two million if you're prepared to be very thin.
+
+```{julia}
+#| echo: false
+#| fig-alt: "The original posterior has equal peaks near zero and one. The odd statement doubles the peak at zero. The peak near one is now too small to see."
+using CairoMakie
+
+function plotposterior()
+    fig = Figure(size=(660, 375), fontsize=21, backgroundcolor="#fffaf2")
+    x = range(0, 4; length=301)
+    for i in 1:2
+        d = i == 1 ? x : reverse(x)
+        p = i == 1 ? d ./ 1e6 : 1 .- d ./ 1e6
+        ax = Axis(fig[1, i]; title=i == 1 ? "Near zero" : "Near one",
+            xlabel=i == 1 ? "p × 10⁶" : "(1 − p) × 10⁶",
+            ylabel="Density per millionth", xticks=0:4, yticks=0:0.5:2,
+            xreversed=i == 2, limits=((-0.06, 4.06), (-0.04, 2.06)),
+            topspinevisible=false, rightspinevisible=false,
+            backgroundcolor=:transparent, xgridvisible=false)
+        i == 2 && hideydecorations!(ax; grid=false)
+        lines!(ax, d, before.(p) ./ 1e6; label="Even ticks",
+            color="#22375a", linewidth=4)
+        lines!(ax, d, after.(p) ./ 1e6; label="One extra statement",
+            color="#a42337", linestyle=:dash, linewidth=4)
+        if i == 1
+            Legend(fig[2, 1:2], ax; orientation=:horizontal,
+                framevisible=false, padding=0)
+        end
+    end
+    rowgap!(fig.layout, 8)
+    return fig
+end
+
+plotposterior()
+```
+
+The little red line on the right does actually leave the horizontal axis.
+You'll have to take my word for it.
+
+"Where's the rest of the plot?"
+
+"Between the two panels. There's rather a lot of it."
+
+</details>
+
+"So as far as the original statements were concerned, you either held the same share throughout or traded at every conceivable opportunity?"
+
+"Broadly."
+
+"And which did you tell the tax authorities?"
+
+"We supplied the statements."
+
+Mammon closes your file.
+
+"Anything you'd like to ask us about the fund?"
+
+"Yes. What's the notice period for redemption?"
+
+He checks your date of death.
+
+"You had your entire life."

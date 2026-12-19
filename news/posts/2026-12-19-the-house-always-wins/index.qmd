@@ -1,0 +1,788 @@
+---
+title: "The House Always Wins"
+description: "A final-round interview at Styx Securities"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+When I was a quant, one of the bits of the job I rather enjoyed was interviewing people.
+
+I was particularly fond of questions to which you could give me the right answer in about five seconds.
+That left us the rest of the interview for the follow-up.
+
+"Why?"
+
+I've made up a question for the blog in much the same vein.
+There are a couple of minor differences in the recruitment process.
+
+For instance, we used to let people go home.
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A pack contains one card of each value from 1 to 52.
+A wheel has 53 pockets, numbered 0 to 52 clockwise.
+Start with a score of 1 and deal the cards one at a time.
+For each earlier card, multiply the score by the clockwise distance from its pocket to the new card's pocket.
+Reduce the score modulo 53 after each multiplication.
+
+The house wins if the final score lies between 1 and 26 inclusive.
+Otherwise the player wins.
+
+**1. Fair play**
+
+All orders are equally likely.
+Find the distribution of the final score and the probability of a house win.
+
+**2. Inspections**
+
+The house chooses a fixed win probability $q\in[0,1]$.
+It shuffles each pack independently using the same distribution.
+After the shuffle, an inspector can request up to 50 distinct positions, choosing each after seeing the previous replies.
+The inspector sees only the requested cards.
+The pack is then destroyed.
+
+Can the house achieve any $q$ while the full record of positions and replies has exactly the same distribution as under a fair shuffle, for every inspection strategy?
+Give a construction or prove it impossible.
+What can a billion inspections tell you about $q$?
+What changes if you can see a 51st card in the same pack?
+
+**3. Uniqueness**
+
+Find all distributions over the orders of the pack that pass every such 50-card inspection.
+
+**4. Other games**
+
+A new rule must assign one winner to each order.
+Can the house still force either side to win with certainty while passing every 50-card inspection?
+Exclude the original rule and its reversal.
+
+**5. Inference**
+
+Two casinos play the original game.
+The first wins 65 of 100 games and the second wins 501,500 of 1,000,000.
+These counts cover all games played, on separate, uninspected packs.
+
+Each proprietor independently has prior probability $1/2$ of honesty.
+An honest proprietor shuffles fairly.
+A dishonest one draws $q$ uniformly on $[0,1]$ once.
+Games are independent given $q$.
+
+Find each proprietor's posterior probability of honesty.
+Convict if the posterior probability of dishonesty exceeds 90%.
+Give the verdicts and explain any difference.
+
+Show your working throughout.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Fair play**
+
+For the order $a_1,\ldots,a_{52}$ the score modulo 53 is
+
+$$
+S=\prod_{i<j}(a_j-a_i).
+$$
+
+Swapping neighbours negates their factor and leaves the product of the other factors unchanged.
+Any swap takes an odd number of neighbouring swaps.
+All orders are reachable by swaps, so the scores are $V$ and $-V$, where $V$ is the sorted pack's score.
+
+In the sorted pack, card $j+1$ contributes $j!$.
+Thus $V=1!\,2!\cdots51!$.
+Pairing inverses gives $52!\equiv-1$ modulo 53.
+The last $j$ factors of $52!$ multiply to $(-1)^j j!$, so
+
+$$
+j!(52-j)!\equiv(-1)^{j+1}.
+$$
+
+For $j=1,\ldots,25$ the signs multiply to 1.
+That leaves $26!\equiv23$.
+Swapping the first two cards pairs each score of 23 with one of 30.
+Each occurs with probability $1/2$, all other scores have probability zero, and the house wins half the time.
+
+**2. Inspections**
+
+Choose a house win with probability $q$, then shuffle fairly.
+If the winner is wrong, swap the first two cards.
+Each order has two possible initial shuffles for its chosen winner.
+Each winning order therefore has weight $2q/52!$ and each losing order $2(1-q)/52!$.
+
+Any record of 50 cards permits two completions differing by a swap.
+One wins and one loses, so their weights sum to $2/52!$, as under a fair shuffle.
+Fixing the inspector's random choices, both completions produce the same sequence of requests and replies.
+Average over those choices and sum over any unrequested replies for shorter inspections.
+
+The likelihood is constant in $q$ for any number of such inspections.
+A 51st card determines the entire order.
+Its likelihood is proportional to $q$ for a win and $1-q$ for a loss.
+That's one Bernoulli observation per pack.
+
+**3. Uniqueness**
+
+If orders $a,b$ differ by any swap, inspecting the other 50 positions forces
+
+$$
+w(a)+w(b)=2/52!.
+$$
+
+The excess $w(a)-1/52!$ therefore changes sign at each swap.
+All orders with score 23 have the same weight, as do all orders with score 30.
+There are $52!/2$ of each, so the weights in solution 2 are the only possibilities.
+
+**4. Other games**
+
+Every 50-card record must be possible both when the house forces a win and when it forces a loss.
+Its two completions must therefore have opposite winners.
+Every swap changes the winner.
+Since swaps connect all orders, the winner on the sorted pack fixes the whole rule.
+There is no third option.
+
+**5. Inference**
+
+For $k$ wins in $n$ games the honest model assigns probability $b=\binom nk 2^{-n}$.
+The dishonest model assigns probability $1/(n+1)$.
+To see this, draw $n$ independent uniform numbers and count those below $q$.
+The rank of $q$ among all $n+1$ numbers is uniform.
+
+With equal prior odds, the posterior probability of honesty is
+
+$$
+\frac{(n+1)b}{1+(n+1)b}.
+$$
+
+The probabilities are **8.02%** and **89.86%** respectively.
+Convict the first proprietor only.
+
+Both counts are three standard deviations above the fair mean.
+At that fixed standardised deviation, the fair model's probability of the observed count scales as $1/\sqrt n$.
+The dishonest model's probability scales as $1/n$, so the larger sample favours honesty more strongly.
+
+</details>
+
+## The appointment
+
+You've made it to the final round of interviews for a quantitative research position at Styx Securities (StyxSec).
+
+Your interviewer is Asmodeus.
+He hands you a quarter-zip and asks if you had any trouble with the crossing.
+He'd like your opinion on a matter the desk has been looking into.
+
+The client is the Infernal Revenue Service.
+
+They're investigating Mammon, Prince of Avarice and proprietor of the Ninth Circle's most profitable casino.
+Asmodeus suspects Mammon has rigged one of the games.
+Unfortunately, several million independent inspections have turned up absolutely nothing.
+
+"For the purposes of this exercise," says Asmodeus, "you're the junior quant on the account."
+
+He passes you a copy of the rules and your predecessor's report.
+The report reads, in its entirety, "The game is fair by symmetry."
+
+You ask what became of him.
+
+You're currently sitting on him.
+
+> **Asmodeus, 09:00**
+>
+> The chair is entitled to a fifteen-minute break every four hours.
+> If that happens during the interview, please continue at the whiteboard.
+
+## The game
+
+Mammon has a pack of 52 cards, numbered 1 to 52, and a roulette wheel with 53 pockets, numbered 0 to 52 in clockwise order.
+The wheel is nailed to the table.
+He shuffles the cards and deals them face up, one at a time.
+
+The score starts at 1.
+Whenever Mammon deals a new card, do the following for **each** card dealt before it.
+
+1. Count the steps clockwise round the wheel from the earlier card's number to the new one.
+2. Multiply the score by that number of steps.
+3. Keep the remainder on division by 53.
+
+Suppose the first three cards are 51, 2 and 7.
+
+- The 51 does bugger all.
+- From 51 to 2 you go $51 \to 52 \to 0 \to 1 \to 2$. The score is now 4.
+- From 51 to 7 is nine steps, and from 2 to 7 is five. The score is now $4 \times 9 \times 5 \bmod 53 = 21$.
+
+Once all 52 cards have been dealt, the house wins if the score is between 1 and 26 inclusive.
+Otherwise the punter wins.
+
+The punter, it emerges, is Asmodeus.
+
+> **Asmodeus, 09:12**
+>
+> Yes, I've declared my interest in the outcome of the investigation to Compliance.
+> They've asked to be dealt in.
+
+"I shall need to see your working," says Asmodeus.
+
+The burden of proof rests with the prosecution.
+The burden of eternal damnation rests with the reader.
+
+## The preliminary investigation
+
+> **Asmodeus, 09:18**
+>
+> You may assume that 53 is prime.
+> We had it checked by a second firm.
+
+Suppose Mammon shuffles fairly, so that every order of the cards is equally likely.
+How often does the house win?
+What's the probability of *each possible final score*?
+
+<details>
+<summary class="text-body mb-2">A hint from Asmodeus</summary>
+
+What happens to the score if you exchange two neighbouring cards?
+What happens if you reverse the pack?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Show the working</strong></summary>
+
+"Half the time," you say.
+
+"Why?"
+
+Well, that's easy.
+Just deal the cards in reverse order and the other chap wins.
+
+Best check that before you say it out loud.
+
+Write $a$ for the order of the pack and $a_i$ for the $i$th card dealt.
+Working modulo 53, the clockwise distance from $a_i$ to $a_j$ is just $a_j-a_i$.
+We multiply once for each pair of cards, so the final score is
+
+$$
+S(a) = \prod_{i<j}(a_j-a_i).
+$$
+
+Reversing the pack changes the sign of every single factor.
+There are $\binom{52}{2}=1326$ of them.
+
+Ah.
+
+Reversing the pack gives us *exactly the same score*.
+
+What if we exchange just the first two cards?
+The factor $a_2-a_1$ changes sign.
+Every subsequent card still sees the same two earlier cards, so all we've done to the remaining factors is change the order we multiply them in.
+
+The same argument works for any two neighbouring cards.
+In fact, swapping *any* two cards negates the score.
+If they're $d$ places apart, move the first along $d$ places, then move the second back $d-1$ places.
+That's an odd number of neighbouring swaps.
+
+If you've spotted a [Vandermonde determinant](https://mathworld.wolfram.com/VandermondeDeterminant.html), you've just saved yourself a paragraph.
+
+We can get to any order by swapping cards.
+So if the sorted pack scores $V$, the only possible scores are $V$ and $-V$.
+Neither can be zero, since 53 is prime and none of the factors is zero modulo 53.
+
+On the wheel those two numbers add up to 53.
+One is between 1 and 26 and the other between 27 and 52.
+Swapping the first two cards therefore pairs every win for the house with a win for Asmodeus.
+Under a fair shuffle each deal is as likely as its partner.
+
+"So my predecessor was right."
+
+You glance down.
+
+"Assuming a fair shuffle," you add.
+
+**Which pockets?**
+
+In the pack $1,2,\ldots,52$, the card numbered $j+1$ contributes $j \times (j-1) \times \cdots \times 1$.
+So, working modulo 53 throughout,
+
+$$
+V = 1!\,2!\,\cdots\,51!.
+$$
+
+You could quite reasonably reach for Julia at this point.
+Asmodeus has given you a piece of chalk.
+
+To save a bit of chalk, start with $52!$ and pair each non-zero residue with its multiplicative inverse.
+The only ones which are their own inverses are $1$ and $-1$, since $x^2-1=(x-1)(x+1)$.
+Hence $52! \equiv -1$.
+That's [Wilson's theorem](https://mathworld.wolfram.com/WilsonsTheorem.html).
+
+Now take the last $j$ factors off $52!$.
+They're $-j,\ldots,-2,-1$, so
+
+$$
+\begin{gathered}
+-1 \equiv (52-j)!\,(-1)^j j! \\
+j!\,(52-j)! \equiv (-1)^{j+1}.
+\end{gathered}
+$$
+
+Pair $1!$ with $51!$, $2!$ with $50!$ and so on, up to $25!$ with $27!$.
+Twelve pairs give $-1$ and the rest give $1$, so the whole lot multiply to $1$.
+That leaves $26!$ sitting on its own.
+
+A wee bit of multiplication, taking remainders as we go, gives $25!\equiv 7$.
+So $V\equiv 26\times 7\equiv 23$.
+
+The house wins on **23** and Asmodeus wins on **30**.
+Under a fair shuffle each has probability $1/2$.
+The other 51 pockets are ornamental.
+
+For those of you issued with Julia, here's the pack in order, in reverse order and with just the first two cards exchanged.
+
+```{julia}
+function score(cards)
+    s = 1
+    for j in eachindex(cards), i in 1:(j - 1)
+        s = mod(s * (cards[j] - cards[i]), 53)
+    end
+    return s
+end
+
+score(1:52), score(52:-1:1), score([2, 1, 3:52...])
+```
+
+Starting from the sorted pack, an even number of swaps gives us an *even permutation* and a score of 23.
+An odd number gives us an *odd permutation* and a score of 30.
+We can't get to the same order both ways, since we'd get two different scores.
+
+So Mammon has built a fairly elaborate machine for telling us whether a permutation is even.
+
+</details>
+
+## The audit
+
+Mammon claims he can set the probability of a house win to any $q$ he likes, including 0 and 1.
+He picks $q$ once, then draws the order of each pack independently from the same distribution.
+
+An inspector can intervene after the shuffle, before the first card is dealt.
+Mammon then takes his hands off the pack.
+The inspector may look at up to 50 distinct positions, one at a time, choosing where to look next in light of what they've seen so far.
+
+All the inspector gets is a record of the positions, in the order chosen, and the card at each.
+The pack is destroyed before anyone can play.
+
+Whatever the inspector's strategy, Mammon guarantees that the *entire record* has exactly the distribution it would have under a fair shuffle.
+
+> **Asmodeus, 09:37**
+>
+> The inspectors are perfectly competent.
+> I should know.
+> I was responsible for selecting all fifty positions myself.
+
+Can Mammon keep that promise?
+What could you learn about $q$ from a billion such inspections?
+What would a warrant to see **one more card in the same pack** buy you?
+
+<details>
+<summary class="text-body mb-2">A hint from Asmodeus</summary>
+
+Write down everything the inspector saw after looking at 50 cards.
+How many different packs could have produced that record?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Show the working</strong></summary>
+
+Suppose you've done your inspection.
+You know precisely which two cards are missing.
+You just don't know which way round they go.
+
+There are two possible packs.
+They differ by one swap.
+
+**One wins for Mammon and one for Asmodeus.**
+
+The probability of seeing that record depends only on the *total* probability of the two packs.
+What if Mammon kept that total the same as for a fair shuffle, but split it in the proportions $q$ and $1-q$?
+The slight nuisance is that he'd have to do it for every pair you might leave him with.
+
+Right. Let's commit some fraud.
+
+Before the inspector arrives, toss a coin that comes up heads with probability $q$.
+On heads we want the house to win.
+On tails we want it to lose.
+
+Shuffle fairly.
+If we've got the wrong winner, exchange the top two cards.
+That's it.
+
+"But," says Asmodeus, "the first two cards are the first two cards I looked at."
+
+Good for you.
+
+Pick any particular order in which the house wins.
+To end up with it we need heads and one of two equally likely results from our fair shuffle.
+Either we got that order to begin with, or we got the one with the top two cards exchanged and put them back.
+Much the same goes for tails and a losing order.
+
+So the probability of any particular order $a$ is
+
+$$
+w(a) =
+\begin{cases}
+2q/52! & \text{even},\\
+2(1-q)/52! & \text{odd}.
+\end{cases}
+$$
+
+Now take any record of 50 positions and the cards in them.
+One of the two orders consistent with it is even and the other odd.
+Their probabilities add to
+
+$$
+\frac{2q}{52!} + \frac{2(1-q)}{52!}
+= \frac{2}{52!}.
+$$
+
+Precisely what you'd have got under a fair shuffle, even if the first two cards were the first two you looked at.
+
+What if you chose where to look next as you went along?
+Fix any random choices you made yourself and take a record you could have obtained.
+Both packs give you the same first answer, so you ask the same second question.
+And so on, all the way down the form.
+The calculation holds for every choice of your random numbers, so it holds when we average over them too.
+
+Stopped early?
+Just sum over the possible answers to the questions you didn't ask.
+
+So the likelihood of the entire inspection record is constant in $q$.
+A billion independent records give us a product of a billion constants.
+Whatever prior you had for $q$, you've still got it.
+
+This remains the case if Mammon wins **every single game**.
+
+"So the last few million inspections have been a complete waste of time?" you ask.
+
+Asmodeus looks faintly hurt.
+
+"We bill per inspection."
+
+Now give the inspector a warrant to see a 51st card **in the same pack**.
+That settles which way round the last two cards go.
+You know the entire order and hence the winner.
+For a house win the likelihood of that order is proportional to $q$, and for a loss it's proportional to $1-q$.
+So the whole pack tells you exactly as much about $q$ as **one toss of Mammon's coin**.
+
+</details>
+
+## The prosecution
+
+> **Asmodeus, 09:51**
+>
+> The client has approved our request to inspect a fifty-first card.
+> They would like us to inspect it in a different pack.
+
+Find *every* probability distribution over the possible orders that passes the 50-card inspection, however the inspector chooses the positions.
+
+<details>
+<summary class="text-body mb-2">A hint from Asmodeus</summary>
+
+Pick two positions. What does the inspector learn by looking everywhere else?
+Try subtracting $1/52!$ from the probability of each order.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Show the proof</strong></summary>
+
+Suppose Mammon uses *any* distribution that passes every such inspection.
+Write $w(a)$ for the probability he gives to the order $a$.
+Pick two positions in $a$, exchange their cards and call the resulting order $b$.
+
+Inspect everything except those two positions.
+Only $a$ and $b$ could have produced that record, so the guarantee says
+
+$$
+w(a)+w(b)=\frac{2}{52!}.
+$$
+
+Write $\delta(a)=w(a)-1/52!$ for the excess over the fair probability.
+Then
+
+$$
+\delta(b)=-\delta(a).
+$$
+
+That's awfully familiar.
+
+Every swap changes the sign of the excess, just as it changed the sign of the score.
+If the sorted pack has excess $c$, every even order has excess $c$ and every odd one has excess $-c$.
+
+There are $52!/2$ of each.
+For the house to win with probability $q$ we need
+
+$$
+\frac{52!}{2}\left(\frac{1}{52!}+c\right)=q.
+$$
+
+So $c=(2q-1)/52!$, which gives us precisely the distribution we got from the coin trick.
+
+Mammon has a free hand in how he produces that distribution.
+Once he's picked $q$, he has absolutely no choice about the probabilities.
+
+</details>
+
+Mammon's solicitor, Mephistopheles, applies for a patent on the game.
+Could you devise a different rule for deciding who wins and pull the same stunt?
+The rule must name a winner for every order of the cards.
+Mammon must still be able to guarantee a win for either side, at his discretion, whilst passing every 50-card inspection.
+
+Exchanging the names of the winners does not constitute a new invention.
+
+<details>
+<summary class="text-body mb-2"><strong>Read the patent examiner's report</strong></summary>
+
+Suppose we've invented a new rule and Mammon can still fix a win for either side.
+Take any two packs differing by a single swap.
+An inspector can leave just those two positions unseen.
+Those are the only two packs that fit the resulting record.
+That record must still turn up with probability $2/52!$ both when Mammon insists on winning and when he insists on losing.
+
+So one of the two packs **must** win for the house and the other **must** lose.
+Every swap must change the winner.
+Choose who wins on the sorted pack and you've decided who wins on every other pack.
+The only alternative to the original rule is to swap the names of the winners.
+
+That's the whole patent.
+You get to pick a bit.
+
+</details>
+
+## The sentencing
+
+> **Asmodeus, 10:06**
+>
+> No, the court won't accept "Well, look at him" as evidence.
+> I've tried.
+
+A search of the premises turns up two sets of accounts.
+Belphegor, it transpires, runs a franchise.
+The accounts give the following totals for all the games played at the two casinos.
+None of these packs was inspected.
+
+| Proprietor | Games | House wins |
+|:-----------|------:|-----------:|
+| Mammon     | 100 | 65 |
+| Belphegor  | 1,000,000 | 501,500 |
+
+Before seeing the accounts, the court gives each proprietor an independent one-in-two chance of being honest.
+An honest proprietor shuffles fairly.
+A crooked one draws $q$ **once** from a uniform distribution on $[0,1]$.
+That's his probability of a house win in every game.
+Games are independent given $q$.
+
+What's the posterior probability that each proprietor is honest?
+The court convicts if the posterior probability of dishonesty exceeds 90%.
+Who gets convicted, and why?
+
+<details>
+<summary class="text-body mb-2">A hint from Asmodeus</summary>
+
+Generate $n$ independent uniform random numbers between 0 and 1 and count how many fall below $q$.
+Now include $q$ in the list and sort it.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Show the working and the verdict</strong></summary>
+
+Under a fair shuffle the number of house wins in $n$ games has mean $n/2$ and standard deviation $\sqrt n/2$.
+
+Mammon won 65 games out of 100.
+That's 15 above expectation, with a standard deviation of 5.
+
+Belphegor won 501,500 games out of a million.
+That's 1,500 above expectation, with a standard deviation of 500.
+
+"Three standard deviations apiece," you say.
+"Presumably we can save ourselves a bit of paperwork and hang them both."
+
+"Why?"
+
+Ah.
+So far we've only considered what the accounts might look like if the proprietor were honest.
+The court would also like to know how likely a crook would be to produce those very same accounts.
+
+If the proprietor is honest, the probability of observing exactly $k$ wins is
+
+$$
+m_H(k) = \binom nk 2^{-n}.
+$$
+
+If he's crooked, the court reckons he chose his win probability $q$ once, uniformly between 0 and 1.
+To find the probability $m_C(k)$ of exactly $k$ wins, we average over that choice.
+
+$$
+\binom nk \int_0^1 q^k(1-q)^{n-k}\,dq.
+$$
+
+We could do the integral.
+I quite like the following argument.
+
+Draw $n$ independent uniform random numbers between 0 and 1.
+Call a game a house win if its number is less than $q$.
+
+Now $q$ is itself an independent uniform random number.
+Put it in with the others and sort the lot.
+
+Where's $q$?
+
+Equally likely to be in any of the $n+1$ places.
+If it's first, the house has won no games.
+If it's second, the house has won one.
+For $k$ wins, $q$ must be in position $k+1$.
+
+So $m_C(k)=1/(n+1)$ for **every** $k$.
+That's the prior predictive distribution under the crooked model.
+
+Had we drawn a fresh $q$ for each game, we'd just have made ourselves a very expensive fair coin.
+
+The court gives us prior odds of one to one, so the posterior probability of honesty is
+
+$$
+\Pr(H\mid k) = \frac{m_H(k)}{m_H(k)+m_C(k)}.
+$$
+
+That makes for a fairly short trial in [Wren](https://juliabayes.org/Wren.jl/).
+We've integrated out $q$, so the only unknown left is whether the proprietor is honest.
+
+```{julia}
+#| output: false
+using Wren
+using Distributions: Bernoulli, Binomial, DiscreteUniform
+
+@wren function trial(n)
+    honest ~ Bernoulli(0.5)
+    law = honest == 1 ? Binomial(n, 0.5) : DiscreteUniform(0, n)
+    wins ~ law
+end
+```
+
+For each proprietor we condition on the number of wins in his accounts.
+There are only two possible values of `honest`, so we can ask Wren for the log joint probability at both and normalise.
+
+```{julia}
+function p_honest(n, k)
+    case = trial(n) | (; wins=k)
+    logp(h) = logjoint(case, VarNamedTuple(honest=h))
+    return 1 / (1 + exp(logp(false) - logp(true)))
+end
+
+p_honest(100, 65), p_honest(1_000_000, 501_500)
+```
+
+**Mammon has an 8.02% chance of being honest. Belphegor has an 89.86% chance.**
+
+The court requires a probability of *dishonesty* above 90%.
+It has 91.98% for Mammon and 10.14% for Belphegor.
+
+Mammon is convicted.
+Belphegor is acquitted.
+
+Mammon appeals.
+
+**The appeal**
+
+I suspect I'd be a wee bit aggrieved if I were Mammon.
+Three standard deviations apiece, after all.
+
+But Mammon won 65% of his games.
+Belphegor won 50.15%.
+
+The court reckons a crook is just as likely to choose a win rate between 98% and 99% as one between 50% and 51%.
+After a million games we've got Belphegor's win rate pinned down to within a whisker of a half.
+That's an awful lot of ways to be crooked that his accounts have just ruled out.
+
+Let's see what happens if we keep the house exactly three standard deviations above expectation as we increase the number of games.
+To keep the accounts in whole numbers, take $n=4r^2$ and $k=2r^2+3r$ for integers $r\geq 2$.
+
+```{julia}
+#| echo: false
+#| fig-alt: "At three standard deviations above the fair mean, the probability of honesty rises from 8.02 per cent at 100 games to 89.86 per cent at a million games."
+using CairoMakie, Printf
+
+m = 2:2_000
+games = 4 .* m .^ 2
+wins = 2 .* m .^ 2 .+ 3 .* m
+probs = p_honest.(games, wins)
+
+ink, seal = "#312437", "#a42337"
+fig = Figure(size=(576, 390), backgroundcolor="#fffaf2", fontsize=20)
+ax = Axis(
+    fig[1, 1]; xlabel="Games played", xscale=log10,
+    xticks=([100, 10_000, 1_000_000], ["100", "10,000", "1,000,000"]),
+    ylabel="Probability of honesty",
+    yticks=(0:0.25:1, ["0%", "25%", "50%", "75%", "100%"]),
+    limits=((12, 2e7), (-0.03, 1.03)), backgroundcolor=:transparent,
+    topspinevisible=false, rightspinevisible=false,
+)
+hlines!(ax, 0.5; color=ink, linestyle=:dash)
+lines!(ax, games, probs; color=seal, linewidth=3)
+for (name, n, k, shift) in [
+    ("Mammon", 100, 65, 65),
+    ("Belphegor", 1_000_000, 501_500, -69),
+]
+    p = p_honest(n, k)
+    scatter!(ax, [n], [p]; color=seal, markersize=13)
+    text!(ax, n, p; text=@sprintf("%s\n%.2f%%", name, 100p),
+          align=(:center, :center), offset=(0, shift), color=ink, font=:bold)
+end
+fig
+```
+
+As we increase $n$, the probability of seeing that exact count falls under both models.
+It falls rather faster under the crooked one.
+
+The fair model spreads most of its probability over a range of counts of width proportional to $\sqrt n$.
+At three standard deviations above the mean, the local normal approximation gives
+
+$$
+m_H(k) \sim \sqrt{\frac{2}{\pi n}}\,e^{-9/2}.
+$$
+
+The crooked model spreads its probability evenly over all $n+1$ counts.
+So the posterior odds in favour of honesty are
+
+$$
+\frac{m_H(k)}{m_C(k)}
+\sim \sqrt{\frac{2n}{\pi}}\,e^{-9/2}.
+$$
+
+Keep going and the court becomes arbitrarily certain the proprietor is honest.
+Still three standard deviations out.
+
+This is the [Jeffreys–Lindley paradox](https://link.springer.com/article/10.1007/s00407-022-00298-3).
+
+Mind you, if I were running a casino and could choose my edge, I'd be rather inclined to make it small.
+A prior which put most of its mass just above a half could give Belphegor a much less pleasant afternoon.
+
+</details>
+
+Asmodeus closes the file.
+
+"Do you have any questions for us?"
+
+You ask when you can expect to hear back.
+
+> **StyxSec · Graduate Recruitment, 10:17**
+>
+> Thank you for the time you've given us today.
+>
+> We'll be retaining the remainder.

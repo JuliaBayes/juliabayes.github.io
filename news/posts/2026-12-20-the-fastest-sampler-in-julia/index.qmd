@@ -307,6 +307,30 @@ It seemed a shame to do the work for the next paper now.
 
 ## Reviewer 2
 
+> The authors describe the readings as exchangeable. I exchanged two of them.
+
+The referee has very kindly supplied a reproducible example.
+
+Let's swap the first reading with the warmest and look at the posterior mean of $a+b$ before and after the swap.
+`joint` uses all 100 readings and `revised` uses whichever one we've put at the top of the file.
+
+```{julia}
+swapped = copy(data.y)
+i = argmax(swapped)
+swapped[1], swapped[i] = swapped[i], swapped[1]
+
+for y in (data.y, swapped)
+    m, _ = posterior_total(y)
+    m₁, _ = posterior_total((first(y),))
+    println((joint=round(m; digits=4), revised=round(m₁; digits=4)))
+end
+```
+
+The sample mean hasn't changed, so the joint posterior hasn't changed either.
+We've managed to recalibrate the thermometer by sorting the spreadsheet.
+
+## Response to Reviewer 2
+
 > All of the data, please.
 
 Right.
@@ -327,6 +351,10 @@ I'll give you the right posterior for $a$.
 I'll even give you the right posterior for $b$.
 
 Would you mind terribly if I sent them in separate emails?
+
+## Reviewer 3
+
+> Thank you for the two emails. Which value of $b$ goes with the first value of $a$?
 
 To see what can go wrong, let's take 1,500 perfectly good draws from `joint`.
 I'll leave the first column alone and move the second down one row, sticking the last entry at the top.
@@ -399,7 +427,7 @@ Both effective sample sizes are in the vicinity of 4,000.
 The readings pin down the sum to about a hundredth of a degree.
 We've managed to lose two orders of magnitude of precision in transit between the two emails.
 
-## Reviewer 3
+## Response to Reviewer 3
 
 > Have the authors considered the joint posterior?
 
@@ -519,6 +547,9 @@ The log likelihood catches all three.
 
 If you'd like to know what else you can get away with, [Modrák et al.](https://arxiv.org/abs/2211.02383) have written a rather good paper on the choice of test quantities for SBC.
 I'd start there before deciding what to check on your own model.
+
+We've reinstated `joint` and given it all 100 readings.
+We've also discovered that a CSV file can have two columns.
 
 ## Competing interests
 

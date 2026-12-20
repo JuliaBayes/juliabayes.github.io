@@ -231,8 +231,22 @@ Unfortuntely I did not yet record real data for us to use here (I would first ha
 
 ```{julia}
 import Enzyme
+using DynamicHMC: default_warmup_stages, DualAveraging
+
+# Simulate some data
 seeds_eaten = parameters(seeds_model, rng)[@vn(seeds_eaten)]
-chain_seeds_post = nuts(seeds_model | (; seeds_eaten), 1000, 4; progress=false)
+
+# Configure target acceptance rate and sample
+warmup_stages = default_warmup_stages(; stepsize_adaptation=DualAveraging(δ=0.95))
+chain_seeds_post = nuts(seeds_model | (; seeds_eaten), 1000, 4; warmup_stages)
+
+# Check that sampling went well
+sum(chain_seeds_post[:is_divergent]), maximum(Array(rhat(chain_seeds_post)))
+```
+
+Not the most comprehensive diagnostics check, but reassuring enough for us to continue with the summary plot:
+
+```{julia}
 FCM.pushforward_discrete(chain_seeds_post, @vn(lambda); vertical=false)
 ```
 
@@ -274,7 +288,7 @@ fig
 
 Aha!
 Now the shrinkage is clearly visible.
-Under the partial pooling model, all the `lambda` estimates were pulled in towards the global mean `mu` (black line), and those with fewer observations more strongly than those with more. 
+Under the partial pooling model, all the `lambda` estimates were pulled in towards the global mean `mu` (black line), and those with fewer observations more strongly than those with more.
 
 Since there is often _some_ kind of nesting in data, hierarchical models are ubiquitous, very simple, and powerful tools.
 But that's a topic for another tutorial which is [coming soon](https://github.com/JuliaBayes/Wren.jl/pull/414)!

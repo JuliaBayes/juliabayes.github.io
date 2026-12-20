@@ -274,7 +274,7 @@ By conditioning this model on the same data we conditioned the hierarchical mode
 no_pooling_model_cond = no_pooling(id, seeds_eaten) | (; seeds_eaten)
 chain_nopool_post = nuts(no_pooling_model_cond, 1000, 4; progress=false)
 mean_lambda = exp(mean(chain_seeds_post, warn=false)[@vn(mu)])
-fig, ax, plt = vlines(mean_lambda, color=:black, linewidth=2, label="global mean")
+fig, ax, plt = vlines(mean_lambda, color=:black, linewidth=2, label="typical rate")
 
 chains = [chain_nopool_post, chain_seeds_post]
 labels = ["no pooling", "partial pooling"]

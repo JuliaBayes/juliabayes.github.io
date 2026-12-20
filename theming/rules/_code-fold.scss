@@ -1,0 +1,60 @@
+$code-fold-border-color: mix($body-color, $accent-card-bg, 22%);
+
+// Folded code sits in a grey card with the summary as its title, and the code
+// block directly on the card.
+#quarto-content details.code-fold {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: $accent-card-bg;
+  border: $accent-border-width solid $code-fold-border-color;
+  border-radius: $accent-button-border-radius;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @include callout-icon("caret-down");
+      content: "";
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      background-color: currentColor;
+      transform: rotate(-90deg);
+      transition: transform 0.15s ease-in-out;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $code-fold-border-color;
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    @media (forced-colors: active) {
+      &::after {
+        background-color: CanvasText;
+      }
+    }
+  }
+
+  &[open] > summary::after {
+    transform: none;
+  }
+
+  // Code runs to the screen edges on phones, but not out of the card.
+  div.sourceCode {
+    margin: 0.6rem 0 0;
+    border-inline: $accent-pill-border-width solid var(--bs-border-color);
+    border-radius: 0.5rem;
+  }
+}

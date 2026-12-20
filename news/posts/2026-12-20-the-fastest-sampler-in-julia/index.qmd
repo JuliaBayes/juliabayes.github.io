@@ -1,0 +1,473 @@
+---
+title: "The Fastest Sampler in Julia"
+description: "The authors thank the reviewers for their continued interest in which distribution it samples from."
+author: "Jessica Cox"
+date: 2026-12-20
+categories: [Wren, Julia, Diagnostics]
+fig-format: svg
+---
+
+Dear Dr Cox,
+
+Thank you for submitting your manuscript to the *Journal of Computational Statistics and Other Sins*.
+
+Whilst all three reviewers were impressed by the speed of your sampler, there is some disagreement as to what it samples from.
+
+I enclose their reports.
+
+* * *
+
+I've written three absolutely dreadful samplers in Julia.
+All three produce independent draws.
+All three pass [simulation-based calibration](https://arxiv.org/abs/1804.06788) for each of the parameters in my [Wren](https://juliabayes.org/Wren.jl/) model.
+
+The third one took a bit of effort as I'd inadvertently written a perfectly good sampler and had to break it again.
+
+If you'd like to referee the paper yourself, open **Problem and questions** and stop there.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+Let $a$ and $b$ have independent standard normal priors.
+Conditional on them, take 100 independent observations with mean $a+b$ and normally distributed errors of standard deviation 0.1.
+
+In each repetition of simulation-based calibration (SBC), draw a pair $(a,b)$ from the prior, simulate the data and give the data to a sampler.
+For each scalar quantity of interest, count how many of the sampler's 19 draws lie below the value that generated the data.
+
+Use independent draws throughout.
+All quantities below have continuous distributions, so ties have probability zero.
+
+**Questions**
+
+1. Why should each rank from 0 to 19 be equally likely for an exact sampler?
+2. Construct a sampler that ignores all the observations and another that uses just the first. Both must give uniform ranks for $a$, $b$ and $a+b$.
+3. Derive a direct sampler for the joint posterior given all 100 observations.
+4. Use all the data and return exactly the right posterior distribution for each parameter separately. Make the posterior standard deviation of $a+b$ about 100 times too large.
+5. Find a single quantity whose ranks expose all three mistakes.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Ranks**
+
+Conditional on the data, the generating pair and the 19 independent posterior draws are identically distributed and independent.
+Any of the 20 values is equally likely to occupy any position.
+
+**2. Ignore observations**
+
+Draw from the joint prior, or from the joint posterior given only $y_1$.
+In the first case all 20 pairs are exchangeable unconditionally.
+In the second they are exchangeable conditional on $y_1$.
+Either way, functions of the pair alone have uniform ranks in repeated experiments, assuming no ties.
+
+**3. Sample the joint posterior**
+
+Write $s=a+b$ and $d=a-b$.
+They are jointly normal with variance 2 each and zero covariance, hence independent.
+Only $s$ enters the likelihood.
+For $n$ readings, let $q=0.1^2/n$.
+The sample mean given $s$ has variance $q$ and is sufficient for $s$.
+
+Adding the prior and likelihood precisions gives $1/v=1/2+1/q$.
+The posterior variance and mean are
+
+$$
+v=\frac{2q}{2+q}, \qquad m=\frac{2\bar y}{2+q}.
+$$
+
+Draw $s$ with mean $m$ and variance $v$, and independently draw $d$ with mean zero and variance 2, both normal.
+Set $a=(s+d)/2$ and $b=(s-d)/2$.
+
+**4. Break the dependence**
+
+Both marginal posteriors are normal with mean $m/2$ and variance $(2+v)/4$.
+Draw from them independently.
+The resulting variance of the sum is $(2+v)/2$ instead of $v$.
+The ratio of standard deviations is
+
+$$
+\sqrt{\frac{2+v}{2v}}=\sqrt{1+1/q}.
+$$
+
+With 100 readings this is $\sqrt{10001}$.
+
+**5. Use the data**
+
+Rank the log likelihood of the full data at the generating pair among the log likelihoods at the 19 draws.
+It decreases with $(s-\bar y)^2$.
+All three incorrect samplers put too much mass far from the observed mean across the repeated experiments.
+
+</details>
+
+## Reviewer 1
+
+> I have read the source code. Is there a page missing?
+
+Lucifer has bought a thermometer.
+He's put it in a water bath set to 37°C to see whether it works.
+
+"How accurate is the water bath?"
+
+"Oh, we've calibrated that."
+
+"What with?"
+
+"The thermometer."
+
+Let $a$ be the amount by which the temperature of the bath differs from 37°C and $b$ the bias of the thermometer, both in °C.
+We'll subtract 37 from each reading.
+
+```{julia}
+using Wren, Wren.Dists
+using Random: Xoshiro
+using Statistics: mean, std
+
+@wren function measurements(n)
+    a ~ Normal(0, 1)
+    b ~ Normal(0, 1)
+    @track total = a + b
+    @iid y ~ Normal(total, 0.1) size=n
+    return (; a, b, y)
+end
+
+data = return_value(measurements(100), Xoshiro(42))
+(a=data.a, b=data.b, mean_reading=mean(data.y))
+```
+
+The bath is nearly 0.8°C too hot and the thermometer reads nearly 0.9°C too low.
+Lucifer is delighted with the accuracy of his equipment.
+
+We get rather a good estimate of $a+b$ from a hundred readings.
+We've learnt bugger all about $a-b$.
+
+Here's the sampler.
+
+```{julia}
+original(rng, y) = (a=randn(rng), b=randn(rng))
+```
+
+That's the lot, yes.
+
+To see why the referee had to read the source, let's have a look at how I tested it.
+
+I get Wren to draw $a$ and $b$ from the prior and generate a hundred readings.
+I keep the values of $a$ and $b$ to myself and give the readings to the sampler.
+It gives me 19 pairs back.
+
+Suppose 7 of the 19 values of $a$ are smaller than the one I kept.
+Its rank is 7.
+
+If I did this properly, then given the readings I'd have 20 independent draws from the same posterior, including the one I kept.
+Any rank from 0 to 19 would be equally likely.
+
+As it happens I've also got 20 independent draws from the same distribution.
+It's the prior.
+
+The histogram is lovely.
+
+## Response to Reviewer 1
+
+> The authors should make some use of the data.
+
+We thank the reviewer for this helpful suggestion.
+We now use the first observation.
+
+```{julia}
+revised(rng, y) = joint(rng, (first(y),))
+```
+
+I do actually owe you a definition of `joint`.
+
+The trick is to sample the sum $s=a+b$ and the difference $d=a-b$.
+They're independent under the prior and the readings only depend on the sum.
+We can carry on sampling the difference from its prior with a perfectly clear conscience.
+
+For the sum we have a normal prior with variance 2 and a sample mean with measurement variance $q=0.1^2/n$.
+A little completing of squares gives us
+
+```{julia}
+function posterior_total(y)
+    q = 0.1^2 / length(y)
+    m = 2 * mean(y) / (2 + q)
+    v = 2q / (2 + q)
+    return m, v
+end
+
+function joint(rng, y)
+    m, v = posterior_total(y)
+    s = m + sqrt(v) * randn(rng)
+    d = sqrt(2) * randn(rng)
+    return (a=(s + d) / 2, b=(s - d) / 2)
+end
+```
+
+If you give `joint` all the readings you've finished the exercise.
+Unfortunately we've got another two referees to get through.
+
+Given just the first reading, the pair I kept and the 19 returned by `revised` are again draws from precisely the same distribution.
+Even if you check the rank of the **sum**, both versions pass.
+
+I did briefly consider giving the sampler the second observation as well.
+It seemed a shame to do the work for the next paper now.
+
+## Reviewer 2
+
+> All of the data, please.
+
+Right.
+
+Both $a$ and $b$ have normal marginal posteriors with mean $m/2$ and variance $(2+v)/4$, where $m$ and $v$ are the posterior mean and variance of the sum.
+
+```{julia}
+function separate(rng, y)
+    m, v = posterior_total(y)
+    σ = sqrt(2 + v) / 2
+    return (a=m/2 + σ * randn(rng), b=m/2 + σ * randn(rng))
+end
+```
+
+You can pick any data set you like.
+I'll give you the right posterior for $a$.
+I'll even give you the right posterior for $b$.
+
+Would you mind terribly if I sent them in separate emails?
+
+```{julia}
+#| echo: false
+#| fig-alt: "The same two columns of draws plotted against one another. The tight descending line in the joint sample becomes a round cloud when the second column shifts by one row."
+using CairoMakie
+
+function referee_plot(y)
+    rng = Xoshiro(19)
+    pairs = [joint(rng, y) for _ in 1:1500]
+    a, b = getproperty.(pairs, :a), getproperty.(pairs, :b)
+    limit = ceil(maximum(abs, [a; b]))
+    fig = Figure(size=(660, 350), fontsize=21, backgroundcolor="#fffaf2")
+    for (col, title, values, colour) in (
+        (1, "Joint draws", b, "#006953"),
+        (2, "Same columns, re-paired", circshift(b, 1), "#863854"),
+    )
+        ax = Axis(fig[1, col]; title, xlabel="a (°C)", aspect=1,
+            titlesize=21, xticks=-2:2:2, yticks=-2:2:2,
+            backgroundcolor=:transparent, topspinevisible=false,
+            rightspinevisible=false)
+        col == 1 && (ax.ylabel = "b (°C)")
+        scatter!(ax, a, values; markersize=4, color=(colour, 0.6))
+        limits!(ax, -limit, limit, -limit, limit)
+    end
+    return fig
+end
+
+referee_plot(data.y)
+```
+
+On the left are 1,500 draws from `joint`.
+On the right I've moved the second column down by one row and put the last entry at the top.
+
+You could sit there comparing quantiles of $a$ and $b$ until the heat death of the universe.
+I've given you exactly the same numbers.
+
+Now add across the rows.
+
+```{julia}
+function report(draw, y)
+    rng = Xoshiro(23)
+    draws = [draw(rng, y) for i in 1:1000, j in 1:4]
+    s = [p.a + p.b for p in draws]
+    return (sd=round(std(s); digits=4), ess=round(Int, ess(s)),
+            rhat=round(rhat(s); digits=3))
+end
+
+println(report(separate, data.y))
+println(report(joint, data.y))
+```
+
+Those are four chains of 1,000 fresh draws each, first from `separate` and then from `joint`.
+Both estimates of $\widehat R$ round to 1.
+Both effective sample sizes are in the vicinity of 4,000.
+
+The readings pin down the sum to about a hundredth of a degree.
+We've managed to lose two orders of magnitude of precision in transit between the two emails.
+
+## Reviewer 3
+
+> Have the authors considered the joint posterior?
+
+We regret that the reviewer continues to expand the scope of the present work.
+
+* * *
+
+Let's go back to that `@track total = a + b` in the [Wren model](https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/).
+When we give Wren a pair of values and condition on the readings, we can get both the sum and the log likelihood from the same call to `simulate`.
+
+```{julia}
+function checks(model, p)
+    θ = VarNamedTuple(; a=p.a, b=p.b)
+    fit = simulate(model, θ)
+    total = tracked_quantities(fit)[@vn(total)]
+    return (p.a, p.b, total, loglikelihood(fit))
+end
+```
+
+Why the log likelihood?
+
+Well, I can still get a uniform rank for the sum by simply ignoring the data.
+I'd quite like to check something that involves the hundred observations I've gone to the considerable trouble of simulating.
+
+Up to a term that's the same for every pair, the log likelihood is
+
+$$
+-\frac{100}{2(0.1)^2}\big(\bar y-(a+b)\big)^2.
+$$
+
+Which of the twenty pairs puts the thermometer closest to what it actually read?
+
+```{julia}
+#| code-fold: true
+#| code-summary: "Compute the four ranks in each experiment"
+function sbc(draw; datasets=10_000, draws=19)
+    data_rng, rng = Xoshiro(42), Xoshiro(23)
+    model = measurements(100)
+    counts = zeros(Int, draws + 1, 4)
+    for _ in 1:datasets
+        truth = return_value(model, data_rng)
+        observed = model | (; y=truth.y)
+        target = checks(observed, truth)
+        ranks = (0, 0, 0, 0)
+        for _ in 1:draws
+            proposal = draw(rng, truth.y)
+            values = checks(observed, proposal)
+            ranks = ranks .+ (values .< target)
+        end
+        for j in eachindex(ranks)
+            counts[ranks[j] + 1, j] += 1
+        end
+    end
+    return counts
+end
+
+results = map(sbc, (original, revised, separate, joint));
+```
+
+I used the same 10,000 simulated experiments for all four samplers.
+The dashed line is at 500, the expected count for each rank.
+The vertical scale changes by column.
+
+```{julia}
+#| echo: false
+#| fig-alt: "All four samplers have roughly flat ranks for a and b. The sum has a strong central peak for the separate sampler. Log likelihood ranks cluster at the upper end for every sampler except the joint posterior."
+function rank_plot(results)
+    fig = Figure(size=(700, 500), fontsize=22, backgroundcolor="#fffaf2")
+    rows = ("Prior", "First only", "Separate", "Joint")
+    titles = ("a", "b", "a + b", "Log likelihood")
+    tops = (700, 700, 2000, 10000)
+    for (j, heading) in enumerate(titles)
+        Label(fig[1, j + 1], heading; font=:bold, fontsize=19, tellwidth=false)
+        Label(fig[2, j + 1], "0 – $(tops[j])"; fontsize=18, tellwidth=false)
+    end
+    for (i, counts) in enumerate(results)
+        Label(fig[i + 2, 1], rows[i]; halign=:right, fontsize=20, tellheight=false)
+        for j in 1:4
+            ax = Axis(fig[i + 2, j + 1]; backgroundcolor=:transparent,
+                xticks=[0, 19], xticklabelsize=18, xticksvisible=false,
+                xticklabelsvisible=(i == 4), xgridvisible=false,
+                ygridvisible=false, bottomspinecolor="#615d57")
+            hideydecorations!(ax)
+            hidespines!(ax, :l, :t, :r)
+            barplot!(ax, 0:19, counts[:, j]; gap=0.1, color="#006953")
+            hlines!(ax, [500]; color="#b53139", linewidth=2, linestyle=:dash)
+            limits!(ax, -0.5, 19.5, 0, tops[j])
+        end
+    end
+    Label(fig[7, 2:5], "Rank of the generating value"; fontsize=20, tellwidth=false)
+    rowgap!(fig.layout, 12)
+    colgap!(fig.layout, 20)
+    return fig
+end
+
+rank_plot(results)
+```
+
+Have a look at the bottom right corner first.
+With the correct sampler, the pair that generated the data should beat all 19 competitors about once in twenty.
+
+```{julia}
+for (label, counts) in zip(("Prior", "First only", "Separate", "Joint"), results)
+    println(rpad(label, 12), counts[end, 4], " out of 10,000")
+end
+```
+
+With the original submission it's rather like entering a pub quiz having written the questions.
+
+The sum catches the third sampler.
+The log likelihood catches all three.
+
+If you'd like to know what else you can get away with, [Modrák et al.](https://arxiv.org/abs/2211.02383) have written a rather good paper on the choice of test quantities for SBC.
+I'd start there before deciding what to check on your own model.
+
+## Competing interests
+
+I used to be a quant.
+
+One thing I saw depressingly often was a collection of ostensibly independent strategies which, on closer inspection, were all betting against the same catastrophic event.
+
+Here's a made-up example.
+Ten desks each stand to lose £100 million if their broker defaults tomorrow.
+On an ordinary day they make or lose up to a million each, quite independently of one another.
+
+Somebody sends me the following model, in millions of pounds.
+
+```{julia}
+@wren function book(n)
+    @iid ordinary ~ Uniform(-1, 1) size=n
+    @iid defaulted ~ Bernoulli(0.001) size=n
+    @track pnl = ordinary .- 100 .* defaulted
+end
+```
+
+The probability of all ten desks taking the hit tomorrow is
+
+$$
+(10^{-3})^{10}=10^{-30}.
+$$
+
+"Out of interest, who do you clear through?"
+
+I get the same answer ten times.
+
+```diff
+-    @iid defaulted ~ Bernoulli(0.001) size=n
++    defaulted ~ Bernoulli(0.001)
+```
+
+It's one in a thousand.
+
+Pick any one of the ten desks and its entire profit and loss distribution is identical in both models.
+You can have years of perfectly genuine out-of-sample results from a period in which the broker didn't go bust.
+Somebody still has to find out who the bloody broker is.
+
+In the thermometer example we lost the dependence and *overstated* the uncertainty in the sum.
+Here we've made a very bad afternoon all but disappear.
+
+There's a question I'd quite like answered before looking at another backtest.
+
+**What would have to happen for this trade to lose a lot of money?**
+
+If ten people give you the same answer, you may have one trade with a very generous staffing budget.
+
+* * *
+
+Dear Dr Cox,
+
+The reviewers are satisfied with the revised sampler.
+Please could you explain why the timings in the manuscript are identical across all three versions?
+
+* * *
+
+Dear Editor,
+
+We timed the first one.

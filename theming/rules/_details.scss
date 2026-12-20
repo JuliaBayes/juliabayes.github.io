@@ -1,0 +1,88 @@
+$details-border-color: mix($body-color, $accent-card-bg, 22%);
+$details-panel-bg: mix($body-color, $accent-card-bg, percentage($package-tint-strength));
+
+// A details block has the structure of a callout in greys, so that the
+// callout colours keep their meaning. Code folding and the listing filters
+// are details elements with their own styles.
+#quarto-content details:not(.code-fold, .listing-filter-dropdown) {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: $accent-card-bg;
+  border: $accent-border-width solid $details-border-color;
+  border-radius: $accent-button-border-radius;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+
+    // Long identifiers need to wrap before they push the caret off screen.
+    code {
+      white-space: pre-wrap;
+      background-color: transparent;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @include callout-icon("caret-down");
+      content: "";
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      background-color: currentColor;
+      transform: rotate(-90deg);
+      transition: transform 0.15s ease-in-out;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $details-border-color;
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    @media (forced-colors: active) {
+      &::after {
+        background-color: CanvasText;
+      }
+    }
+  }
+
+  &[open] > summary::after {
+    transform: none;
+  }
+
+  // Browsers without `::details-content` show the text on the card itself.
+  &[open]::details-content {
+    min-width: 0;
+    margin: 0.6rem 0 0.25rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 0.5rem;
+    background-color: $details-panel-bg;
+  }
+
+  > :nth-child(2) {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  div.sourceCode,
+  div.cell-output:has(> pre) {
+    margin-inline: 0;
+    border-radius: 0.5rem;
+  }
+
+  :is(p, li, dd, td, th) code {
+    background-color: transparent;
+  }
+}

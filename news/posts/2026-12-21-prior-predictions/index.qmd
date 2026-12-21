@@ -177,7 +177,7 @@ Hierarchical models are not the only models where visualising discrete quantitie
 
 Each time we use `pushforward_discrete` below, we could also have used `forestplot` to achieve a similar look, so feel free to try that instead!
 
-In case you want to pool chains instead of visualising them separately, simply pass `forestplot(chain, param; pool_chains=false)`.
+To pool the chains in the example below, use `FCM.forestplot(chain_seeds, @vn(lambda); pool_chains=true)`.
 
 The option to separately plot chains is—apart from the slight differences in the presentation of the uncertainty bands—the only aspect that puts `forestplot` closer to FlexiChains' remaining diagnostic tools, while the `pushforward_` functions are more oriented towards visualisation of prior and posterior distributions... although... as I am typing that out, I feel like it really is mostly taste.
 Pick your poison!
@@ -261,7 +261,7 @@ FCM.pushforward_discrete(chain_seeds, @vn(lambda); discrete_kwargs...)
 ```
 
 This plot shows the rate `lambda` at which we expect each of our ten birds to consume seeds when they visit the balcony.
-So far, there's not much to see; a priori, we believe that they all have the same consumption rate.
+So far, there's not much to see. A priori, we assign each bird the same distribution over consumption rates, while allowing their individual rates to differ.
 
 To be able to see the shrinkage, we first need to condition our model on some data and run inferece.
 So let's do that next.

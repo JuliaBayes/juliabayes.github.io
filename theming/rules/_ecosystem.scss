@@ -1,6 +1,7 @@
 // The tint matches the card's blue border.
 $ecosystem-package-tint: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
 
+.ecosystem-list[hidden],
 .ecosystem-card[hidden],
 .ecosystem-package[hidden] {
   display: none;

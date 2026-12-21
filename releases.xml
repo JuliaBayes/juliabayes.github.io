@@ -13,7 +13,37 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sun, 20 Dec 2026 01:51:54 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 18:06:41 GMT</lastBuildDate>
+  <item>
+    <title>Wren.jl v0.3.3</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.3.3</link>
+    <guid isPermaLink="false">github-release:490271946</guid>
+    <pubDate>Sun, 20 Dec 2026 18:06:41 GMT</pubDate>
+    <category>Wren.jl</category>
+    <description>&lt;p&gt;Diff since Wren-v0.3.2 Documentation updates only. Merged pull requests: Stochastic volatility model and gallery (#464) (@penelopeysm)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Wren Wren-v0.3.3&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/Wren-v0.3.2...Wren-v0.3.3&quot;&gt;Diff since Wren-v0.3.2&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Documentation updates only.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Stochastic volatility model and gallery (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7139355226&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/464&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/464/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/464&quot;&gt;#464&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>Wren.jl v0.3.2</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/Wren-v0.3.2</link>
+    <guid isPermaLink="false">github-release:490182606</guid>
+    <pubDate>Sun, 20 Dec 2026 16:13:39 GMT</pubDate>
+    <category>Wren.jl</category>
+    <description>&lt;p&gt;Diff since Wren-v0.3.1 Documentation updates only. Merged pull requests: Add MCMCProgress how-to guide (#367) (@simonsteiger)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Wren Wren-v0.3.2&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/Wren-v0.3.1...Wren-v0.3.2&quot;&gt;Diff since Wren-v0.3.1&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Documentation updates only.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Add MCMCProgress how-to guide (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6654215265&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/367&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/367/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/367&quot;&gt;#367&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>WrenCore v0.3.2</title>
     <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.3.2</link>

@@ -16,11 +16,13 @@ body.nav-fixed {
 
 // Quarto draws the colour-scheme toggle as a toggle switch, which does not say
 // what it switches. It shows the sun in the light theme and the moon in the
-// dark theme, as a font glyph so that it takes the navbar link colour.
-.navbar .quarto-color-scheme-toggle:not(.alternate) .bi::before,
+// dark theme, in the navbar link colour.
+.navbar .quarto-color-scheme-toggle:not(.alternate) .bi::before {
+  @include text-icon("sun-bold-duotone");
+}
+
 .navbar .quarto-color-scheme-toggle.alternate .bi::before {
-  background-image: none;
-  vertical-align: -0.125em;
+  @include text-icon("moon-bold-duotone");
 }
 
 // Quarto's toggle is 22px tall, under the 24px minimum target size.
@@ -28,12 +30,19 @@ body.nav-fixed {
   padding-block: 0.125rem;
 }
 
-.navbar .quarto-color-scheme-toggle:not(.alternate) .bi::before {
-  content: "\f5a2"; // bi-sun
-}
+// Quarto's script draws the loupe as an inline SVG. A mask over the SVG's box
+// takes the place of its path.
+.aa-SubmitIcon {
+  @include icon-mask("magnifying-glass-bold-duotone");
+  background-color: currentColor;
 
-.navbar .quarto-color-scheme-toggle.alternate .bi::before {
-  content: "\f497"; // bi-moon
+  path {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
 }
 
 // Quarto colours the tools apart from the links. The tools take the link
@@ -61,21 +70,31 @@ body.nav-fixed {
   }
 }
 
-// Thin lines separate the page links in the expanded navbar. The collapsed
-// menu stacks them, so it needs no lines.
-@include media-breakpoint-up(md) {
-  .navbar-collapse .navbar-nav.me-auto .nav-item {
-    display: flex;
-    align-items: center;
-  }
+.navbar-nav .nav-link {
+  font-weight: 600;
+}
 
-  .navbar-collapse .navbar-nav.me-auto .nav-item + .nav-item::before {
-    content: "";
-    width: 1px;
-    height: 1em;
-    background-color: var(--bs-navbar-color);
-    opacity: 0.4;
+// Between md and lg, the page links need Bootstrap's narrower gaps to share
+// the row with the search and the tools.
+@include media-breakpoint-up(lg) {
+  .navbar-expand-md .navbar-nav {
+    --bs-navbar-nav-link-padding-x: 0.625rem;
   }
+}
+
+// The open search looks like the search fields of the listing filters in
+// rules/_listings.scss. The colours are Sass values, because Quarto marks the
+// navbar as dark in both themes, which changes Bootstrap's colour variables.
+@mixin open-search-field {
+  color: $body-color;
+  background-color: $accent-card-bg;
+  border-color: $julia-blue;
+  box-shadow: $input-focus-box-shadow;
+}
+
+@mixin search-field-outline {
+  outline: 2px solid $julia-blue;
+  outline-offset: 2px;
 }
 
 // The search box shrinks to its loupe until it has focus. Quarto's overlay
@@ -104,19 +123,20 @@ body.nav-fixed {
     flex-direction: row-reverse;
     width: 100%;
     overflow: hidden;
-    border-color: transparent;
+    border: $accent-border-width solid transparent;
+    border-radius: $accent-button-border-radius;
     background-color: transparent;
     color: inherit;
+    font-size: $input-font-size;
     transition: border-color 0.2s ease-in-out;
   }
 
   .aa-Autocomplete:focus-within .aa-Form {
-    border-color: var(--bs-border-color);
+    @include open-search-field;
   }
 
   .aa-Autocomplete:has(.aa-Input:focus-visible) .aa-Form {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+    @include search-field-outline;
   }
 
   // The loupe lies over the right end of the input, and clicks pass through it.
@@ -131,7 +151,17 @@ body.nav-fixed {
   }
 
   .aa-Input {
+    height: calc(#{$input-line-height * 1em} + #{$input-padding-y * 2});
     padding-right: 2rem;
+
+    &::placeholder {
+      color: rgba($body-color, 0.75);
+      opacity: 1;
+    }
+  }
+
+  .aa-Autocomplete:focus-within .aa-Input {
+    padding-left: $input-padding-x;
   }
 
   .aa-SubmitButton,
@@ -140,6 +170,12 @@ body.nav-fixed {
   .aa-ClearButton {
     color: inherit;
     opacity: 1;
+  }
+
+  // The loupe takes the hover colour of the tools while it stands alone, as
+  // the closed box or as the button that opens the overlay.
+  :is(.aa-Autocomplete:not(:focus-within), .aa-DetachedSearchButton):hover .aa-SubmitIcon {
+    color: var(--bs-navbar-hover-color);
   }
 }
 
@@ -191,14 +227,15 @@ body.nav-fixed {
 .aa-DetachedFormContainer .aa-Form {
   min-height: 2.75rem;
   padding-inline: 0.5rem 0.25rem;
-  border: 2px solid $link-color;
-  border-radius: 0.75rem;
-  background-color: $body-bg;
+  border: $accent-border-width solid $julia-blue;
+  border-radius: $accent-button-border-radius;
+  background-color: $accent-card-bg;
   color: $body-color;
   font-size: 1.0625rem;
 
   &:focus-within {
-    box-shadow: none;
+    @include open-search-field;
+    @include search-field-outline;
   }
 
   // Quarto takes these colours from the light theme, so the dark theme shows
@@ -216,29 +253,78 @@ body.nav-fixed {
   color: $link-color;
 }
 
-// Quarto marks the selected result in Cosmo's blue, which appears nowhere else
-// on the site, and the matches in the dark theme in black. Tints of the link
-// green replace both.
-:is(.aa-DetachedOverlay, #quarto-search-results) .search-item :is(mark.search-match, .search-match.mark) {
-  color: $body-color;
-  background-color: mix($link-color, $body-bg, 25%);
+// The results look like the open dropdown of the listing filters. Quarto's
+// script adds the panel's offsetTop to its position, so a margin would count
+// twice, and `translate` clears the outline of the search box instead.
+#quarto-search-results .aa-Panel {
+  width: 400px;
+  padding: 0.5rem;
+  translate: 0 0.5rem;
+  background-color: $accent-card-bg;
+  border: $accent-border-width solid $julia-blue;
+  border-radius: $accent-button-border-radius;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
 }
 
-:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="true"] .search-item {
-  &,
-  &.search-result-more,
-  .search-result-section,
-  .search-result-text,
-  .search-result-title-container,
-  .search-result-text-container {
-    color: $body-color;
-    background-color: mix($link-color, $body-bg, 12%);
+.aa-DetachedContainer .aa-Panel {
+  padding: 0.5rem;
+}
+
+:is(.aa-DetachedOverlay, #quarto-search-results) {
+  .aa-List {
+    margin: 0;
   }
 
-  mark.search-match,
-  .search-match.mark {
-    color: $body-color;
-    background-color: mix($link-color, $body-bg, 30%);
+  .aa-SourceNoResults {
+    width: auto;
+  }
+
+  .aa-SourceHeader .search-result-header {
+    padding: 0.35rem 0.5rem;
+    color: rgba($body-color, 0.75);
+    background-color: transparent;
+  }
+
+  .aa-Item .search-item {
+    border: 0;
+    border-radius: 0.5rem;
+  }
+
+  .aa-Item .search-item .search-result-title {
+    font-weight: 600;
+  }
+
+  // The Phosphor icon is larger than its font size.
+  .aa-Item .search-item i.bi {
+    font-size: 1.1em;
+  }
+
+  // Quarto paints the parts of a result one by one. Only the whole result
+  // takes a background, so that its rounded corners show.
+  li.aa-Item[aria-selected] .search-item {
+    &,
+    &.search-result-more,
+    .search-result-section,
+    .search-result-text,
+    .search-result-title-container,
+    .search-result-text-container {
+      color: $body-color;
+      background-color: transparent;
+    }
+
+    // Quarto marks the matches in the dark theme in black.
+    mark.search-match,
+    .search-match.mark {
+      color: $body-color;
+      background-color: mix($link-color, $accent-card-bg, 30%);
+    }
+  }
+
+  li.aa-Item[aria-selected="true"] .search-item {
+    &,
+    &.search-result-more {
+      background-color: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+    }
   }
 }
 
@@ -361,7 +447,7 @@ body.nav-fixed {
   }
 
   .navbar-collapse .nav-link.active {
-    font-weight: 600;
+    font-weight: 700;
   }
 
   // In the menu, each tool shows its name next to its icon. Quarto's px-1

@@ -1,17 +1,10 @@
-// The icons are the bold style of Phosphor Icons 2.1.1, under the MIT License
-// (see theming/icons/LICENSE.txt). Like the fonts, they are served from this
-// site, and Quarto copies them next to the compiled stylesheet.
 $callout-styles: (
-  note: ($julia-blue, "info"),
-  tip: ($julia-green, "lightbulb"),
-  important: ($julia-red, "megaphone-simple"),
-  warning: ($okabe-ito-orange, "warning"),
-  caution: ($julia-purple, "warning-octagon"),
+  note: ($julia-blue, "info-bold-duotone"),
+  tip: ($julia-green, "lightbulb-bold-duotone"),
+  important: ($julia-red, "megaphone-simple-bold-duotone"),
+  warning: ($okabe-ito-orange, "warning-bold-duotone"),
+  caution: ($julia-purple, "warning-octagon-bold-duotone"),
 );
-
-@mixin callout-icon($file) {
-  mask: url("theming/icons/#{$file}-bold.svg") center / contain no-repeat;
-}
 
 // A callout has the structure of a landing card: the title sits on the card,
 // and the text in a tinted panel. Quarto's own callout rules chain up to five
@@ -75,7 +68,7 @@ $callout-styles: (
   }
 
   .callout-toggle::before {
-    @include callout-icon("caret-down");
+    @include icon-mask("caret-down-bold");
     width: 1rem;
     height: 1rem;
     background-color: currentColor;
@@ -157,7 +150,7 @@ $callout-styles: (
     --accent-panel-bg: #{mix($color, $accent-card-bg, percentage($package-tint-strength))};
 
     > :is(.callout-header, .callout-body) > .callout-icon-container > .callout-icon::before {
-      @include callout-icon(nth($style, 2));
+      @include icon-mask(nth($style, 2));
     }
   }
 }

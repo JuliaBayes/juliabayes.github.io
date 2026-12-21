@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Simon Steiger">
+<meta name="dcterms.date" content="2026-12-21">
+
+<title>Visualising prior and posterior predictions – JuliaBayes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-e06a49c4eb9677e350d1c6e06a7cdaf7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-933a35d891252fe57350c4ebaa81b042.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-e06a49c4eb9677e350d1c6e06a7cdaf7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="alternate" type="application/rss+xml" title="JuliaBayes package releases" href="../../../releases.xml">
+<link rel="alternate" type="application/rss+xml" title="JuliaBayes blog and news" href="../../../news/index.xml">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Visualising prior and posterior predictions – JuliaBayes">
+<meta property="og:description" content="JuliaBayes is a shared home for Bayesian software in Julia.">
+<meta property="og:image" content="https://juliabayes.org/news/posts/2026-12-21-prior-predictions/index_files/figure-html/cell-3-output-1.svg">
+<meta property="og:site_name" content="JuliaBayes">
+</head>
+
+<body class="nav-fixed news-post quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../favicon.svg" alt="JuliaBayes home" class="navbar-logo light-content">
+    <img src="../../../favicon.svg" alt="JuliaBayes home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">JuliaBayes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about/index.html"> 
+<span class="menu-text">About us</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ecosystem/index.html"> 
+<span class="menu-text">Ecosystem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../news/index.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../snippets/index.html"> 
+<span class="menu-text">Snippets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/JuliaBayes" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="webcal://juliabayes.org/events.ics" title="Community calendar" class="quarto-navigation-tool px-1" aria-label="Community calendar"><i class="bi bi-calendar3"></i></a>
+    <div class="dropdown">
+      <a href="" title="RSS feeds" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="RSS feeds"><i class="bi bi-rss"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../releases.xml">
+            Package releases
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../news/index.xml">
+            Blog and news
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../feeds.opml">
+            All feeds (OPML)
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#prior-prediction-as-data-simulation" id="toc-prior-prediction-as-data-simulation" class="nav-link active" data-scroll-target="#prior-prediction-as-data-simulation">Prior prediction as data simulation</a></li>
+  <li><a href="#prior-prediction-from-a-model" id="toc-prior-prediction-from-a-model" class="nav-link" data-scroll-target="#prior-prediction-from-a-model">Prior prediction from a model</a></li>
+  <li><a href="#discrete-quantities-in-a-hierarchical-model" id="toc-discrete-quantities-in-a-hierarchical-model" class="nav-link" data-scroll-target="#discrete-quantities-in-a-hierarchical-model">Discrete quantities in a hierarchical model</a></li>
+  <li><a href="#posterior-visualisation" id="toc-posterior-visualisation" class="nav-link" data-scroll-target="#posterior-visualisation">Posterior visualisation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<a class="skip-link visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Visualising prior and posterior predictions</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Workflow</div>
+    <div class="quarto-category">Wren</div>
+    <div class="quarto-category">FlexiChains</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Simon Steiger </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 21, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This blog post introduces ways to visualise prior and posterior predictions using FlexiChains.</p>
+<p>The plot types used here are based on Michael Betancourt’s <a href="https://github.com/betanalpha/mcmc_visualization_tools"><code>mcmc_visualization_tools</code></a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Visualising priors helps specifying them
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setting priors can appear difficult (in a minority of situations it actually <em>is</em> difficult), but the purpose of this post isn’t to tell you how to choose priors.</p>
+<p>Instead, the goal here is to teach you how to visualise your priors easily, with the hope that this will make prior specification feel more tangible and approachable.</p>
+</div>
+</div>
+<p>The first example builds on <a href="https://github.com/rmcelreath/stat_rethinking_2026/blob/main/homework/homework_A03.pdf">homework assignment A03</a> of Richard McElreath’s Statistical Rethinking video lectures.</p>
+<section id="prior-prediction-as-data-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="prior-prediction-as-data-simulation">Prior prediction as data simulation</h2>
+<p>Prior prediction is often introduced in the context of creating synthetic data sets, so we’ll begin our journey here as well.</p>
+<p>Indeed, the most vanilla way to simulate from a prior is to simply chain up several sampling statements.</p>
+<p>No matter the programming language you’re using, this requires you to choose a distribution for each model parameter, as well as picking parameters for the distributions themselves (such as their mean and variance, for example).</p>
+<p>By specifying our parameters as draws from a distribution, we encode uncertainty in our simulation; rerunning the steps again will lead to a different result.</p>
+<p>To simplify running this function several times, we can wrap all the sampling statements and our linear model into a function:</p>
+<div id="2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren</span>, <span class="bu">Wren.Dists</span>, <span class="bu">FlexiChains</span>, <span class="bu">CairoMakie</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">FlexiChains.Makie</span> as FCM</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">simulate_height</span>(age)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">=</span> <span class="fu">rand</span>(<span class="fu">Normal</span>(<span class="fl">60</span>, <span class="fl">5</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">=</span> <span class="fu">rand</span>(<span class="fu">Normal</span>(<span class="fl">5</span>, <span class="fl">1</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    age_adult <span class="op">=</span> <span class="fu">rand</span>(<span class="fu">Normal</span>(<span class="fl">20</span>, <span class="fl">1</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="fu">rand</span>(<span class="fu">Exponential</span>(<span class="fl">10</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> <span class="fu">zeros</span>(<span class="dt">Float64</span>, <span class="fu">length</span>(age))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    height <span class="op">=</span> <span class="fu">zeros</span>(<span class="dt">Float64</span>, <span class="fu">length</span>(age))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fu">eachindex</span>(height)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        effective_age <span class="op">=</span> age[i] <span class="op">&lt;=</span> age_adult ? age[i] <span class="op">:</span> age_adult</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        mu[i] <span class="op">=</span> alpha <span class="op">+</span> beta <span class="op">*</span> effective_age</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        height[i] <span class="op">=</span> <span class="fu">rand</span>(<span class="fu">Normal</span>(mu[i], sigma))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (; mu, height)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>simulate_height (generic function with 1 method)</code></pre>
+</div>
+</div>
+<p>As you can see, provided some age values, the function above simulates the body height of the respective imaginary people. It does so by combining an intercept <code>alpha</code> and a slope coefficient <code>beta</code> that’s multiplied with each person’s age—but only if they’re younger than the growth threshold <code>age_adult</code>! People above that threshold are all simulated to have the same height.</p>
+<p>Since the parameters of the simulation above are all drawn from distributions (fittingly called <em>random variables</em>), they will be different each time we execute the function, leading to a different parameter configuration and to different predicted <code>height</code>s for the same <code>age</code>.</p>
+<p>I personally like to think of each of these configurations as a potential “world” we could be living in; but for now we are quite unsure, these worlds may differ quite a bit.</p>
+<p>With a few lines of plotting code we can visualise the parameter configuration represented by our simulation function:</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> Makie.<span class="fu">wong_colors</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">80</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up a figure and an axis</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], xlabel<span class="op">=</span><span class="st">"age (years)"</span>, ylabel<span class="op">=</span><span class="st">"height (cm)"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate from the function 20x and draw a line for each result</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    mu, _ <span class="op">=</span> <span class="fu">simulate_height</span>(age)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines!</span>(age, mu, color<span class="op">=</span><span class="fu">first</span>(colors))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-3-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="prior-prediction-from-a-model" class="level2">
+<h2 class="anchored" data-anchor-id="prior-prediction-from-a-model">Prior prediction from a model</h2>
+<p>The above approach is a completely fine way to do a prior predictive simulation, but let’s be honest… wouldn’t it be much more natural if we could express this directly as prior draws from our model function?</p>
+<p>After all, we’d have to repeat almost the same code in the model once again, while also replacing the <code>=</code> at the <code>rand</code> calls with <code>~</code>.</p>
+<p>You’re not alone if you find duality between simulation and model annoying and unintuitive. So let’s instead simulate from the prior using our Wren model directly!</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">height_linear_plateau</span>(age, height)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">60</span>, <span class="fl">5</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">5</span>, <span class="fl">1</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    age_adult <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">20</span>, <span class="fl">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">~</span> <span class="fu">Exponential</span>(<span class="fl">10</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> mu <span class="op">=</span> <span class="fu">zeros</span>(<span class="dt">Float64</span>, <span class="fu">length</span>(age))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fu">eachindex</span>(height)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        effective_age <span class="op">=</span> age[i] <span class="op">&lt;=</span> age_adult ? age[i] <span class="op">:</span> age_adult</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        mu[i] <span class="op">=</span> alpha <span class="op">+</span> beta <span class="op">*</span> effective_age</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        height[i] <span class="op">~</span> <span class="fu">Normal</span>(mu[i], sigma)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>height_linear_plateau (generic function with 1 method)</code></pre>
+</div>
+</div>
+<p>By writing <code>@track mu</code> here, we tell Wren that we want it to record <code>mu</code> in the output. You can read more about tracked quantities <a href="https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/">here</a>.</p>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>height_model <span class="op">=</span> <span class="fu">height_linear_plateau</span>(age, <span class="fu">zeros</span>(<span class="fu">length</span>(age)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-bold">Model height_linear_plateau</span>
+├─ <span class="ansi-bold">arguments</span>
+│  ├─ <span class="ansi-red-fg">age</span> =&gt; 0:80
+│  └─ <span class="ansi-red-fg">height</span> =&gt; [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0  …  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+├─ <span class="ansi-bold">conditioned</span><span class="ansi-white-fg"> (none)</span>
+└─ <span class="ansi-bold">expressions</span>
+     alpha ~ Normal(60, 5)
+     beta ~ Normal(5, 1)
+     age_adult ~ Normal(20, 1)
+     sigma ~ Exponential(10)
+     @track(mu = zeros(Float64, length(age)))
+     for i = eachindex(height)
+         effective_age = if age[i] &lt;= age_adult
+                 age[i]
+             else
+                 age_adult
+             end
+         mu[i] = alpha + beta * effective_age
+         height[i] ~ Normal(mu[i], sigma)
+     end</pre>
+</div>
+</div>
+</div>
+<p>Once again, we will draw 20 times from the prior model specified above, and use the parameters from each draw to predict heights for ages 0 to 80, and finally draw those predictions as a line.</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up figure</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], xlabel<span class="op">=</span><span class="st">"age (years)"</span>, ylabel<span class="op">=</span><span class="st">"height (cm)"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Draw 20 times from the prior and plot a line for each draw</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    prior_draw <span class="op">=</span> <span class="fu">tracked_quantities</span>(height_model)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines!</span>(age, prior_draw[<span class="pp">@vn</span>(mu)], color<span class="op">=</span><span class="fu">first</span>(colors))</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-6-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>I like the above way of plotting prior predictions because I think it sits at a sweet spot between not hiding the entire prior predictive check behind a single opaque function call while not being too much to type out in a typical workflow.</p>
+<p>That being said, there is a second, more concise way to plot a prior prediction over a grid of age values, and it involves <code>pushforward_continuous</code> from FlexiChains. To use this plotting function, we first need a chain of prior draws, which we can via the <code>prior</code> function:</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>chain_height <span class="op">=</span> <span class="fu">prior</span>(height_model, <span class="fl">1000</span>, <span class="fl">4</span>; progress<span class="op">=</span><span class="cn">false</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>kwargs <span class="op">=</span> (; x_grid<span class="op">=</span>age, axis<span class="op">=</span>(; xlabel<span class="op">=</span><span class="st">"age (years)"</span>, ylabel<span class="op">=</span><span class="st">"height (cm)"</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>FCM.<span class="fu">pushforward_continuous</span>(chain_height, <span class="pp">@vn</span>(mu); kwargs<span class="op">...</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-7-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>There we go! That was smooth.</p>
+<p>Once you feel comfortable with the what’s happening behind the scenes, I believe that <code>pushforward_continuous</code> offers a very concise prior (and posterior, see below!) predictive workflow for, well, continuous quantities.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pushfor-… what?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The terminology “pushforward” is admittedly a bit technical, and while we’re not <em>huge</em> fans of the name, it’s also difficult to come up with a better name. To contextualise better, here’s the explanation we give in FlexiChains.jl:</p>
+<blockquote class="blockquote">
+<p>A pushforward distribution is obtained by mapping a function over a distribution: specifically, if some random variable <span class="math inline">\(\theta\)</span> has distribution <span class="math inline">\(p(\theta)\)</span>, then the pushforward of <span class="math inline">\(\theta\)</span> through a function <span class="math inline">\(f\)</span> is the distribution of <span class="math inline">\(Y = f(\theta)\)</span>.</p>
+<p>In Bayesian inference, we’re often interested in taking posterior draws <span class="math inline">\(\theta ~ p(\theta | \mathcal{D})\)</span> (as represented in a chain) and pushing this through some function f to obtain a new distribution. For example, <span class="math inline">\(f\)</span> may be the function which generates posterior predictive draws, in which case the pushforward distribution is the posterior predictive distribution.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>Each parameter draw <span class="math inline">\(\theta\)</span> yields a different draw of <span class="math inline">\(f\)</span>, so the spread of <span class="math inline">\(f\)</span> inherits posterior uncertainty. The pushforward plots in this section visualise that uncertainty as nested quantile bands, displayed as either a fitted curve (<code>pushforward_continuous</code>), per-group summaries (<code>pushforward_discrete</code>), or predictive histograms (<code>pushforward_hist</code>).</p>
+</blockquote>
+</div>
+</div>
+</div>
+<p>This technique works well if our quantity of interest is a continuous variable that we can map onto the x-axis. But what about discrete quantities?</p>
+</section>
+<section id="discrete-quantities-in-a-hierarchical-model" class="level2">
+<h2 class="anchored" data-anchor-id="discrete-quantities-in-a-hierarchical-model">Discrete quantities in a hierarchical model</h2>
+<p>Hierarchical models are not the only models where visualising discrete quantities is important, but they come with a fun phenomenon called <em>shrinkage</em> that we’ll easily be able to observe with <code>pushforward_discrete</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Another alternative: <code>forestplot</code>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Each time we use <code>pushforward_discrete</code> below, we could also have used <code>forestplot</code> to achieve a similar look, so feel free to try that instead!</p>
+<p>To pool the chains in the example below, use <code>FCM.forestplot(chain_seeds, @vn(lambda); pool_chains=true)</code>.</p>
+<p>The option to separately plot chains is—apart from the slight differences in the presentation of the uncertainty bands—the only aspect that puts <code>forestplot</code> closer to FlexiChains’ remaining diagnostic tools, while the <code>pushforward_</code> functions are more oriented towards visualisation of prior and posterior distributions… although… as I am typing that out, I feel like it really is mostly taste. Pick your poison!</p>
+</div>
+</div>
+</div>
+<p>Let’s move on to a new example, and quite a wintry one at that! I am writing this at a time when Stockholm is covered by 10cm of snow that fell over the past few days. This is very pretty for us humans, and it brightens up the short days here slightly, but for our small bird companions life becomes a lot more stressful! Good thing some of these humans seem to “forget” sunflower seeds on their balconies!</p>
+<p>Starting at 7am while it’s still completely dark outside, a number of Great and Blue Tits stop by my balcony and snack on some delicious seeds. I sometimes wonder how many individual birds are coming by, but I unfortunately can’t tell them apart…</p>
+<p>For the purpose of this example, let’s assume that I <em>could</em> tell them apart! Then, I might wonder how daring (or hungry) each of the birds is by measuring how many seeds they eat before they leave the balcony again. Some pick only one and fly away directly, but others linger for quite a while, eating seed after seed, seemlingly undisturbed by me.</p>
+<p>The crux for our model here is that I might have more observations of some birds than we have of others. Consequently, it will be more difficult to estimate how many seeds those birds eat who rarely visit the balcony at all, and much the opposite for those who stop by all the time.</p>
+<p>A hierarchical model allows us to optimally share information between individuals in such a case by, well, finding the “sweet spot” between estimating each individual separately (no pooling) and acting as if all measurements were from the same individual (full pooling). This compromise is also called partial pooling.</p>
+<p>Partial pooling will take into account information from the other birds when estimating the seed consumption of those birds who visited the balcony rarely. This will lead to the estimates of those rare visitors being <em>shrunk</em> towards the population mean.</p>
+<p>But enough talking now. Let’s finally look at a model!</p>
+<div id="14" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">bird_balcony</span>(id, seeds_eaten)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    n_id <span class="op">=</span> <span class="fu">maximum</span>(id)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    tau <span class="op">~</span> <span class="fu">Exponential</span>(<span class="fl">0.25</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@iid</span> z <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">1</span>) size<span class="op">=</span>n_id</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> lambda <span class="op">=</span> <span class="fu">exp</span>.(mu <span class="op">.+</span> tau <span class="op">.*</span> z)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@batch</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="fu">eachindex</span>(seeds_eaten)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        seeds_eaten[i] <span class="op">~</span> <span class="fu">Poisson</span>(lambda[id[i]])</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>bird_balcony (generic function with 1 method)</code></pre>
+</div>
+</div>
+<p>This model expresses the number of <code>seeds_eaten</code> as poisson-distributed, with a rate parameter <code>lambda</code> that varies from bird to bird. We’re effectively saying that we expect visits from the same bird to be more similar than visits from two different birds—with the key addition that in case a bird hasn’t visited the balcony much at all, we will “fill in the gaps” with what we’ve learned from the remaining birds about… “typical seed consumption patterns”.</p>
+<p>Let’s now draw some bird IDs from a categorical distribution:</p>
+<div id="16" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren.Dists</span>: Categorical</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span>: Xoshiro</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsBase</span>: countmap</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">OrderedCollections</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">Xoshiro</span>(<span class="fl">43</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>n_ids <span class="op">=</span> <span class="fl">10</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>p_id <span class="op">=</span> <span class="fu">rand</span>(rng, <span class="fu">Dirichlet</span>(<span class="fu">ones</span>(n_ids)))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>id <span class="op">=</span> <span class="fu">Int</span>.(<span class="fu">rand</span>(rng, <span class="fu">Categorical</span>(p_id), <span class="fl">100</span>))</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>n_by_id <span class="op">=</span> <span class="fu">sort</span>(<span class="fu">OrderedDict</span>(<span class="fu">countmap</span>(id)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>OrderedDict{Int64, Int64} with 10 entries:
+  1  =&gt; 2
+  2  =&gt; 29
+  3  =&gt; 4
+  4  =&gt; 3
+  5  =&gt; 8
+  6  =&gt; 7
+  7  =&gt; 24
+  8  =&gt; 7
+  9  =&gt; 7
+  10 =&gt; 9</code></pre>
+</div>
+</div>
+<p>As we can see, bird number 2 visited the balcony a lot more than bird number 1, who only came by 2 times.</p>
+<p>Let’s now check what our model’s prior would predict for the overall number of consumed seeds:</p>
+<div id="18" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>seeds_model <span class="op">=</span> <span class="fu">bird_balcony</span>(id, <span class="fu">zero</span>.(id))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>chain_seeds <span class="op">=</span> <span class="fu">prior</span>(seeds_model, <span class="fl">1000</span>, <span class="fl">4</span>; progress<span class="op">=</span><span class="cn">false</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>axis<span class="op">=</span>(; xlabel<span class="op">=</span><span class="st">"seeds eaten"</span>, limits<span class="op">=</span>((<span class="op">-</span><span class="fl">1</span>, <span class="fl">21</span>), <span class="cn">nothing</span>))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>FCM.<span class="fu">pushforward_hist</span>(chain_seeds, <span class="pp">@vn</span>(seeds_eaten); axis)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-10-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Looking at the overall distribution is indeed a very coarse check, but <em>much</em> better than not checking what one’s prior would predict at all! The check here didn’t reveal too much since the histogram gets confused by the really heavy tail of the prior predictive distribution, but either way the vast majority of predicted seed consumption rates aren’t implausibly high (or… negative), so we are satisfied and decide to continue with these priors.</p>
+<p>Next, let’s inspect what our prior encodes about each individual’s seed consumption rate <code>lambda</code>:</p>
+<div id="20" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>discrete_kwargs <span class="op">=</span> (; vertical<span class="op">=</span><span class="cn">false</span>, axis<span class="op">=</span>(; xlabel<span class="op">=</span><span class="st">"rate"</span>))</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>FCM.<span class="fu">pushforward_discrete</span>(chain_seeds, <span class="pp">@vn</span>(lambda); discrete_kwargs<span class="op">...</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-11-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This plot shows the rate <code>lambda</code> at which we expect each of our ten birds to consume seeds when they visit the balcony. So far, there’s not much to see. A priori, we assign each bird the same distribution over consumption rates, while allowing their individual rates to differ.</p>
+<p>To be able to see the shrinkage, we first need to condition our model on some data and run inferece. So let’s do that next.</p>
+</section>
+<section id="posterior-visualisation" class="level2">
+<h2 class="anchored" data-anchor-id="posterior-visualisation">Posterior visualisation</h2>
+<p>Unfortuntely I did not yet record real data for us to use here (I would first have to learn to tell the birds apart…), but some simulated data to condition our model on is easy to come by thanks to the <code>parameters</code> function! (which just calls <code>simulate</code> under the hood and gives us the parameters directly)</p>
+<div id="22" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">Enzyme</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DynamicHMC</span>: default_warmup_stages, DualAveraging</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate some data</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>seeds_eaten <span class="op">=</span> <span class="fu">parameters</span>(seeds_model, rng)[<span class="pp">@vn</span>(seeds_eaten)]</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Configure target acceptance rate and sample</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>warmup_stages <span class="op">=</span> <span class="fu">default_warmup_stages</span>(; stepsize_adaptation<span class="op">=</span><span class="fu">DualAveraging</span>(δ<span class="op">=</span><span class="fl">0.95</span>))</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>nuts_kwargs <span class="op">=</span> (; progress<span class="op">=</span><span class="cn">false</span>, warmup_stages)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>chain_seeds_post <span class="op">=</span> <span class="fu">nuts</span>(seeds_model <span class="op">|</span> (; seeds_eaten), <span class="fl">1000</span>, <span class="fl">4</span>; nuts_kwargs<span class="op">...</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Check that sampling went well</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>(; </span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    divergences<span class="op">=</span><span class="fu">sum</span>(chain_seeds_post[<span class="op">:</span>is_divergent]),</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    rhat_ok<span class="op">=</span><span class="fu">maximum</span>(<span class="fu">Array</span>(<span class="fu">rhat</span>(chain_seeds_post, warn<span class="op">=</span><span class="cn">false</span>))) <span class="op">&lt;=</span> <span class="fl">1.01</span>,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(divergences = 0, rhat_ok = true)</code></pre>
+</div>
+</div>
+<p>Not the most comprehensive diagnostics check, but reassuring enough for us to continue with our first posterior predictive check (some authors like <a href="https://betanalpha.github.io/writing/">Michael Betancourt</a> have also called this a posterior <em>retrodictive</em> check because it’s using the same data the model was conditioned on).</p>
+<div id="24" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> <span class="fu">simulate</span>(seeds_model, chain_seeds_post)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>FCM.<span class="fu">pushforward_hist</span>(pred, <span class="pp">@vn</span>(seeds_eaten); observed<span class="op">=</span>seeds_eaten)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-13-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The histogram as a visualisation technique is somewhat awkward here, but it gets the job done; it would be nicer if we had rootograms here (follow <a href="https://github.com/JuliaBayes/FlexiChains.jl/pull/374">this PR</a> for updates). Either way, the plot is more than enough for us to understand that the model seems to capture the overall consumption pattern well!</p>
+<p>Moving on to the individual consumption rates again, let’s now have a look at the discrete pushforward plot for our posterior:</p>
+<div id="26" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>FCM.<span class="fu">pushforward_discrete</span>(chain_seeds_post, <span class="pp">@vn</span>(lambda); discrete_kwargs<span class="op">...</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-14-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>I won’t blame you if you find that the shrinkage is still a bit hard to see, but I promise we’ll get there.</p>
+<p>For now, the different uncertainty intervals for each individual already tell us that the model learned more about some individuals than about others. However, we still cannot directly observe how much these estimates have been shrunk towards the mean.</p>
+<p>For that, we need to compare the results to a model that treats every individual separately:</p>
+<div id="28" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">no_pooling</span>(id, seeds_eaten)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    n_id <span class="op">=</span> <span class="fu">maximum</span>(id)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@iid</span> theta <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">0.5</span>) size<span class="op">=</span>n_id</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> lambda <span class="op">=</span> <span class="fu">exp</span>.(theta)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@batch</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="fu">eachindex</span>(seeds_eaten)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        seeds_eaten[i] <span class="op">~</span> <span class="fu">Poisson</span>(lambda[id[i]])</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>no_pooling (generic function with 1 method)</code></pre>
+</div>
+</div>
+<p>By conditioning this model on the same data we conditioned the hierarchical model on, we can compare how their estimates would differ:</p>
+<div id="30" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample from the no pooling model</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>no_pooling_model_cond <span class="op">=</span> <span class="fu">no_pooling</span>(id, seeds_eaten) <span class="op">|</span> (; seeds_eaten)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>chain_nopool_post <span class="op">=</span> <span class="fu">nuts</span>(no_pooling_model_cond, <span class="fl">1000</span>, <span class="fl">4</span>; progress<span class="op">=</span><span class="cn">false</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare some information for the plot</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>yticks <span class="op">=</span> (<span class="fl">1</span><span class="op">:</span><span class="fu">length</span>(n_by_id), [<span class="st">"ID</span><span class="sc">$</span>i<span class="st"> (</span><span class="sc">$</span>n<span class="st"> visits)"</span> for (i, n) <span class="kw">in</span> n_by_id])</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>plot_kwargs <span class="op">=</span> (; axis<span class="op">=</span>(; yticks, xlabel<span class="op">=</span><span class="st">"rate"</span>), label<span class="op">=</span><span class="st">"typical rate"</span>, </span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    linewidth<span class="op">=</span><span class="fl">2</span>, color<span class="op">=:</span>black)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate typical rate and plot it as a vertical line</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>mean_lambda <span class="op">=</span> <span class="fu">exp</span>(<span class="fu">mean</span>(chain_seeds_post, warn<span class="op">=</span><span class="cn">false</span>)[<span class="pp">@vn</span>(mu)])</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>fig, ax, plt <span class="op">=</span> <span class="fu">vlines</span>(mean_lambda; plot_kwargs<span class="op">...</span>)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Overlay the posteriors of each individual's rate for both models</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>chains <span class="op">=</span> [chain_nopool_post, chain_seeds_post]</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [<span class="st">"no pooling"</span>, <span class="st">"partial pooling"</span>]</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (chain, label, color) <span class="kw">in</span> <span class="fu">zip</span>(chains, labels, <span class="fu">reverse</span>(colors[<span class="fl">1</span><span class="op">:</span><span class="fl">2</span>]))</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>    FCM.<span class="fu">pushforward_discrete!</span>(chain, <span class="pp">@vn</span>(lambda); vertical<span class="op">=</span><span class="cn">false</span>, color, label)</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a><span class="fu">axislegend</span>(ax, merge<span class="op">=</span><span class="cn">true</span>)</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-16-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Aha! Now the shrinkage is clearly visible. Under the partial pooling model, the <code>lambda</code> estimates were pulled in towards the typical rate <code>mu</code> (black line). We’d generally expect to see more shrinkage for birds that visit less frequently.</p>
+<p>Since there is often <em>some</em> kind of nesting in data, hierarchical models are ubiquitous, very simple, and powerful tools. But that’s a topic for another tutorial which is <a href="https://github.com/JuliaBayes/Wren.jl/pull/414">coming soon</a>!</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  (() => {
+    // Quarto puts the before-body include after the header.
+    const skip = document.querySelector(".skip-link");
+    const main = document.getElementById("quarto-document-content");
+    if (skip && main) {
+      document.body.prepend(skip);
+      main.tabIndex = -1;
+    }
+
+    const header = document.getElementById("quarto-header");
+    const menu = header?.querySelector(".navbar-toggler");
+    if (menu) {
+      menu.removeAttribute("role");
+      const menuOpen = () => menu.getClientRects().length && menu.getAttribute("aria-expanded") === "true";
+      header.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !menuOpen()) return;
+        // Bootstrap also prevents Escape on a closed dropdown toggle.
+        if (event.defaultPrevented && !event.target.closest('.rss-feed-toggle[aria-expanded="false"]')) return;
+        event.preventDefault();
+        menu.click();
+        menu.focus();
+      });
+      header.addEventListener("focusout", (event) => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget) && menuOpen()) menu.click();
+      });
+    }
+
+    for (const toggle of document.querySelectorAll("a.quarto-color-scheme-toggle")) {
+      toggle.setAttribute("role", "button");
+      toggle.addEventListener("keydown", (event) => {
+        if (event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) toggle.click();
+      });
+    }
+
+    // The desktop loupe is decoration over the input. Enter in the input
+    // activates the selected result, so the loupe needs no separate Tab stop.
+    const search = document.getElementById("quarto-search");
+    if (search) {
+      const skipLoupe = () => {
+        const loupe = search.querySelector(".aa-SubmitButton");
+        if (loupe) loupe.tabIndex = -1;
+      };
+      new MutationObserver(skipLoupe).observe(search, { childList: true, subtree: true });
+      skipLoupe();
+    }
+
+    // Quarto's detached search is full-screen. Keep Tab in the search until
+    // it closes, then return focus to the search button or shortcut origin.
+    let overlay;
+    let opener = document.activeElement;
+    document.addEventListener("focusin", (event) => {
+      if (!event.target.closest(".aa-DetachedOverlay")) opener = event.target;
+    });
+    new MutationObserver(() => {
+      const next = document.querySelector(".aa-DetachedOverlay");
+      if (next === overlay) return;
+      if (next) {
+        next.setAttribute("role", "dialog");
+        next.setAttribute("aria-modal", "true");
+        next.setAttribute("aria-label", "Search");
+      } else if (overlay && document.activeElement === document.body) {
+        opener?.focus();
+      }
+      overlay = next;
+    }).observe(document.body, { childList: true });
+
+    document.addEventListener("keydown", (event) => {
+      if (!overlay?.isConnected || event.defaultPrevented) return;
+      if (event.key === "Escape") {
+        overlay.querySelector(".aa-DetachedCancelButton")?.click();
+        event.preventDefault();
+      } else if (event.key === "Tab") {
+        const controls = [...overlay.querySelectorAll("a[href], button, input, [tabindex]")]
+          .filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") &&
+            element.getClientRects().length && getComputedStyle(element).visibility === "visible");
+        const first = controls[0];
+        const last = controls.at(-1);
+        const active = document.activeElement;
+        if (!overlay.contains(active) || active === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
+      }
+    });
+  })();
+</script>
+<!-- Quarto swaps the theme stylesheets at once, but elements with a CSS
+     transition, such as the buttons, then fade to the new colours and lag
+     behind the page. Transitions stay off until the new stylesheet applies,
+     which can take a frame or more, so the script waits for the page
+     background to change. The frame limit ends the wait if it never does. -->
+<style>
+  .theme-switching * {
+    transition: none !important;
+  }
+</style>
+<script>
+  (() => {
+    const toggle = window.quartoToggleColorScheme;
+    const maxFrames = 30;
+    window.quartoToggleColorScheme = () => {
+      const root = document.documentElement;
+      const background = () => getComputedStyle(document.body).backgroundColor;
+      const before = background();
+      root.classList.add("theme-switching");
+      toggle();
+      let frames = 0;
+      const settle = () => {
+        if (background() === before && ++frames < maxFrames) {
+          requestAnimationFrame(settle);
+        } else {
+          requestAnimationFrame(() => root.classList.remove("theme-switching"));
+        }
+      };
+      requestAnimationFrame(settle);
+    };
+  })();
+</script>
+<!-- Quarto opens the search on the keyup of "/". Firefox opens its Quick Find
+     bar on the keydown, and the find bar then keeps the key. The page takes the
+     keydown first, so "/" opens the search box and no "/" lands in it. -->
+<script>
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target;
+    if (target.isContentEditable || target.closest("input, select, textarea")) {
+      return;
+    }
+    event.preventDefault();
+    window.quartoOpenSearch?.();
+  });
+</script>
+<!-- Quarto links the categories under a post title to the listing nearest the
+     post. Its search compares paths with and without a leading slash, so it
+     never matches, and the links fall back to the first listing: the home page,
+     which has no category filter. Send links to the right section instead. -->
+<script>
+  (() => {
+    const categories = document.querySelectorAll(
+      "header.quarto-title-block .quarto-categories",
+    );
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content;
+    if (categories.length === 0 || offset === undefined) {
+      return;
+    }
+    const section = document.body.classList.contains("snippet-page") ? "snippets" : "news";
+    const listing = new URL(`${offset}${section}/`, window.location).pathname;
+    // Quarto adds the links after it fetches listings.json.
+    const retarget = () => {
+      for (const link of document.querySelectorAll(
+        "header.quarto-title-block .quarto-category a",
+      )) {
+        link.setAttribute("href", listing + new URL(link.href).hash);
+      }
+    };
+    const observer = new MutationObserver(retarget);
+    for (const element of categories) {
+      observer.observe(element, { childList: true, subtree: true });
+    }
+  })();
+</script>
+<script>
+(() => {
+  const selector = ".accent-card, body.news-post #title-block-header";
+  const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+  if (!CSS.supports("color", "color-mix(in srgb, red, blue)") || !document.querySelector(selector)) return;
+  let card, frame = 0, point;
+  const clear = () => {
+    card?.removeAttribute("data-card-pointer");
+    card = null;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+  document.addEventListener("pointermove", (event) => {
+    if (!enabled.matches || event.pointerType === "touch") return;
+    const next = event.target.closest(selector);
+    if (next !== card) {
+      clear();
+      card = next;
+    }
+    if (!card) return;
+    point = event;
+    frame ||= requestAnimationFrame(() => {
+      frame = 0;
+      const { left, top } = card.getBoundingClientRect();
+      card.style.setProperty("--card-point", `${point.clientX - left}px ${point.clientY - top}px`);
+      card.toggleAttribute("data-card-pointer", true);
+    });
+  }, { passive: true });
+  document.addEventListener("pointerleave", clear);
+  document.addEventListener("scroll", clear, { capture: true, passive: true });
+  window.addEventListener("blur", clear);
+  enabled.addEventListener("change", clear);
+})();
+</script>
+<script>
+  (() => {
+    const root = document.querySelector(".quarto-navbar-tools .bi-rss")?.closest(".dropdown");
+    if (!root) return;
+    const toggle = root.querySelector(".dropdown-toggle");
+    const menu = root.querySelector(".dropdown-menu");
+    menu.id = "rss-feed-menu";
+    menu.classList.add("rss-feed-menu", "dropdown-menu-end");
+    toggle.classList.add("rss-feed-toggle");
+    // Without a download name, the browser shows the OPML file as text.
+    menu.querySelector('a[href$=".opml"]')?.setAttribute("download", "juliabayes-feeds.opml");
+    toggle.setAttribute("role", "button");
+    toggle.setAttribute("aria-controls", menu.id);
+    toggle.addEventListener("keydown", (event) => {
+      if (event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) toggle.click();
+    });
+  })();
+</script>
+<script>
+  (() => {
+    const changes = document.querySelectorAll("main pre.sourceCode.diff > code > span > :is(.st, .va)");
+    for (const change of changes) {
+      const prefix = change.firstChild;
+      const sign = change.classList.contains("va") ? "+" : "-";
+      if (prefix?.nodeType !== Node.TEXT_NODE || !prefix.data.startsWith(sign)) continue;
+
+      // Wrap the source character so copying still yields the original diff.
+      prefix.splitText(1);
+      const marker = document.createElement("span");
+      marker.className = "diff-marker";
+      prefix.before(marker);
+      marker.append(prefix);
+    }
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/juliabayes\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="../../../contact.html">Contact us</a> · © JuliaBayes contributors. Text and images: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/JuliaBayes/juliabayes.github.io/blob/main/LICENSE">MIT</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

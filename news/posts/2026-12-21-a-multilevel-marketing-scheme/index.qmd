@@ -1,0 +1,926 @@
+---
+title: "A Multilevel Marketing Scheme"
+description: "An introduction to hierarchical logistic regression with Wren and the nine circles of Hell."
+author: "Jessica Cox"
+date: 2026-12-21
+categories: [Wren, FlexiChains, Julia]
+fig-format: svg
+resources:
+  - Project.toml
+  - Manifest.toml
+---
+
+"Is this a pyramid scheme?"
+
+Mammon looks genuinely offended.
+
+"Jessica, in a pyramid scheme all the money goes to a handful of bastards at the top."
+
+He turns the organisational chart upside down.
+
+"Ours goes to one bastard at the bottom."
+
+* * *
+
+Hell has nine regional sales offices, one per circle.
+Each employs four demons who ring people up and offer them money in exchange for their immortal souls.
+
+It's the end of the month and I've been asked to adjudicate a dispute over a small brass plaque.
+
+| Employee (office) | Calls | Sales |
+|:--|--:|--:|
+| Beleth (Limbo) | 3 | 3 |
+| Asmodeus (Lust) | 10,000 | 7,000 |
+| Belial (Fraud) | 3 | 3 |
+
+All three offered €1,000 on every call.
+
+"Why are there two people with a 100% success rate?"
+
+"Well, one of them works in Fraud."
+
+"Have you checked the figures?"
+
+"Yes."
+
+"And?"
+
+"They're absolutely furious about it."
+
+Today we're going to fit a hierarchical logistic regression in [Wren](https://juliabayes.org/Wren.jl/).
+By the time we're done we'll be able to give different answers for Beleth and Belial, despite having exactly the same information about their individual sales records.
+
+If you'd like to have a go yourself, open **Problem and questions** and run the code in [The ledger](#the-ledger).
+Stop before **One sales pitch for all of Hell**.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+Each call goes to a different person. Each demon works in exactly one circle.
+For each demon and offer amount we have the number of calls $n$ and the number of sales $y$.
+Assume independent decisions conditional on the offer and the demon's and circle's effects.
+
+The three records above are fixed.
+The other 33 demons run balanced experiments at €250, €500, €1,000, €2,000 and €4,000.
+The code below generates the rest of the ledger.
+
+**Questions**
+
+1. Fit a logistic regression using the log offer. What does the intercept mean if you centre the predictor at €1,000?
+2. Allow the intercept to vary first by circle, then by demon within circle. How can two demons with three sales each from three calls get different estimates?
+3. Who has the highest posterior mean chance of a sale at €1,000 among the three candidates? How likely is Beleth to have a higher success probability than Asmodeus?
+4. In Greed, compare the observed difference in acceptance at €4,000 and €250 with replicated data. Does it help to let the slope vary by circle?
+5. At €2,000, predict a sale by Asmodeus, a new hire in Lust and a new hire in a tenth circle. What's the chance the last of these makes ten sales in ten calls?
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Complete pooling**
+
+Set $x=\log_2(\text{offer}/1000)/\sqrt{2}$.
+Use a binomial likelihood with $\operatorname{logit}(p)=a+bx$.
+Then $a$ is the log odds at €1,000.
+Averaging the inverse logit of $a$ over posterior draws gives about 65% for everyone.
+
+**2. Partial pooling**
+
+Give each circle a normally distributed intercept about a common mean.
+Give each demon a normally distributed intercept about their own circle's intercept.
+Estimate both standard deviations.
+The other three demons in Limbo have a different sales record from the other three in Fraud.
+Their data inform the two different distributions from which we estimate Beleth's and Belial's intercepts.
+
+**3. The comparison**
+
+With varying intercepts and slopes the posterior mean chances are about 36% for Beleth, 70% for Asmodeus and 73% for Belial.
+Belial wins under the stated criterion.
+Compare Beleth's and Asmodeus's probabilities **within each posterior draw** and average the indicator.
+Beleth comes out ahead in about 1% of draws.
+
+**4. The offer**
+
+For each posterior draw, simulate new sales counts with the same offers and call totals.
+Subtract Greed's low-offer acceptance rate from its high-offer rate.
+The observed difference is about 82 percentage points.
+The common-slope model predicts about 43 points on average. With a slope per circle it predicts about 77.
+
+**5. Prediction**
+
+Keep Asmodeus's fitted intercept.
+For a new hire in Lust, draw a new intercept around Lust's fitted centre.
+For a new circle, draw a new centre and slope before drawing the demon's intercept.
+The three mean probabilities are about 80%, 76% and 58%.
+
+For ten calls by the same new hire at the same price, raise the conditional probability to the tenth power **before** averaging.
+The result is about 5%.
+
+</details>
+
+## The ledger
+
+I used Julia 1.13.3.
+To follow along, save [Project.toml](Project.toml) and [Manifest.toml](Manifest.toml) in the same directory.
+Start Julia there with `julia --project=.` and run `using Pkg; Pkg.instantiate()`.
+The plotting code is folded. You can skip it.
+
+```{julia}
+#| output: false
+using Wren, Wren.Dists, FlexiChains
+using CairoMakie
+using Random: Xoshiro
+using Statistics: mean, quantile
+using DynamicHMC: default_warmup_stages, DualAveraging
+import ForwardDiff
+```
+
+We'll number the demons from 1 to 36.
+The first four work in Limbo, the next four in Lust and so on.
+If demon $j$ rings you, `home[j]` tells you which circle to complain to.
+
+```{julia}
+#| output: false
+circles = ["Limbo", "Lust", "Gluttony", "Greed", "Wrath",
+           "Heresy", "Violence", "Fraud", "Treachery"]
+home = repeat(1:9; inner=4)
+beleth, asmodeus, belial = 1, 5, 29
+offers = [250, 500, 1000, 2000, 4000]
+price(euros) = log2(euros / 1000) / sqrt(2)
+prob(t) = 1 / (1 + exp(-t))
+```
+
+Each of the other 33 demons has the same number of calls at each price.
+We randomly assign the offers to the mortals on that demon's list.
+For each price we only need the number of people who said yes and the number we asked.
+We can spare ourselves a spreadsheet with a row for every soul.
+
+I've made the whole thing up.
+I've put the three candidates' records straight into the ledger.
+For the others, I give each office a starting point and a response to money, then add a little individual flair.
+`BinomialLogit(n, η)` counts the sales in $n$ calls, each with success probability `prob(η)`.
+
+```{julia}
+function ledger(rng, home, offers, fixed)
+    levels = [-1.6, 0.6, -0.5, 0.2, -0.8, -0.1, -0.6, 1.3, 0.1]
+    slopes = [0.35, 0.6, 0.7, 1.8, 0.4, 0.8, 0.6, 0.7, 0.4]
+    rows = NamedTuple[]
+    for (d, c) in enumerate(home)
+        if haskey(fixed, d)
+            n, y = fixed[d]
+            push!(rows, (; d, euros=1000, n, y))
+            continue
+        end
+        a = levels[c] + 0.5 * randn(rng)
+        n = rand(rng, [8, 16, 32])
+        for euros in offers
+            η = a + slopes[c] * price(euros)
+            y = Int(rand(rng, BinomialLogit(n, η)))
+            push!(rows, (; d, euros, n, y))
+        end
+    end
+    return rows
+end
+
+fixed = Dict(beleth => (3, 3), asmodeus => (10_000, 7000), belial => (3, 3))
+rows = ledger(Xoshiro(42), home, offers, fixed)
+d = [r.d for r in rows]
+x = [price(r.euros) for r in rows]
+n = [r.n for r in rows]
+y = [r.y for r in rows]
+(length(rows), sum(n), sum(y))
+```
+
+So `d[i]` is the demon on row `i` and `home[d[i]]` is their circle.
+The row records `y[i]` sales from `n[i]` calls at the transformed offer `x[i]`.
+
+That's all the data you'll need.
+
+## One sales pitch for all of Hell
+
+"Does offering people more money help?"
+
+"Well, we did have a very good year in 2008."
+
+We'll start by giving everyone the same sales pitch.
+Let $p$ be the probability that a mortal accepts an offer.
+
+$$
+\log\frac{p}{1-p}=a+bx.
+$$
+
+The quantity on the left is the log odds.
+`prob` undoes that transformation.
+
+I chose `price` so that €1,000 gives $x=0$.
+Doubling the money adds one to the base-two logarithm.
+Dividing by $\sqrt{2}$ gives the five equally weighted log offers a standard deviation of one.
+
+At €1,000 the probability of a sale is therefore `prob(a)`.
+Double the money and we multiply the **odds** by $\exp(b/\sqrt{2})$.
+
+Each person makes a yes or no decision.
+Add up the yeses on a row and we've got a binomial random variable.
+Wren's `BinomialLogit` takes the log odds directly.
+
+```{julia}
+#| output: false
+@wren function pooled(x, n, y)
+    a ~ Normal(0, 1)
+    b ~ Normal(0, 1)
+    η = a .+ b .* x
+    @batch for i in eachindex(y)
+        y[i] ~ BinomialLogit(n[i], η[i])
+    end
+end
+```
+
+This is **complete pooling**.
+I haven't even told the model which demon made the call.
+
+We'll fit each model with four chains of NUTS, using 1,000 warmup iterations and retaining 1,000 draws per chain.
+`| (; y)` tells Wren which sales counts we observed.
+
+```{julia}
+function fit_sales(rng, model)
+    stages = default_warmup_stages(;
+        terminating_steps=150, stepsize_adaptation=DualAveraging(; δ=0.9))
+    chain = nuts(rng, model, 1000, 4; adtype=AutoForwardDiff(),
+                 warmup_stages=stages, progress=false)
+    pars = FlexiChains.subset_parameters(chain)
+    println((divergences=sum(chain[:is_divergent]),
+             depth_hits=sum(chain[:is_max_depth]),
+             max_rhat=round(maximum(values(rhat(pars))); digits=3),
+             min_ess=round(Int, minimum(values(ess(pars))))))
+    return chain
+end
+
+complete = fit_sales(Xoshiro(11), pooled(x, n, y) | (; y));
+```
+
+Each fit prints the number of divergences and tree depth hits, the largest $\widehat R$ and the smallest bulk effective sample size.
+I'd like the first two to be zero, $\widehat R$ close to one and enough effective draws for the comparisons we're making.
+
+We get a [FlexiChains](https://juliabayes.org/FlexiChains.jl/) chain back.
+`complete[@vn(a)]` gives us the draws of the intercept.
+Let's turn each draw into a probability and report the mean and the endpoints of a central 90% interval.
+We'll use that order throughout.
+`column` picks the same entry out of a vector at every draw.
+
+```{julia}
+function describe_draws(v)
+    lo, hi = quantile(vec(v), [0.05, 0.95])
+    return round.((mean(v), lo, hi); digits=3)
+end
+
+column(v, i) = getindex.(v, i)
+describe_draws(prob.(complete[@vn(a)]))
+```
+
+```{julia}
+#| label: pooled-curve
+#| code-fold: true
+#| code-summary: "Plot the pooled fit and the ledger"
+#| fig-alt: "A single increasing fitted curve with a shaded 90 percent interval. The observed share at €1,000 sits above the curve."
+function pooled_plot(chain, x, n, y)
+    grid = range(extrema(x)...; length=101)
+    rates = [prob.(chain[@vn(a)] .+ t .* chain[@vn(b)]) for t in grid]
+    qs = [quantile(vec(v), [0.05, 0.95]) for v in rates]
+    xs = sort(unique(x))
+    observed = [sum(y[x .== t]) / sum(n[x .== t]) for t in xs]
+    fig = Figure(size=(660, 375), fontsize=20, backgroundcolor="#fffaf2")
+    ax = Axis(fig[1, 1]; xlabel="Offer (€)", ylabel="Share accepting",
+        xticks=(xs, string.(offers)), yticks=0:0.2:1, backgroundcolor=:transparent,
+        topspinevisible=false, rightspinevisible=false)
+    band!(ax, grid, first.(qs), last.(qs); color=("#146b69", 0.23))
+    lines!(ax, grid, mean.(rates); color="#00655e", linewidth=3, label="Pooled fit")
+    scatter!(ax, xs, observed; color="#982449", marker=:diamond, markersize=18,
+        label="Ledger")
+    ylims!(ax, 0, 1)
+    axislegend(ax; position=:lt, framevisible=false, labelsize=18)
+    return fig
+end
+
+pooled_plot(complete, x, n, y)
+```
+
+The diamonds are the observed fractions at each price.
+The line is the posterior mean probability and the shaded region is a 90% credible interval for that probability.
+
+Did you spot the drop between €1,000 and €2,000?
+At €1,000 we're mostly looking at Asmodeus.
+At €2,000 he hasn't made a single call.
+
+Our model gives everyone on the payroll about a 65% chance at €1,000.
+
+"I could have told you Asmodeus was quite good at this."
+
+"How?"
+
+"He's made most of the bloody calls."
+
+## Regional management
+
+Give each circle $c$ its own intercept $A_c$.
+
+We could fit nine entirely separate regressions.
+Then the staff in Limbo would tell us precisely nothing about the prospects of anyone in Lust.
+
+Alternatively we can say that the nine intercepts come from a common distribution.
+Let's use a normal distribution with mean $\mu$ and standard deviation $\tau$.
+
+If $\tau$ is tiny, the offices have very similar intercepts.
+If it's large, they can be quite different.
+We'll let the data inform $\tau$.
+
+This is **partial pooling**.
+
+```{julia}
+@wren function branches(c, x, n, y)
+    μ ~ Normal(0, 1)
+    τ ~ Exponential(0.7)
+    a ~ MvNormalScale(fill(μ, maximum(c)), τ * I)
+    b ~ Normal(0, 1)
+    η = a[c] .+ b .* x
+    @batch for i in eachindex(y)
+        y[i] ~ BinomialLogit(n[i], η[i])
+    end
+end
+
+regional = fit_sales(Xoshiro(12), branches(home[d], x, n, y) | (; y));
+```
+
+`MvNormalScale` takes a scale factor.
+`τ * I` gives us independent normal draws with standard deviation $\tau$ conditional on $\mu$ and $\tau$.
+The exponential prior on $\tau$ has mean 0.7 on the log odds scale.
+
+We've still only got one slope.
+At €1,000 we can read off each office's probability from its intercept.
+
+```{julia}
+office_rates = [prob.(column(regional[@vn(a)], j)) for j in 1:9]
+for j in (1, 2, 8)
+    println(circles[j], "  ", describe_draws(office_rates[j]))
+end
+```
+
+```{julia}
+#| label: regional-rates
+#| code-fold: true
+#| code-summary: "Plot the nine offices"
+#| fig-alt: "Circle estimates at €1,000 with 90 percent intervals. Limbo is near 22 percent and Lust and Fraud are near 70 percent. A dashed line marks the pooled estimate."
+function office_plot(rates, labels, pooled_rate)
+    fig = Figure(size=(660, 418), fontsize=20, backgroundcolor="#fffaf2")
+    ax = Axis(fig[1, 1]; yticks=(1:9, labels), yreversed=true,
+        xlabel="Chance of acceptance at €1,000", xticks=0:0.2:1,
+        backgroundcolor=:transparent, topspinevisible=false,
+        rightspinevisible=false, ygridvisible=false)
+    vlines!(ax, [pooled_rate]; color="#952244", linestyle=:dash, linewidth=2)
+    for (j, v) in enumerate(rates)
+        lo, hi = quantile(vec(v), [0.05, 0.95])
+        lines!(ax, [lo, hi], [j, j]; color="#00655e", linewidth=3)
+        scatter!(ax, [mean(v)], [j]; color="#00655e", markersize=14)
+    end
+    xlims!(ax, 0, 1)
+    return fig
+end
+
+office_plot(office_rates, circles, mean(prob.(complete[@vn(a)])))
+```
+
+The dashed line is the estimate from our first model.
+The dots and bars are posterior means and 90% credible intervals.
+
+Mammon is particularly pleased with how precisely we've estimated the sales ability of his entire Lust office.
+
+One member of staff there has made ten thousand of the calls.
+
+## Middle management
+
+"How many independent observations have we got on Asmodeus?"
+
+"Ten thousand."
+
+"How many independent observations have we got on what it's like to hire an Asmodeus?"
+
+There's a short pause.
+
+"One."
+
+We need another level.
+
+Let $a_j$ be the intercept for demon $j$, who works in circle $c[j]$.
+Writing the second argument of each normal distribution as its standard deviation, our model is now
+
+$$
+\begin{aligned}
+A_c &\sim \mathcal N(\mu,\tau) \\
+a_j &\sim \mathcal N(A_{c[j]},\sigma) \\
+\operatorname{logit}(p_i)&=a_{d[i]}+b x_i.
+\end{aligned}
+$$
+
+The spread **between circles** is $\tau$.
+The spread **between demons in the same circle** is $\sigma$.
+Each call belongs to a demon and each demon belongs to one circle.
+That's the nesting.
+
+### A brief word about the shape of Hell
+
+"Before we go any further, could I see the organisational chart again?"
+
+When $\tau$ is very small, the nine office intercepts have to sit very close to $\mu$.
+When $\tau$ is large, they've got a great deal more room.
+A sampler trying to explore both regions can have a miserable time finding a suitable step size.
+
+This is the geometry behind [Neal's funnel](https://mc-stan.org/docs/stan-users-guide/efficiency-tuning.html#reparameterization).
+
+We can generate exactly the same office intercepts another way.
+Draw $z_c$ independently from a standard normal, then set
+
+$$
+A_c = \mu + \tau z_c.
+$$
+
+This is a **non-centred parameterisation**.
+Let's put it in a Wren submodel so we can use it again.
+
+```{julia}
+#| output: false
+@wren function by_circle(C)
+    μ ~ Normal(0, 1)
+    τ ~ Exponential(0.7)
+    @iid z ~ Normal(0, 1) size=C
+    @track value = μ .+ τ .* z
+    return (; μ, τ, value)
+end
+```
+
+Here's one office under the prior.
+Each point on the left has a corresponding point on the right, at exactly the same height.
+
+```{julia}
+#| label: office-funnel
+#| code-fold: true
+#| code-summary: "Draw the organisational chart"
+#| fig-alt: "Prior draws of the office offset narrow into a funnel at small values of the spread. Dividing by the spread makes the width roughly constant."
+function org_chart()
+    rng = Xoshiro(666)
+    draws = [return_value(by_circle(1), rng) for _ in 1:1800]
+    scales = [r.τ for r in draws]
+    differences = [only(r.value) - r.μ for r in draws]
+    fig = Figure(size=(680, 380), fontsize=20, backgroundcolor="#fffaf2")
+    ticks = ([0.01, 0.1, 1, 5], ["0.01", "0.1", "1", "5"])
+    for (i, title, label, vals, colour) in (
+        (1, "Centred", "Office offset", differences, "#952244"),
+        (2, "Non-centred", "Standardised offset", differences ./ scales, "#00655e"),
+    )
+        ax = Axis(fig[1, i]; title, xlabel=label, yscale=log10, yticks=ticks,
+            backgroundcolor=:transparent, topspinevisible=false, rightspinevisible=false)
+        i == 1 && (ax.ylabel = "Office spread (log scale)")
+        scatter!(ax, vals, scales; color=(colour, 0.45), markersize=4.5)
+    end
+    return fig
+end
+
+org_chart()
+```
+
+"Do you see the problem?"
+
+"Yes," says Mammon. "You've put the board of directors at the wrong end."
+
+The sampler on the right can move $z_c$ a perfectly ordinary distance even when $\tau$ is small.
+Either parameterisation can work better, depending on how much the observations tell us about each group.
+
+I'll use the non-centred version for the office effects and keep the individual demons centred.
+Asmodeus, for instance, has given us a very good idea of his own intercept.
+
+```{julia}
+#| output: false
+@wren function staff(home)
+    office = (base ~ by_circle(maximum(home)))
+    σ ~ Exponential(0.7)
+    a ~ MvNormalScale(office.value[home], σ * I)
+    return (; office, σ, a)
+end
+```
+
+`office = (base ~ by_circle(...))` runs the submodel under the name `base` and gives us its return value.
+`office.value[home]` looks up the right centre for every demon.
+Now we draw 36 intercepts about those nine centres.
+
+Let's put the sales figures back in.
+
+```{julia}
+#| output: false
+@wren function sales(home, d, x, n, y)
+    team = (roster ~ staff(home))
+    b ~ Normal(0, 1)
+    η = team.a[d] .+ b .* x
+    @batch for i in eachindex(y)
+        y[i] ~ BinomialLogit(n[i], η[i])
+    end
+end
+```
+
+```{julia}
+nested = fit_sales(Xoshiro(13), sales(home, d, x, n, y) | (; y));
+```
+
+We called the staffing submodel `roster`.
+So `@vn(roster.a)` gets us a vector of 36 intercepts at every draw.
+Let's take the three we're interested in.
+I'll also count the fraction of draws in which Beleth's chance of a sale beats Asmodeus's.
+
+```{julia}
+function at_1000(chain, id)
+    return prob.(column(chain[@vn(roster.a)], id))
+end
+
+for id in (beleth, asmodeus, belial)
+    println((demon=id, probability=describe_draws(at_1000(nested, id))))
+end
+mean(at_1000(nested, beleth) .> at_1000(nested, asmodeus))
+```
+
+```{julia}
+#| label: leaderboard
+#| code-fold: true
+#| code-summary: "Plot the candidates and their offices"
+#| fig-alt: "Beleth and Belial both sold three out of three. Their estimates are about 37 percent and 73 percent. Asmodeus remains near 70 percent with a narrow interval."
+function leaderboard(chain, ids, names)
+    fig = Figure(size=(670, 360), fontsize=20, backgroundcolor="#fffaf2")
+    ax = Axis(fig[1, 1]; yticks=(1:3, names), yreversed=true,
+        xlabel="Acceptance at €1,000", xticks=0:0.2:1, backgroundcolor=:transparent,
+        ygridvisible=false, topspinevisible=false, rightspinevisible=false)
+    for (i, id) in enumerate(ids)
+        calls, wins = fixed[id]
+        v = at_1000(chain, id)
+        lo, hi = quantile(vec(v), [0.05, 0.95])
+        centre = mean(prob.(column(chain[@vn(roster.base.value)], home[id])))
+        lines!(ax, [lo, hi], [i, i]; color="#00655e", linewidth=3)
+        scatter!(ax, [mean(v)], [i]; color="#00655e", markersize=14, label="Demon")
+        scatter!(ax, [centre], [i + 0.22]; color="#694486", marker=:utriangle,
+            markersize=16, label="Circle centre")
+        scatter!(ax, [wins / calls], [i - 0.22]; color="#952244", marker=:diamond,
+            markersize=17, label="Raw fraction")
+    end
+    limits!(ax, -0.02, 1.03, 3.5, 0.5)
+    Legend(fig[2, 1], ax; unique=true, orientation=:horizontal, framevisible=false,
+        labelsize=18)
+    return fig
+end
+
+leaderboard(nested, [beleth, asmodeus, belial],
+    ["Beleth (Limbo)", "Asmodeus (Lust)", "Belial (Fraud)"])
+```
+
+The diamonds are the raw fractions.
+The triangles show what we'd get for a demon sitting exactly at their circle's centre.
+The dots and bars are the individual posterior means and 90% intervals.
+
+Three out of three in Limbo gets Beleth an estimate around 37%.
+Three out of three in Fraud gets Belial about 73%.
+
+In both cases we've learnt something from the three sales.
+We've also learnt something from the other three demons in the office.
+Asmodeus could lose his entire department in a restructuring and we'd still have a fairly good idea of his conversion rate.
+
+What about the order form for the plaque?
+Comparing the two probabilities within each draw, Beleth beats Asmodeus about 1.4% of the time.
+
+HR has asked whether we kept the receipt for the plaque.
+
+### Who manages the managers?
+
+There's a nice bit of arithmetic here.
+
+Suppose for a moment that we knew the four demon intercepts in a circle, together with $\mu$, $\tau$ and $\sigma$.
+Call the average of the four intercepts $\bar a_c$.
+
+The average has variance $\sigma^2/4$ about the circle centre.
+Combining that normal likelihood with the normal prior for $A_c$ gives us a conditional mean of
+
+$$
+\begin{aligned}
+w\bar a_c+(1-w)\mu, \\
+w=\frac{\tau^2}{\tau^2+\sigma^2/4}.
+\end{aligned}
+$$
+
+We don't know those quantities, of course.
+We've just spent rather a lot of time getting draws of them.
+
+```{julia}
+τ = nested[@vn(roster.base.τ)]
+σ = nested[@vn(roster.σ)]
+weight = τ.^2 ./ (τ.^2 .+ σ.^2 ./ 4)
+describe_draws(weight)
+```
+
+On average the weight on the four demons' mean is about 88%, with the remainder on Hell's overall mean.
+That's the second bit of pooling.
+It happens on the log odds scale.
+
+Notice the four in the denominator.
+Ten thousand calls give us a very precise estimate for **one** of those four terms.
+They don't give us ten thousand employees.
+
+"That," says Mammon, "has also been our position throughout the pension dispute."
+
+## The trouble with Greed
+
+"How much more likely are people to say yes if we offer them more money?"
+
+"That depends."
+
+"On what?"
+
+"Whether you're in Greed."
+
+We've allowed the offices to differ at €1,000.
+We've been quite emphatic that doubling the offer multiplies the odds by the same amount everywhere.
+
+Before changing that, let's see how well our model reproduces something we can actually count.
+In Greed, what fraction accepted €4,000?
+Subtract the fraction who accepted €250.
+
+We'll ask Wren to run the whole experiment again for each posterior draw.
+We keep the same staff, prices and call totals.
+We give `simulate` the **unconditioned** model so it can generate fresh sales counts.
+The zeros just give `y` the right shape.
+
+```{julia}
+greed = home[d] .== 4
+low = greed .& (x .== minimum(x))
+high = greed .& (x .== maximum(x))
+
+function gap(counts)
+    return sum(counts[high]) / sum(n[high]) - sum(counts[low]) / sum(n[low])
+end
+
+replicas = simulate(sales(home, d, x, n, zero.(y)), nested; rng=Xoshiro(15))
+common_gaps = gap.(replicas[@vn(y)])
+(gap(y), describe_draws(common_gaps))
+```
+
+The observed gap is about 82 percentage points.
+Our model typically produces about 43, with a central 90% interval from roughly 33 to 54.
+
+This is a **posterior predictive check**.
+A common slope on the log odds scale can still give different gaps on the probability scale, so it's worth doing the simulation.
+In this case it's rather difficult to reproduce the figures sent over by Greed.
+
+"Is it possible they've overstated their performance?"
+
+"Certainly. Would you like the figures we sent to the tax office?"
+
+Let's give each circle a slope $b_c$ as well.
+We can use `by_circle` again with a different name, `price_effect`.
+That gives the slopes their own mean, spread and nine standard normal draws.
+
+```{julia}
+@wren function flexible(home, d, x, n, y)
+    team = (roster ~ staff(home))
+    rates = (price_effect ~ by_circle(maximum(home)))
+    η = team.a[d] .+ rates.value[home[d]] .* x
+    @batch for i in eachindex(y)
+        y[i] ~ BinomialLogit(n[i], η[i])
+    end
+end
+
+full = fit_sales(Xoshiro(14), flexible(home, d, x, n, y) | (; y));
+```
+
+Same check, same offers.
+
+```{julia}
+replicas2 = simulate(flexible(home, d, x, n, zero.(y)), full; rng=Xoshiro(16))
+varying_gaps = gap.(replicas2[@vn(y)])
+describe_draws(varying_gaps)
+```
+
+```{julia}
+#| label: greed-check
+#| code-fold: true
+#| code-summary: "Compare the simulated price gaps"
+#| fig-alt: "The observed gap of 82 percentage points sits far to the right of the common-slope predictions. The varying-slope model gives gaps near the observed one."
+function compare_gaps(common, varying, observed)
+    fig = Figure(size=(660, 420), fontsize=20, backgroundcolor="#fffaf2")
+    for (i, label, vals) in (
+        (1, "One slope for all of Hell", common),
+        (2, "A slope for each circle", varying),
+    )
+        ax = Axis(fig[i, 1]; title=label, titlesize=20, titlealign=:left,
+            xticks=0:0.2:1, backgroundcolor=:transparent, topspinevisible=false,
+            rightspinevisible=false)
+        hist!(ax, vec(vals); bins=-1:0.025:1, color="#00655e", strokewidth=0.5,
+            strokecolor="#fffaf2", normalization=:probability)
+        vlines!(ax, [observed]; color="#952244", linestyle=:dash, linewidth=3)
+        xlims!(ax, 0, 1)
+        if i == 1
+            hidexdecorations!(ax; grid=false)
+        else
+            ax.xlabel = "Difference in acceptance (€4,000 minus €250)"
+        end
+    end
+    Label(fig[1:2, 0], "Fraction of simulations"; rotation=π/2)
+    return fig
+end
+
+compare_gaps(common_gaps, varying_gaps, gap(y))
+```
+
+The dashed line is the gap in the ledger.
+The second model puts it well inside the range of gaps we routinely see in the simulations.
+
+We chose this check after looking at the sales figures.
+I'd quite like to try next month's figures before promising Mammon anything about next month.
+
+What does the slope actually mean?
+Doubling the offer adds `price(2000)` to $x$.
+Here's the multiplier on the odds in Limbo and Greed.
+
+```{julia}
+slopes = full[@vn(price_effect.value)]
+for j in (1, 4)
+    odds_ratio = exp.(column(slopes, j) .* price(2000))
+    println(circles[j], "  ", describe_draws(odds_ratio))
+end
+```
+
+Roughly one and a half in Limbo and nearly three in Greed.
+If you start with even odds, tripling them takes the probability from one half to three quarters.
+
+## Employee of the month
+
+Let's go back to the original question.
+The plaque goes to the candidate with the highest posterior mean chance of a sale on their next €1,000 call in their own office.
+
+```{julia}
+for id in (beleth, asmodeus, belial)
+    println((demon=id, probability=describe_draws(at_1000(full, id))))
+end
+mean(at_1000(full, beleth) .> at_1000(full, asmodeus))
+```
+
+Belial has the highest posterior mean chance of a sale, just ahead of Asmodeus.
+There's considerably more uncertainty about Belial.
+We're estimating the chance of a sale in each demon's own patch.
+We haven't established what would happen if we moved them.
+
+"Would you like us to engrave the plaque?"
+
+"Yes, please."
+
+"Belial?"
+
+"In pencil."
+
+## The induction programme
+
+Mammon has three more requests.
+What's the chance of a sale at €2,000 if the call goes to
+
+1. Asmodeus,
+2. a new hire in Lust, or
+3. a new hire in the tenth circle?
+
+"Hang on. There are only nine circles of Hell."
+
+"We've secured planning permission."
+
+"For whom?"
+
+"Management consultants."
+
+* * *
+
+For Asmodeus we've got draws of his intercept and Lust's slope.
+
+For the new hire in Lust we keep the office centre and slope.
+We draw a new demon about that centre.
+
+For the tenth circle we need to draw a new centre **and** a new slope from the populations we've fitted to the nine existing circles.
+Only then can we hire anyone.
+
+We are making a fairly substantial assumption here.
+We think the tenth circle is exchangeable with the first nine.
+Knowing that it's for management consultants may already have prejudiced you against this assumption.
+
+Here's a particularly nice bit of Wren.
+We can write a new model with the same `roster` and `price_effect` submodels.
+`simulate` looks up the parameters it already has in our posterior chain.
+It draws the new variables from the distributions we specify, conditional on those fitted values.
+
+While we're here, let's give each of them ten calls.
+
+```{julia}
+@wren function induction(home, id, x)
+    team = (roster ~ staff(home))
+    rates = (price_effect ~ by_circle(maximum(home)))
+    c = home[id]
+
+    hire ~ Normal(team.office.value[c], team.σ)
+
+    new_base ~ Normal(team.office.μ, team.office.τ)
+    new_slope ~ Normal(rates.μ, rates.τ)
+    pioneer ~ Normal(new_base, team.σ)
+
+    @track p = prob.([team.a[id] + rates.value[c] * x,
+                      hire + rates.value[c] * x,
+                      pioneer + new_slope * x])
+
+    veteran_sales ~ Binomial(10, p[1])
+    hire_sales ~ Binomial(10, p[2])
+    pioneer_sales ~ Binomial(10, p[3])
+end
+
+future = simulate(induction(home, asmodeus, price(2000)), full; rng=Xoshiro(17))
+for j in 1:3
+    println(describe_draws(column(future[@vn(p)], j)))
+end
+```
+
+In order, I get about 80%, 76% and 58% for a single call.
+The intervals describe uncertainty about the **probabilities**.
+To get an interval for the number of sales we also have to let the people on the other end of the phone make up their minds.
+
+```{julia}
+for key in (@vn(veteran_sales), @vn(hire_sales), @vn(pioneer_sales))
+    println(describe_draws(future[key]))
+end
+```
+
+```{julia}
+#| label: new-hire
+#| code-fold: true
+#| code-summary: "Plot the three forecasts"
+#| fig-alt: "The forecast for Asmodeus has the narrowest probability distribution. The new hire in the new circle has the widest. The sales totals vary even for Asmodeus."
+function forecast_plot(chain)
+    fig = Figure(size=(680, 445), fontsize=20, backgroundcolor="#fffaf2")
+    names = ("Asmodeus", "New hire in Lust", "New hire in Circle 10")
+    keys = (@vn(veteran_sales), @vn(hire_sales), @vn(pioneer_sales))
+    for j in 1:3
+        Label(fig[j+1, 0], names[j]; tellheight=false, halign=:right, fontsize=18)
+        for k in 1:2
+            ax = Axis(fig[j+1, k]; backgroundcolor=:transparent,
+                topspinevisible=false, rightspinevisible=false, leftspinevisible=false,
+                xticklabelsvisible=j == 3, xticksvisible=j == 3, ygridvisible=false)
+            hideydecorations!(ax)
+            if k == 1
+                hist!(ax, vec(column(chain[@vn(p)], j)); bins=0:0.025:1, color="#00655e")
+                ax.xticks = [0, 0.5, 1]
+                xlims!(ax, 0, 1)
+            else
+                totals = chain[keys[j]]
+                barplot!(ax, 0:10, [count(==(i), totals) for i in 0:10]; color="#694486")
+                ax.xticks = 0:2:10
+                xlims!(ax, -0.5, 10.5)
+            end
+        end
+    end
+    Label(fig[1, 1], "Acceptance probability"; fontsize=19, tellwidth=false)
+    Label(fig[1, 2], "Sales in ten calls"; fontsize=19, tellwidth=false)
+    return fig
+end
+
+forecast_plot(future)
+```
+
+The left column shows draws of the probability of a sale.
+The right shows the corresponding numbers of sales in ten calls.
+Each histogram has its own vertical scale.
+
+"What's the chance the chap in the new office gets ten out of ten?"
+
+Mammon has already raised 0.58 to the tenth power.
+
+There's a small administrative detail.
+
+**Are we hiring the same demon for all ten calls?**
+
+```{julia}
+p = column(future[@vn(p)], 3)
+(same_demon=mean(p.^10), plug_in=mean(p)^10)
+```
+
+Given the new office and the new employee, all ten calls share the same $p$.
+The probability of ten sales is $p^{10}$.
+We average that over the draws and get about **5%**.
+Raising the average probability to the tenth power gives about **0.4%**.
+
+If we've happened upon a particularly persuasive demon, we've got the benefit of their services for the entire afternoon.
+
+"I see," says Mammon. "And how do we find out whether we've hired one of those?"
+
+"Well, you could ring them up and offer them the job."
+
+"We did."
+
+"And?"
+
+"They sold it to us."

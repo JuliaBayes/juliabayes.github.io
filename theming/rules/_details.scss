@@ -1,5 +1,5 @@
 $details-border-color: mix($body-color, $accent-card-bg, 22%);
-$details-panel-bg: mix($body-color, $accent-card-bg, percentage($package-tint-strength));
+$details-panel-bg: mix($body-color, $accent-card-bg, $details-tint-strength);
 
 // A details block has the structure of a callout in greys, so that the
 // callout colours keep their meaning. Code folding and the listing filters
@@ -11,19 +11,27 @@ $details-panel-bg: mix($body-color, $accent-card-bg, percentage($package-tint-st
   border: $accent-border-width solid $details-border-color;
   border-radius: $accent-button-border-radius;
 
+  // The usual link green falls below 4.5:1 on the tinted panel.
+  --bs-link-color-rgb: #{to-rgb($code-color)};
+  --bs-link-hover-color-rgb: var(--bs-link-color-rgb);
+
+  // The caret is positioned absolutely: as a flex container, the summary
+  // would make every text run and code element a separate flex item.
   > summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    display: block;
+    position: relative;
+    padding-right: 1.5rem;
+    color: var(--bs-body-color);
     font-weight: 700;
     list-style: none;
     cursor: pointer;
     overflow-wrap: anywhere;
 
     // Long identifiers need to wrap before they push the caret off screen.
+    // Bootstrap sets `word-wrap` on code, which overrides the inherited value.
     code {
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
       background-color: transparent;
     }
 
@@ -34,7 +42,9 @@ $details-panel-bg: mix($body-color, $accent-card-bg, percentage($package-tint-st
     &::after {
       @include callout-icon("caret-down");
       content: "";
-      flex: none;
+      position: absolute;
+      top: calc(50% - 0.5rem);
+      right: 0;
       width: 1rem;
       height: 1rem;
       background-color: currentColor;
@@ -43,7 +53,7 @@ $details-panel-bg: mix($body-color, $accent-card-bg, percentage($package-tint-st
     }
 
     &:focus-visible {
-      outline: 2px solid $details-border-color;
+      outline: 2px solid currentColor;
       outline-offset: 2px;
       border-radius: 0.25rem;
     }

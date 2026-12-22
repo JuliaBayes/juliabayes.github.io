@@ -2,42 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://juliabayes.org/snippets/entries/wren_new_individuals/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.904Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/snippets/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.904Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/news/posts/2026-11-20-community-meeting-1/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.901Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/ecosystem/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.900Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.900Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/contact.html</loc>
-    <lastmod>2026-12-22T16:00:55.900Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/about/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.899Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/news/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.901Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliabayes.org/news/posts/2026-12-01-announcing-wren/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.901Z</lastmod>
+    <lastmod>2026-12-22T16:35:44.575Z</lastmod>
   </url>
   <url>
     <loc>https://juliabayes.org/snippets/entries/2026-12-19-one-coin-or-many/index.html</loc>
-    <lastmod>2026-12-22T16:00:55.904Z</lastmod>
+    <lastmod>2026-12-22T16:35:44.575Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/news/posts/2026-12-01-announcing-wren/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.571Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/news/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/about/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.569Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/contact.html</loc>
+    <lastmod>2026-12-22T16:35:44.569Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/ecosystem/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/news/posts/2026-11-20-community-meeting-1/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.571Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/snippets/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.575Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliabayes.org/snippets/entries/2026-12-22-deck/index.html</loc>
+    <lastmod>2026-12-22T16:35:44.575Z</lastmod>
   </url>
 </urlset>

@@ -7,6 +7,8 @@ $link-color: darken($julia-green, 6%);
 // Inline code sits on a grey background, where the link green is 4.4:1.
 $code-color: darken($julia-green, 8%);
 
+$navbar-active-pill-bg: rgba($julia-green, 0.13);
+
 $accent-card-bg: #fff;
 $tint-strength: 0.05;
 $package-tint-strength: 0.09;

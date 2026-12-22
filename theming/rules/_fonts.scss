@@ -36,6 +36,20 @@ $plex-splits: (
   }
 }
 
+// Only the navbar links use Medium, and their text is all Latin1.
+@each $split, $range in $plex-splits {
+  @if $split == "Latin1" {
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+      src: url("theming/fonts/IBMPlexSans-Medium-#{$split}.woff2") format("woff2");
+      unicode-range: unquote($range);
+    }
+  }
+}
+
 .navbar-title {
   font-family: $headings-font-family;
   font-weight: 700;

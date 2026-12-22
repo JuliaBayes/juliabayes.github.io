@@ -100,6 +100,8 @@ format:
       - theming/category-links.html
       - theming/hover.html
       - theming/feed-menu.html
+      - theming/navbar-section.html
+      - theming/toc-labels.html
       - theming/diff-markers.html
 
 # Render Julia code locally and commit the results in _freeze/, so that CI

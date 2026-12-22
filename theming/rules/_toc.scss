@@ -1,0 +1,78 @@
+$margin-list-hover-bg: mix($julia-blue, $accent-card-bg, percentage($tint-strength));
+$margin-list-current-bg: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+
+// The lists in the right margin have no card, so that they stay quieter than
+// the content. Only the current row is tinted.
+@mixin margin-list-heading {
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@mixin margin-list-row($current) {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  // Quarto marks its link colours in the table of contents as !important.
+  color: var(--bs-secondary-color) !important;
+  background-color: transparent;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+
+  &:hover {
+    color: var(--bs-body-color) !important;
+    background-color: $margin-list-hover-bg;
+  }
+
+  &#{$current} {
+    color: var(--bs-body-color) !important;
+    font-weight: 600;
+    background-color: $margin-list-current-bg;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $julia-blue;
+    outline-offset: -2px;
+  }
+}
+
+// The id outranks Quarto's own rules.
+.sidebar nav#TOC {
+  padding-left: 0;
+
+  > h2 {
+    @include margin-list-heading;
+  }
+
+  > ul {
+    margin-left: 0;
+  }
+
+  ul ul {
+    margin-left: 0.75rem;
+  }
+
+  ul a {
+    @include margin-list-row(".active");
+  }
+
+  // theming/toc-labels.html adds the two labels.
+  ul a:has(> .toc-label) {
+    display: grid;
+  }
+
+  .toc-label,
+  .toc-label-reserve {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .toc-label-reserve {
+    font-weight: 600;
+    visibility: hidden;
+  }
+}

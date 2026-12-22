@@ -1,7 +1,7 @@
 ---
 title: "I wouldn't bet on it"
 author: "Jessica Cox"
-date: 2026-12-19
+date: 2026-12-22
 description: "The last card is twice as likely to be black as red. How much do you bet?"
 categories: [Wren]
 ---

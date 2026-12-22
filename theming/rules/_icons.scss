@@ -1,0 +1,46 @@
+// The icons come from Phosphor Icons 2.1.1, under the MIT License (see
+// theming/icons/LICENSE.txt). Like the fonts, they are served from this site,
+// and Quarto copies them next to the compiled stylesheet.
+//
+// The `-bold` files are Phosphor's own. The `-bold-duotone` files put the bold
+// outline on the tint of the duotone style. The tint only fills areas that the
+// outline encloses, so the GitHub logo has it in the head but not in the body,
+// and icons without such an area stay bold.
+@mixin icon-mask($file) {
+  mask: url("theming/icons/#{$file}.svg") center / contain no-repeat;
+}
+
+// Phosphor leaves a margin inside the view box that Bootstrap Icons do not
+// have. The larger box makes up for it, and the offset keeps the icon centred
+// on the text.
+@mixin text-icon($file) {
+  @include icon-mask($file);
+  content: "";
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.225em;
+  background-color: currentColor;
+  background-image: none;
+
+  // Forced colours would otherwise paint the mask in the page background.
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+}
+
+// Quarto and the pages name their icons by Bootstrap Icons classes.
+$bootstrap-icon-files: (
+  "calendar3": "calendar-dots-bold-duotone",
+  "camera-video": "video-camera-bold-duotone",
+  "clock": "clock-bold-duotone",
+  "file-richtext": "file-text-bold-duotone",
+  "github": "github-logo-bold-duotone",
+  "rss": "rss-bold",
+  "slack": "slack-logo-bold-duotone",
+);
+
+@each $name, $file in $bootstrap-icon-files {
+  .bi-#{$name}::before {
+    @include text-icon($file);
+  }
+}

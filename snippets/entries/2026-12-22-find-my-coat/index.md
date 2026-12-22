@@ -75,12 +75,83 @@ At $+20$ it's just 1.22 to one in favour of the Anchor.
 As $x$ grows, $B(x)$ tends to one.
 I'm back to **83.3%** for the Crown, as if I'd ignored the second fix.
 
+<details>
+<summary>Where did those probabilities come from?</summary>
+
+A fix at $x$ is out by $x-1$ at the Anchor and $x+1$ at the Crown.
+If the errors have density $f$, the Bayes factor for the Anchor is
+
+$$
+B_f(x)=\frac{f(x-1)}{f(x+1)}.
+$$
+
+I started at evens. The fixes are independent given the pub, so the odds for the Anchor are
+
+$$
+O(x)=B_f(-1)\,B_f(x).
+$$
+
+That's `exp(anchor - crown)` in the code.
+At $O(x)$ to one, the Crown gets $1/(1+O(x))$.
+
+**Normal errors.** The normalising constants cancel, so the Bayes factor is
+
+$$
+\frac{e^{-(x-1)^2/2}}{e^{-(x+1)^2/2}}=e^{2x}.
+$$
+
+The first fix contributes $e^{-2}$, so $O(x)=e^{2(x-1)}$.
+My correction takes the probability of the Crown from $1/(1+e^2)$ to $1/(1+e^{38})$.
+
+**Cauchy errors.** Substituting $f(t)=1/[\pi(1+t^2)]$ gives the $B(x)$ above.
+Since $B(-1)=1/5$, the odds for the Anchor are $B(x)$ to five.
+The Crown gets $5/(5+B(x))$.
+
+At $x=2$ the Bayes factor is five, so it's a dead heat.
+At $x=20$ it's $442/362$, giving the Crown $905/1126$, or **80.4%**.
+
+Both quadratics have leading term $x^2$, so $B(x)$ tends to one.
+That leaves me with $5/6$ for the Crown.
+
+</details>
+
 **Which second fix makes the strongest case for the Anchor?**
 
 $x=\sqrt{2}$, about **41 metres past its front door**.
-I'll leave the differentiation to you.
 
 Even then I'm only **53.8%** sure it's in the Anchor.
+
+<details>
+<summary>Why 41 metres?</summary>
+
+The first fix is fixed, as it were.
+We just need to maximise $B(x)$.
+
+Call the denominator $d=1+(x-1)^2$.
+The numerator is just $d+4x$, so $B(x)=1+4x/d$.
+By the quotient rule,
+
+$$
+\begin{aligned}
+B'(x)&=\frac{4d-4xd'}{d^2}\\
+     &=\frac{4(2-x^2)}{d^2}.
+\end{aligned}
+$$
+
+Anything west of the midpoint favours the Crown.
+East of it, the derivative changes from positive to negative at $x=\sqrt{2}$.
+
+That's $100\sqrt{2}$ metres from the midpoint.
+The Anchor's already 100 metres along the road, so I've overshot it by $100(\sqrt{2}-1)$ metres.
+
+At its best, the second fix gives the Anchor a Bayes factor of $B(\sqrt{2})=3+2\sqrt{2}$.
+The first still favours the Crown five to one, so the Anchor gets
+
+$$
+\frac{3+2\sqrt{2}}{8+2\sqrt{2}}\approx 53.8\%.
+$$
+
+</details>
 
 ![](coat.svg){fig-alt="The probability of the Crown falls towards zero for Normal errors. For Cauchy errors it reaches a minimum of 46.2 per cent 41 metres past the Anchor, then rises towards 83.3 per cent."}
 

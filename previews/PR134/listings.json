@@ -1,13 +1,13 @@
 [
   {
-    "listing": "/news/index.html",
+    "listing": "/snippets/index.html",
     "items": [
-      "/news/posts/2026-12-01-announcing-wren/index.html",
-      "/news/posts/2026-11-20-community-meeting-1/index.html"
+      "/snippets/entries/2026-12-19-one-coin-or-many/index.html",
+      "/snippets/entries/wren_new_individuals/index.html"
     ]
   },
   {
-    "listing": "/about/index.html",
+    "listing": "/ecosystem/index.html",
     "items": []
   },
   {
@@ -18,13 +18,14 @@
     ]
   },
   {
-    "listing": "/ecosystem/index.html",
+    "listing": "/about/index.html",
     "items": []
   },
   {
-    "listing": "/snippets/index.html",
+    "listing": "/news/index.html",
     "items": [
-      "/snippets/entries/wren_new_individuals/index.html"
+      "/news/posts/2026-12-01-announcing-wren/index.html",
+      "/news/posts/2026-11-20-community-meeting-1/index.html"
     ]
   }
 ]

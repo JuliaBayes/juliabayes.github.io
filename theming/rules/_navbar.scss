@@ -62,23 +62,80 @@ body.nav-fixed {
 @include media-breakpoint-up(md) {
   #quarto-header .navbar #quarto-search {
     order: 998;
+    flex: 0 1 auto;
+    min-width: 0;
     margin-inline: 0.5rem 0.25rem;
   }
 
   .navbar .quarto-navbar-tools {
     order: 999;
   }
+
+  // When the open search does not fit, it gives way instead of the title, the
+  // links and the tools.
+  #quarto-search.type-textbox .aa-Autocomplete {
+    max-width: 100%;
+  }
+
+  .navbar :is(.navbar-brand-container, .quarto-navbar-tools) {
+    flex-shrink: 0;
+  }
+
+  .navbar :is(.navbar-nav .nav-link, .quarto-navbar-tools) {
+    white-space: nowrap;
+  }
+}
+
+// Just above md, the row only fits with tighter margins. The search opens as an
+// overlay at these widths, so its loupe does not need to shrink.
+@include media-breakpoint-between(md, lg) {
+  #quarto-header > .navbar {
+    padding-inline: 0;
+  }
+
+  .navbar .navbar-brand {
+    margin-right: 0.25rem;
+  }
+
+  #quarto-header .navbar #quarto-search {
+    flex-shrink: 0;
+    margin-inline: 0;
+  }
+}
+
+// Quarto's hover colour is the active colour at 80% opacity, which is under the
+// 4.5:1 that WCAG AA needs for text in the light theme.
+#quarto-header > .navbar {
+  --bs-navbar-hover-color: var(--bs-navbar-active-color);
 }
 
 .navbar-nav .nav-link {
   font-weight: 500;
+
+  // Bootstrap's focus shadow is too faint on the navbar, and forced colours
+  // drop it. The outline sits inside the link, where the scrolling mobile menu
+  // does not cut it off.
+  &:focus-visible {
+    outline: 2px solid $julia-blue;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+}
+
+// Forced colours drop the pill behind the current page.
+@media (forced-colors: active) {
+  .navbar-nav .nav-link.active {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
 }
 
 // The padding is both the gap between the links and the inside of the pill
-// behind the current page. Just above md, the bar has the least room for it.
+// behind the current page. Just above md, the ten paddings share the width that
+// the window gains, so that the row also fits next to a 15px scrollbar.
 @include media-breakpoint-up(md) {
   .navbar-expand-md .navbar-nav {
-    --bs-navbar-nav-link-padding-x: 0.5rem;
+    --bs-navbar-nav-link-padding-x: clamp(0.4rem, 0.4rem + (100vw - 768px) / 10, 0.5rem);
     --bs-nav-link-padding-y: 0.2rem;
     --bs-nav-link-font-size: 0.9375rem;
 

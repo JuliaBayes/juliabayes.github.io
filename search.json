@@ -7,6 +7,160 @@
     "text": "Skip to main content\n\n\n\n\nFitting a hierarchical model usually locks you into parameter vectors that share dimensions with the number of individuals you work with. Sometimes, however, you want to predict for new hypothetical individuals from the inferred population. Here’s how to do that!\n\nCode\nusing Wren, WrenDists\nimport Enzyme\n\nn = 10\nmu = 1.0\ntau = 0.5\nz = rand(Normal(), n)\ntheta = mu .+ tau * z\nbeta = [-2.0, 2.0]\nsite = eachindex(z)\ngroup = repeat([1, 2], div(n, 2))\ny = rand.(BernoulliLogit.(theta[site] .+ beta[group]))\n\n@wren function hierarchical(size)\n    mu ~ Normal()\n    tau ~ Exponential(1)\n    @iid z ~ Normal() size=size\n    return mu .+ tau * z\nend\n\n@wren function logistic_regression(y, site_index, group)\n    n_sites = maximum(site_index)\n    n_groups = maximum(group)\n\n    theta = (site ~ hierarchical(n_sites))\n    @iid beta ~ Normal() size=n_groups\n    logit_p = theta[site_index] .+ beta[group]\n    for i in eachindex(y)\n        y[i] ~ BernoulliLogit(logit_p[i])\n    end\n\n    @track contrast = sum(y[group .== 1]) .- sum(y[group .== 2])\nend\n\nmodel = logistic_regression(y, site, group)\nchain = nuts(model | (; y), 1000, 4)\n\nn_new = 200\nsite_new = 1:n_new\ngroup_new = repeat([1, 2], div(n_new, 2))\n\n# Dropping `site.z` from `chain` makes `simulate` sample from the prior\nchain_sub = chain[[@vn(site.mu), @vn(site.tau)]]\nmodel_new = logistic_regression(zeros(n_new), site_new, group_new)\nchain_new = simulate(model_new, chain_sub)\n\nThis is explained in more detail in the Wren docs workflow page.\nThe example runs with Julia 1.13.3. Download Project.toml and Manifest.toml into the same folder. Run julia --project=. -e 'using Pkg; Pkg.instantiate()' there to install the recorded environment."
   },
   {
+    "objectID": "snippets/index.html",
+    "href": "snippets/index.html",
+    "title": "Snippets",
+    "section": "",
+    "text": "Skip to main content\n\n\n\n\nContribute a snippet\n\n\n\n  \n    Search snippets\n    \n  \n  \n  \n    Tags\n    \n      Filter by tag: All tags\n      \n        \n          Show snippets with any selected tag\n          \n           FlexiChains\n          \n           Wren\n          \n        \n      \n    \n  \n  \n  Clear\n  \n\n\nNo snippets match.\n\n\n  \n    One coin or n?\n    Would you rather toss one coin six times or six coins once each? Let's ask Wren.\n    \n    \n      \n      Wren\n      \n      FlexiChains\n      \n    \n    \n  \n  \n    Jessica Cox\n    Dec 19, 2026\n  \n\n\n\n  \n    New individuals in a hierarchical model\n    Calculate results for hypothetical individuals by dropping parameters from your FlexiChain.\n    \n    \n      \n      Wren\n      \n      FlexiChains\n      \n    \n    \n  \n  \n    Simon Steiger\n    Nov 19, 2026\n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html",
+    "href": "news/posts/2026-11-20-community-meeting-1/index.html",
+    "title": "JuliaBayes community meeting recap",
+    "section": "",
+    "text": "Skip to main content\nOn 18 November, we met for the first JuliaBayes community meeting. 🎉\nThe meeting was chaired by Peter Thestrup Waade. Roughly 15 people from a wide variety of backgrounds attended the meeting - both package developers and users (!!). There was an agenda to go through, but the main goal was simply to meet each other and take the first steps towards building a community."
+  },
+  {
+    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html#interim-steering-committee",
+    "href": "news/posts/2026-11-20-community-meeting-1/index.html#interim-steering-committee",
+    "title": "JuliaBayes community meeting recap",
+    "section": "Interim steering committee",
+    "text": "Interim steering committee\nAn interim steering committee made up of Jessica Cox, Ryan Senne and Simon Steiger was announced. They will approve package transfers, keep an eye on package maintenance, and make decisions if there should be a need. The committee is temporary and will be replaced by an elected committee at the next community meeting, likely in January. Nobody objected."
+  },
+  {
+    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html#draft-statutes",
+    "href": "news/posts/2026-11-20-community-meeting-1/index.html#draft-statutes",
+    "title": "JuliaBayes community meeting recap",
+    "section": "Draft statutes",
+    "text": "Draft statutes\nJessica presented the draft rules for the organisation. Here goes an overview:\n\nCode of conduct. We are part of the Julia community and follow its standards: treat each other with respect, disagree about code, not people.\nYour package stays yours. Maintainers keep full control of their packages, including the option to move them out of the organisation again. If you want to bring your package into JuliaBayes, let us know here.\nAccount security. Use 2FA, make sure only you can log into your account, and ideally sign your commits.\nContributing. We loosely follow ColPrac: PRs need an approval from someone else before merging. Draft PRs and half-formed ideas are welcome. You are responsible for what you submit, including AI-assisted code. Oliver Schulz shared an AI policy template that repositories can adopt.\nGetting involved. If you want to work on a package, ask the maintainers. Feel free to come and talk to us in the #bayes channel on Julia Slack!\n\nYou can find the statutes on GitHub."
+  },
+  {
+    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html#whats-next",
+    "href": "news/posts/2026-11-20-community-meeting-1/index.html#whats-next",
+    "title": "JuliaBayes community meeting recap",
+    "section": "What’s next?",
+    "text": "What’s next?\n\nWho else should know about us? If you know people or communities that would be interested in JuliaBayes, it would be great if you tell them (or tell us about those communities, for example on Slack).\nThe wider ecosystem. There are many packages outside JuliaBayes that are relevant to Bayesian inference in Julia. We would like to showcase these under a “wider ecosystem” section. Do you think your package fits? Let us know here.\nJuliaCon in Tallinn. There is interest in a joint symposium on Bayesian inference in Julia. Get in touch if you would like to join!\nFunding. Being a formal organisation makes it easier to apply for money to pay for developers, compute, travel and collaborations. We’re still surveying our options here.\nCollaborations. We want to avoid reinventing the wheel and collaborate with existing projects wherever possible. Contact us if you have a package you want to collaborate on!\n\nSee you in January!"
+  },
+  {
+    "objectID": "ecosystem/index.html",
+    "href": "ecosystem/index.html",
+    "title": "Ecosystem",
+    "section": "",
+    "text": "Skip to main content\nHave a Bayesian Julia package to share? Ask us to showcase it in the wider ecosystem section at the bottom of this page.\nThink JuliaBayes would be a good home for your package? Request to bring it into JuliaBayes.\nCome say hello in #bayes on Julia Slack if you’d like to chat first!\nGot code to talk about? Join the development discussion in #bayes-dev on Julia Slack.\nSubscribe to package releases (RSS) · Download individual package feeds (OPML)"
+  },
+  {
+    "objectID": "ecosystem/index.html#modelling",
+    "href": "ecosystem/index.html#modelling",
+    "title": "Ecosystem",
+    "section": "Modelling",
+    "text": "Modelling\n\n\nWren.jl\n\nDocs GitHub Issues RSS\n\n\nProbabilistic programming through staged compilation, built for large models, with support for Enzyme and Reactant.\n\n\n\nMaintained by: Jessica CoxPenelope YongRyan SenneSimon SteigerShow all\n\nStatus: Registered\n\nLatest release: v0.3.3 on 20 Dec 2026"
+  },
+  {
+    "objectID": "ecosystem/index.html#sampling",
+    "href": "ecosystem/index.html#sampling",
+    "title": "Ecosystem",
+    "section": "Sampling",
+    "text": "Sampling\n\n\nEnsembleMCMC.jl\n\nDocs GitHub Issues RSS\n\n\nGradient-free ensemble MCMC with stretch, differential-evolution and snooker moves, on CPU threads or CUDA.\n\n\n\nMaintained by: Jessica CoxShow all\n\nStatus: Registered\n\nLatest release: v0.0.5 on 2 Nov 2026\n\n\n\n\n\n\n\n\n\nImportanceSamplers.jl\n\nDocs GitHub Issues RSS\n\n\nPlain, multiple and adaptive importance sampling, on CPU threads or GPUs.\n\n\n\nMaintained by: Jessica CoxShow all\n\nStatus: Registered\n\nLatest release: v0.0.2 on 19 Dec 2026\n\n\n\n\n\n\n\n\n\nMGVI.jl\n\nDocs GitHub Issues RSS\n\n\nApproximate posterior sampling with metric Gaussian variational inference, using implicit covariance representations for large models.\n\n\n\nMaintained by: Oliver SchulzShow all\n\nStatus: Stable\n\nLatest release: v0.6.2 on 20 Nov 2026\n\n\n\n\n\n\nUltraNest.jl\n\nDocs GitHub Issues RSS\n\n\nJulia interface to UltraNest for nested sampling, posterior estimation, and Bayesian model comparison.\n\n\n\nMaintained by: Oliver SchulzShow all\n\nStatus: Stable\n\nLatest release: v0.2.1 on 20 Nov 2026"
+  },
+  {
+    "objectID": "ecosystem/index.html#analysis",
+    "href": "ecosystem/index.html#analysis",
+    "title": "Ecosystem",
+    "section": "Analysis",
+    "text": "Analysis\n\n\nFlexiChains.jl\n\nDocs GitHub Issues RSS\n\n\nMarkov chains that keep the type and structure of each sample.\n\n\n\nMaintained by: Penelope YongRyan SenneSimon SteigerShow all\n\nStatus: Stable\n\nLatest release: v0.7.7 on 21 Dec 2026"
+  },
+  {
+    "objectID": "ecosystem/index.html#workflow",
+    "href": "ecosystem/index.html#workflow",
+    "title": "Ecosystem",
+    "section": "Workflow",
+    "text": "Workflow\n\n\nBayesianWorkflow.jl\n\nDocs GitHub Issues RSS\n\n\nHigh-level tools for Bayesian workflows.\n\n\n\nMaintained by: Peter Thestrup WaadeShow all\n\nStatus: Unregistered\n\nNo stable GitHub release or version tag yet."
+  },
+  {
+    "objectID": "ecosystem/index.html#tooling",
+    "href": "ecosystem/index.html#tooling",
+    "title": "Ecosystem",
+    "section": "Tooling",
+    "text": "Tooling\n\n\nMCMCProgress.jl\n\nDocs GitHub Issues RSS\n\n\nA common interface for MCMC samplers to report progress, with plain-text and terminal backends.\n\n\nStatus: Registered\n\nLatest release: v0.2.2 on 4 Dec 2026\n\n\n\n\n\n\n\n\n\nPlaice.jl\n\nDocs GitHub Issues RSS\n\n\nConverts samples from distributions to and from vectors, constrained or unconstrained.\n\n\nStatus: Registered\n\nLatest release: v0.1.6 on 29 Nov 2026\n\n\n\n\n\n\nVarNames.jl\n\nDocs GitHub Issues RSS\n\n\nTypes to represent variable names and collections thereof.\n\n\nStatus: Stable\n\nLatest release: v0.2.0 on 19 Dec 2026"
+  },
+  {
+    "objectID": "ecosystem/index.html#wider-ecosystem",
+    "href": "ecosystem/index.html#wider-ecosystem",
+    "title": "Ecosystem",
+    "section": "Wider ecosystem",
+    "text": "Wider ecosystem"
+  },
+  {
+    "objectID": "ecosystem/index.html#inference",
+    "href": "ecosystem/index.html#inference",
+    "title": "Ecosystem",
+    "section": "Inference",
+    "text": "Inference\n\n\nNeuralEstimators.jl\n\nDocs GitHub Issues\n\n\nFast simulation-based inference with neural networks, for models whose likelihoods are intractable.\n\n\nStatus: Registered"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "JuliaBayes",
+    "section": "",
+    "text": "Skip to main content"
+  },
+  {
+    "objectID": "index.html#news",
+    "href": "index.html#news",
+    "title": "JuliaBayes",
+    "section": "News",
+    "text": "News\n All news →"
+  },
+  {
+    "objectID": "index.html#ecosystem",
+    "href": "index.html#ecosystem",
+    "title": "JuliaBayes",
+    "section": "Ecosystem",
+    "text": "Ecosystem\n All packages →"
+  },
+  {
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact us",
+    "section": "",
+    "text": "Skip to main content"
+  },
+  {
+    "objectID": "contact.html#julia-slack",
+    "href": "contact.html#julia-slack",
+    "title": "Contact us",
+    "section": "Julia Slack",
+    "text": "Julia Slack\nCome say hello in #bayes, our home for general JuliaBayes chat! Got code to talk about? Join the development discussion in #bayes-dev. New to the workspace? Join Julia Slack."
+  },
+  {
+    "objectID": "contact.html#github",
+    "href": "contact.html#github",
+    "title": "Contact us",
+    "section": "GitHub",
+    "text": "GitHub\nFor questions or bug reports about a package, open an issue in its repository under JuliaBayes. For this website, open an issue in the website repository."
+  },
+  {
+    "objectID": "about/index.html",
+    "href": "about/index.html",
+    "title": "About us",
+    "section": "",
+    "text": "Skip to main content\nJuliaBayes is a shared home for Bayesian software in Julia. Our goal is to make it easier to collaborate, share maintenance, and keep packages supported over time.\nWe are an open and welcoming community of people interested in Bayesian statistics, whether in theory, in applications, or in software engineering. Our projects span modelling, inference, and tools for working with the results.\nWe welcome collaboration across probabilistic programming languages, research groups, and institutions. Most of us contribute alongside our day jobs, so contributions of all sizes are welcome.\nWant to bring your package into JuliaBayes, or just talk Bayes with us? Come say hello in #bayes, our home for general JuliaBayes chat! Got code to talk about? Join the development discussion in #bayes-dev. New to the workspace? Join Julia Slack."
+  },
+  {
+    "objectID": "about/index.html#team",
+    "href": "about/index.html#team",
+    "title": "About us",
+    "section": "Team",
+    "text": "Team\nThese are some of the people behind JuliaBayes.\n\n\nSteering Committee\n\n\n\n\nJessica Cox she/her\n\nRole\n\nSteering Committee\n\nAffiliation\n\nMax-Planck-Institut für Physik\n\nPackages\n\nEnsembleMCMC.jl, ImportanceSamplers.jl, Wren.jl\n\nBio\n\nI research and implement new methods to sample parameters, and ways to use those methods. I also work on preservable models that are decoupled from any particular backend.\n\nGitHub\n\nBJMCox\n\nWebsite\n\nbjmcox.github.io\n\nEmail\n\nbcox@mpp.mpg.de\n\n\n\n\n\n\n\nRyan Senne he/him\n\nRole\n\nSteering Committee\n\nAffiliation\n\nBoston University\n\nPackages\n\nWren.jl, FlexiChains.jl\n\nBio\n\nComputational neuroscience PhD student building statistical models that infer the hidden states shaping behavior and neural activity, and open-source Julia tools that make these models easy to use.\n\nGitHub\n\nrsenne\n\nWebsite\n\nryguy.io\n\nEmail\n\nrsenne@bu.edu\n\n\n\n\n\n\n\nSimon Steiger he/him\n\nRole\n\nSteering Committee\n\nAffiliation\n\nKarolinska Institutet\n\nPackages\n\nFlexiChains.jl, Wren.jl\n\nBio\n\nI’m a PhD candidate studying phenotypes of rheumatoid arthritis, and I like helping people learn Bayesian statistics.\n\nGitHub\n\nsimonsteiger\n\nWebsite\n\nbirdsotherwi.se\n\nEmail\n\nsimon.steiger@ki.se\n\n\n\n\n\n\n\nMaintainers\n\n\n\n\nPenelope Yong she/her\n\nRole\n\nMaintainer\n\nAffiliation\n\nJane Street UK\n\nPackages\n\nFlexiChains.jl, Wren.jl\n\nBio\n\nSoftware engineer and functional programming fan. I used to be paid to write Julia; now it’s just for fun.\n\nGitHub\n\npenelopeysm\n\nWebsite\n\npysm.dev\n\n\n\n\n\n\n\nPeter Thestrup Waade he/him\n\nRole\n\nMaintainer\n\nAffiliation\n\nETH Zürich and Aarhus University\n\nPackages\n\nBayesianWorkflow.jl, BayesianRegressionModels.jl\n\nBio\n\nApplied computational modelling of cognition, psychiatry and phenomenology. Specialised in Bayesian mind models. Interest in social interaction.\n\nGitHub\n\nPTWaade\n\nEmail\n\npthestrup@ethz.ch\n\n\n\n\n\n\n\nNikolas Siccha\n\nRole\n\nMaintainer\n\nAffiliation\n\nIndependent contractor\n\nPackages\n\nBayesianRegressionModels.jl\n\nBio\n\nI tend to write code that writes code.\n\nGitHub\n\nnsiccha\n\n\n\n\n\n\n\nOliver Schulz\n\nRole\n\nMaintainer\n\nAffiliation\n\nMax-Planck-Institut für Physik\n\nPackages\n\nMGVI.jl, UltraNest.jl\n\nGitHub\n\noschulz\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "news/index.html",
+    "href": "news/index.html",
+    "title": "News",
+    "section": "",
+    "text": "Skip to main content\n\n\n\n\nClear category filter\n\n\n\n\n\n\nAnnouncing Wren.jl\n\n\n\npackages\n\n\n\n\n\n\n\n\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\nJuliaBayes community meeting recap\n\n\n\nnews\n\ncommunity\n\n\n\n\n\n\n\n\n\n\n\nNov 20, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
     "objectID": "news/posts/2026-12-01-announcing-wren/index.html",
     "href": "news/posts/2026-12-01-announcing-wren/index.html",
     "title": "Announcing Wren.jl",
@@ -56,157 +210,10 @@
     "text": "Conclusion\nIt’s worth emphasising that Wren is still very much a fledgling project. There are many features that are still missing, and in particular we have not done many tests on GPUs yet. This means that there is still a great deal of room for improvement, which we are acutely aware of. The best way to help us improve Wren is to try it out, report issues, let us know what’s still missing, and perhaps even contribute to the project!\nNevertheless, it should be obvious from this post that there is already a lot of functionality that is very usable. On top of that, we’ve put a lot of effort into writing documentation for users. That’s why we think it deserves to be made public! We’re very excited to both see where Wren goes in terms of future technical development, and also to develop it into a welcoming and inclusive community project.\nWhy not start by writing your very own model in Wren?"
   },
   {
-    "objectID": "news/index.html",
-    "href": "news/index.html",
-    "title": "News",
+    "objectID": "snippets/entries/2026-12-19-one-coin-or-many/index.html",
+    "href": "snippets/entries/2026-12-19-one-coin-or-many/index.html",
+    "title": "One coin or n?",
     "section": "",
-    "text": "Skip to main content\n\n\n\n\nClear category filter\n\n\n\n\n\n\nAnnouncing Wren.jl\n\n\n\npackages\n\n\n\n\n\n\n\n\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\nJuliaBayes community meeting recap\n\n\n\nnews\n\ncommunity\n\n\n\n\n\n\n\n\n\n\n\nNov 20, 2026\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "about/index.html",
-    "href": "about/index.html",
-    "title": "About us",
-    "section": "",
-    "text": "Skip to main content\nJuliaBayes is a shared home for Bayesian software in Julia. Our goal is to make it easier to collaborate, share maintenance, and keep packages supported over time.\nWe are an open and welcoming community of people interested in Bayesian statistics, whether in theory, in applications, or in software engineering. Our projects span modelling, inference, and tools for working with the results.\nWe welcome collaboration across probabilistic programming languages, research groups, and institutions. Most of us contribute alongside our day jobs, so contributions of all sizes are welcome.\nWant to bring your package into JuliaBayes, or just talk Bayes with us? Come say hello in #bayes, our home for general JuliaBayes chat! Got code to talk about? Join the development discussion in #bayes-dev. New to the workspace? Join Julia Slack."
-  },
-  {
-    "objectID": "about/index.html#team",
-    "href": "about/index.html#team",
-    "title": "About us",
-    "section": "Team",
-    "text": "Team\nThese are some of the people behind JuliaBayes.\n\n\nSteering Committee\n\n\n\n\nJessica Cox she/her\n\nRole\n\nSteering Committee\n\nAffiliation\n\nMax-Planck-Institut für Physik\n\nPackages\n\nEnsembleMCMC.jl, ImportanceSamplers.jl, Wren.jl\n\nBio\n\nI research and implement new methods to sample parameters, and ways to use those methods. I also work on preservable models that are decoupled from any particular backend.\n\nGitHub\n\nBJMCox\n\nWebsite\n\nbjmcox.github.io\n\nEmail\n\nbcox@mpp.mpg.de\n\n\n\n\n\n\n\nRyan Senne he/him\n\nRole\n\nSteering Committee\n\nAffiliation\n\nBoston University\n\nPackages\n\nWren.jl, FlexiChains.jl\n\nBio\n\nComputational neuroscience PhD student building statistical models that infer the hidden states shaping behavior and neural activity, and open-source Julia tools that make these models easy to use.\n\nGitHub\n\nrsenne\n\nWebsite\n\nryguy.io\n\nEmail\n\nrsenne@bu.edu\n\n\n\n\n\n\n\nSimon Steiger he/him\n\nRole\n\nSteering Committee\n\nAffiliation\n\nKarolinska Institutet\n\nPackages\n\nFlexiChains.jl, Wren.jl\n\nBio\n\nI’m a PhD candidate studying phenotypes of rheumatoid arthritis, and I like helping people learn Bayesian statistics.\n\nGitHub\n\nsimonsteiger\n\nWebsite\n\nbirdsotherwi.se\n\nEmail\n\nsimon.steiger@ki.se\n\n\n\n\n\n\n\nMaintainers\n\n\n\n\nPenelope Yong she/her\n\nRole\n\nMaintainer\n\nAffiliation\n\nJane Street UK\n\nPackages\n\nFlexiChains.jl, Wren.jl\n\nBio\n\nSoftware engineer and functional programming fan. I used to be paid to write Julia; now it’s just for fun.\n\nGitHub\n\npenelopeysm\n\nWebsite\n\npysm.dev\n\n\n\n\n\n\n\nPeter Thestrup Waade he/him\n\nRole\n\nMaintainer\n\nAffiliation\n\nETH Zürich and Aarhus University\n\nPackages\n\nBayesianWorkflow.jl, BayesianRegressionModels.jl\n\nBio\n\nApplied computational modelling of cognition, psychiatry and phenomenology. Specialised in Bayesian mind models. Interest in social interaction.\n\nGitHub\n\nPTWaade\n\nEmail\n\npthestrup@ethz.ch\n\n\n\n\n\n\n\nNikolas Siccha\n\nRole\n\nMaintainer\n\nAffiliation\n\nIndependent contractor\n\nPackages\n\nBayesianRegressionModels.jl\n\nBio\n\nI tend to write code that writes code.\n\nGitHub\n\nnsiccha\n\n\n\n\n\n\n\nOliver Schulz\n\nRole\n\nMaintainer\n\nAffiliation\n\nMax-Planck-Institut für Physik\n\nPackages\n\nMGVI.jl, UltraNest.jl\n\nGitHub\n\noschulz\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "contact.html",
-    "href": "contact.html",
-    "title": "Contact us",
-    "section": "",
-    "text": "Skip to main content"
-  },
-  {
-    "objectID": "contact.html#julia-slack",
-    "href": "contact.html#julia-slack",
-    "title": "Contact us",
-    "section": "Julia Slack",
-    "text": "Julia Slack\nCome say hello in #bayes, our home for general JuliaBayes chat! Got code to talk about? Join the development discussion in #bayes-dev. New to the workspace? Join Julia Slack."
-  },
-  {
-    "objectID": "contact.html#github",
-    "href": "contact.html#github",
-    "title": "Contact us",
-    "section": "GitHub",
-    "text": "GitHub\nFor questions or bug reports about a package, open an issue in its repository under JuliaBayes. For this website, open an issue in the website repository."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "JuliaBayes",
-    "section": "",
-    "text": "Skip to main content"
-  },
-  {
-    "objectID": "index.html#news",
-    "href": "index.html#news",
-    "title": "JuliaBayes",
-    "section": "News",
-    "text": "News\n All news →"
-  },
-  {
-    "objectID": "index.html#ecosystem",
-    "href": "index.html#ecosystem",
-    "title": "JuliaBayes",
-    "section": "Ecosystem",
-    "text": "Ecosystem\n All packages →"
-  },
-  {
-    "objectID": "ecosystem/index.html",
-    "href": "ecosystem/index.html",
-    "title": "Ecosystem",
-    "section": "",
-    "text": "Skip to main content\nHave a Bayesian Julia package to share? Ask us to showcase it in the wider ecosystem section at the bottom of this page.\nThink JuliaBayes would be a good home for your package? Request to bring it into JuliaBayes.\nCome say hello in #bayes on Julia Slack if you’d like to chat first!\nGot code to talk about? Join the development discussion in #bayes-dev on Julia Slack.\nSubscribe to package releases (RSS) · Download individual package feeds (OPML)"
-  },
-  {
-    "objectID": "ecosystem/index.html#modelling",
-    "href": "ecosystem/index.html#modelling",
-    "title": "Ecosystem",
-    "section": "Modelling",
-    "text": "Modelling\n\n\nWren.jl\n\nDocs GitHub Issues RSS\n\n\nProbabilistic programming through staged compilation, built for large models, with support for Enzyme and Reactant.\n\n\n\nMaintained by: Jessica CoxPenelope YongRyan SenneSimon SteigerShow all\n\nStatus: Registered\n\nLatest release: v0.3.3 on 20 Dec 2026"
-  },
-  {
-    "objectID": "ecosystem/index.html#sampling",
-    "href": "ecosystem/index.html#sampling",
-    "title": "Ecosystem",
-    "section": "Sampling",
-    "text": "Sampling\n\n\nEnsembleMCMC.jl\n\nDocs GitHub Issues RSS\n\n\nGradient-free ensemble MCMC with stretch, differential-evolution and snooker moves, on CPU threads or CUDA.\n\n\n\nMaintained by: Jessica CoxShow all\n\nStatus: Registered\n\nLatest release: v0.0.5 on 2 Nov 2026\n\n\n\n\n\n\n\n\n\nImportanceSamplers.jl\n\nDocs GitHub Issues RSS\n\n\nPlain, multiple and adaptive importance sampling, on CPU threads or GPUs.\n\n\n\nMaintained by: Jessica CoxShow all\n\nStatus: Registered\n\nLatest release: v0.0.2 on 19 Dec 2026\n\n\n\n\n\n\n\n\n\nMGVI.jl\n\nDocs GitHub Issues RSS\n\n\nApproximate posterior sampling with metric Gaussian variational inference, using implicit covariance representations for large models.\n\n\n\nMaintained by: Oliver SchulzShow all\n\nStatus: Stable\n\nLatest release: v0.6.2 on 20 Nov 2026\n\n\n\n\n\n\nUltraNest.jl\n\nDocs GitHub Issues RSS\n\n\nJulia interface to UltraNest for nested sampling, posterior estimation, and Bayesian model comparison.\n\n\n\nMaintained by: Oliver SchulzShow all\n\nStatus: Stable\n\nLatest release: v0.2.1 on 20 Nov 2026"
-  },
-  {
-    "objectID": "ecosystem/index.html#analysis",
-    "href": "ecosystem/index.html#analysis",
-    "title": "Ecosystem",
-    "section": "Analysis",
-    "text": "Analysis\n\n\nFlexiChains.jl\n\nDocs GitHub Issues RSS\n\n\nMarkov chains that keep the type and structure of each sample.\n\n\n\nMaintained by: Penelope YongRyan SenneSimon SteigerShow all\n\nStatus: Stable\n\nLatest release: v0.7.6 on 19 Dec 2026"
-  },
-  {
-    "objectID": "ecosystem/index.html#workflow",
-    "href": "ecosystem/index.html#workflow",
-    "title": "Ecosystem",
-    "section": "Workflow",
-    "text": "Workflow\n\n\nBayesianWorkflow.jl\n\nDocs GitHub Issues RSS\n\n\nHigh-level tools for Bayesian workflows.\n\n\n\nMaintained by: Peter Thestrup WaadeShow all\n\nStatus: Unregistered\n\nNo stable GitHub release or version tag yet."
-  },
-  {
-    "objectID": "ecosystem/index.html#tooling",
-    "href": "ecosystem/index.html#tooling",
-    "title": "Ecosystem",
-    "section": "Tooling",
-    "text": "Tooling\n\n\nMCMCProgress.jl\n\nDocs GitHub Issues RSS\n\n\nA common interface for MCMC samplers to report progress, with plain-text and terminal backends.\n\n\nStatus: Registered\n\nLatest release: v0.2.2 on 4 Dec 2026\n\n\n\n\n\n\n\n\n\nPlaice.jl\n\nDocs GitHub Issues RSS\n\n\nConverts samples from distributions to and from vectors, constrained or unconstrained.\n\n\nStatus: Registered\n\nLatest release: v0.1.6 on 29 Nov 2026\n\n\n\n\n\n\nVarNames.jl\n\nDocs GitHub Issues RSS\n\n\nTypes to represent variable names and collections thereof.\n\n\nStatus: Stable\n\nLatest release: v0.2.0 on 19 Dec 2026"
-  },
-  {
-    "objectID": "ecosystem/index.html#wider-ecosystem",
-    "href": "ecosystem/index.html#wider-ecosystem",
-    "title": "Ecosystem",
-    "section": "Wider ecosystem",
-    "text": "Wider ecosystem"
-  },
-  {
-    "objectID": "ecosystem/index.html#inference",
-    "href": "ecosystem/index.html#inference",
-    "title": "Ecosystem",
-    "section": "Inference",
-    "text": "Inference\n\n\nNeuralEstimators.jl\n\nDocs GitHub Issues\n\n\nFast simulation-based inference with neural networks, for models whose likelihoods are intractable.\n\n\nStatus: Registered"
-  },
-  {
-    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html",
-    "href": "news/posts/2026-11-20-community-meeting-1/index.html",
-    "title": "JuliaBayes community meeting recap",
-    "section": "",
-    "text": "Skip to main content\nOn 18 November, we met for the first JuliaBayes community meeting. 🎉\nThe meeting was chaired by Peter Thestrup Waade. Roughly 15 people from a wide variety of backgrounds attended the meeting - both package developers and users (!!). There was an agenda to go through, but the main goal was simply to meet each other and take the first steps towards building a community."
-  },
-  {
-    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html#interim-steering-committee",
-    "href": "news/posts/2026-11-20-community-meeting-1/index.html#interim-steering-committee",
-    "title": "JuliaBayes community meeting recap",
-    "section": "Interim steering committee",
-    "text": "Interim steering committee\nAn interim steering committee made up of Jessica Cox, Ryan Senne and Simon Steiger was announced. They will approve package transfers, keep an eye on package maintenance, and make decisions if there should be a need. The committee is temporary and will be replaced by an elected committee at the next community meeting, likely in January. Nobody objected."
-  },
-  {
-    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html#draft-statutes",
-    "href": "news/posts/2026-11-20-community-meeting-1/index.html#draft-statutes",
-    "title": "JuliaBayes community meeting recap",
-    "section": "Draft statutes",
-    "text": "Draft statutes\nJessica presented the draft rules for the organisation. Here goes an overview:\n\nCode of conduct. We are part of the Julia community and follow its standards: treat each other with respect, disagree about code, not people.\nYour package stays yours. Maintainers keep full control of their packages, including the option to move them out of the organisation again. If you want to bring your package into JuliaBayes, let us know here.\nAccount security. Use 2FA, make sure only you can log into your account, and ideally sign your commits.\nContributing. We loosely follow ColPrac: PRs need an approval from someone else before merging. Draft PRs and half-formed ideas are welcome. You are responsible for what you submit, including AI-assisted code. Oliver Schulz shared an AI policy template that repositories can adopt.\nGetting involved. If you want to work on a package, ask the maintainers. Feel free to come and talk to us in the #bayes channel on Julia Slack!\n\nYou can find the statutes on GitHub."
-  },
-  {
-    "objectID": "news/posts/2026-11-20-community-meeting-1/index.html#whats-next",
-    "href": "news/posts/2026-11-20-community-meeting-1/index.html#whats-next",
-    "title": "JuliaBayes community meeting recap",
-    "section": "What’s next?",
-    "text": "What’s next?\n\nWho else should know about us? If you know people or communities that would be interested in JuliaBayes, it would be great if you tell them (or tell us about those communities, for example on Slack).\nThe wider ecosystem. There are many packages outside JuliaBayes that are relevant to Bayesian inference in Julia. We would like to showcase these under a “wider ecosystem” section. Do you think your package fits? Let us know here.\nJuliaCon in Tallinn. There is interest in a joint symposium on Bayesian inference in Julia. Get in touch if you would like to join!\nFunding. Being a formal organisation makes it easier to apply for money to pay for developers, compute, travel and collaborations. We’re still surveying our options here.\nCollaborations. We want to avoid reinventing the wheel and collaborate with existing projects wherever possible. Contact us if you have a package you want to collaborate on!\n\nSee you in January!"
-  },
-  {
-    "objectID": "snippets/index.html",
-    "href": "snippets/index.html",
-    "title": "Snippets",
-    "section": "",
-    "text": "Skip to main content\n\n\n\n\nContribute a snippet\n\n\n\n  \n    Search snippets\n    \n  \n  \n  \n    Tags\n    \n      Filter by tag: All tags\n      \n        \n          Show snippets with any selected tag\n          \n           FlexiChains\n          \n           Wren\n          \n        \n      \n    \n  \n  \n  Clear\n  \n\n\nNo snippets match.\n\n\n  \n    New individuals in a hierarchical model\n    Calculate results for hypothetical individuals by dropping parameters from your FlexiChain.\n    \n    \n      \n      Wren\n      \n      FlexiChains\n      \n    \n    \n  \n  \n    Simon Steiger\n    Nov 19, 2026\n  \n\n\nNo matching items"
+    "text": "Skip to main content\n\n\n\n\nFancy a game? You pay me €1 for \\(n\\) tosses. If they all land heads, I’ll pay you €10.\nUnfortunately, I’ve got a rather dubious collection of coins. Each coin has its own probability of landing heads, drawn independently from Uniform(0, 1).\nYou can toss the same coin \\(n\\) times, toss \\(n\\) different coins once each, or indeed any combination thereof. Does it matter?\nWe haven’t tossed a single coin yet, but we can already ask how likely we are to win. In each game, Wren draws a bias for each coin and then uses that same bias every time we toss it. The number of heads in each game is a draw from our prior predictive distribution.\nLet’s play 10,000 games with each strategy! Each integer identifies a coin. So [1, 1, 1, 2, 2, 3] means we toss the first coin three times, the second twice and the third once.\n\nCode\nusing Random: Xoshiro\nusing Statistics: mean\nusing Wren, Wren.Dists, FlexiChains\n\n@wren function tosses(coins)\n    @iid p ~ Uniform(0, 1) size=maximum(coins)\n    heads = zeros(Bool, length(coins))\n    for i in eachindex(coins)\n        heads[i] ~ Bernoulli(p[coins[i]])\n    end\n    @track n_heads = sum(heads)\nend\n\nfunction predict_heads(rng, coins)\n    chain = prior(rng, tosses(coins), 10_000; progress=false)\n    heads = chain[@vn(n_heads)]\n    return [mean(heads .== k) for k in 0:length(coins)]\nend\n\nrng = Xoshiro(42)\nn = 6\nkeep = predict_heads(rng, fill(1, n))\nswap = predict_heads(rng, 1:n)\nmix = predict_heads(rng, [1, 1, 1, 2, 2, 3])\n\n\n\nPlotting code\nusing CairoMakie\n\nfig = Figure(size=(600, 632), fontsize=20, figure_padding=22)\nstrategies = [(\"One coin (6 tosses)\", keep),\n              (\"Three coins (3 + 2 + 1 tosses)\", mix),\n              (\"Six coins (1 toss each)\", swap)]\n\nfor (i, (name, p)) in enumerate(strategies)\n    ax = Axis(fig[i, 1]; title=name, titlealign=:left, titlecolor=\"#1A1A2E\",\n        xticks=0:n, xlabel=\"Number of heads\", yticksize=0,\n        yticks=([0, 0.15, 0.3], [\"0%\", \"15%\", \"30%\"]),\n        xgridvisible=false, limits=((-0.55, n + 0.69), (0, 0.34)))\n    hidespines!(ax, :t, :r, :l)\n    i &lt; 3 && hidexdecorations!(ax)\n    barplot!(ax, 0:n, p; color=[fill(\"#4063D8\", n); \"#CB3C33\"], width=0.76)\n    text!(ax, n, p[end]; text=string(round(100 * p[end]; digits=2), \"%\"),\n        align=(:center, :bottom), offset=(0, 4), font=:bold, color=\"#A52924\")\nend\nrowgap!(fig.layout, 20)\nsave(\"heads.svg\", fig)\nfig\n\nHang on. With a single coin, every number of heads is equally likely!\nSuppose we split our \\(n\\) tosses between \\(k\\) coins, tossing coin \\(i\\) a total of \\(n_i\\) times. Each coin contributes anywhere from \\(0\\) to \\(n_i\\) heads, all equally likely. Adding these independent counts gives us the total number of heads \\(H\\) we plotted above.\nTo win, we need every coin to give us nothing but heads. For coin \\(i\\), the probability of that happening is\n\\[\n\\int_0^1 p_i^{n_i}\\,dp_i = \\frac{1}{n_i+1}.\n\\]\nSince the coins have independent biases, we can just multiply these probabilities.\n\\[\nP(H=n) = \\prod_{i=1}^{k} \\frac{1}{n_i+1}.\n\\]\nSo we get \\(1/(n+1)\\) with one coin and \\(1/2^n\\) with \\(n\\) different coins. And our \\(3+2+1\\) split? The exact probability is \\(\\tfrac{1}{4} \\times \\tfrac{1}{3} \\times \\tfrac{1}{2} = \\tfrac{1}{24}\\), or about 4.17%.\nThe tosses are independent conditional on the bias. Seeing heads tells us something about the coin we’re holding, but absolutely nothing about the next one in the bag.\nSo, was it worth the euro? Your expected profit in euros is \\(10\\,P(H=n) - 1\\). With six different coins you lose about 84 cents on average, and with our \\(3+2+1\\) split you lose about 58 cents. Toss the same coin six times and suddenly I’m losing about 43 cents a game!\nI really should have specified different coins.\nThe example runs with Julia 1.13.3. Download Project.toml and Manifest.toml into the same folder. Run julia --project=. -e 'using Pkg; Pkg.instantiate()' there to install the recorded environment."
   }
 ]

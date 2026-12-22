@@ -53,9 +53,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-706ad2a5503a3477ea5f881c0f6d2fa1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3e73b0ec791c5fa0531026c22ee0cc94.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-706ad2a5503a3477ea5f881c0f6d2fa1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2dfc6e5f5e01b500f1302fab50da59e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e3cb547c80c50eab3bb4e221cca6578a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2dfc6e5f5e01b500f1302fab50da59e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -850,7 +850,7 @@ Contributions and collaborations of all sizes are welcome.</p>
 <div class="landing-panel">
 <div id="listing-news-listing" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="cGFja2FnZXM=" data-listing-date-sort="1796083200000" data-listing-file-modified-sort="1797957344571" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3122">
+<div class="quarto-post image-right" data-index="0" data-categories="cGFja2FnZXM=" data-listing-date-sort="1796083200000" data-listing-file-modified-sort="1797971932294" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3122">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./news/posts/2026-12-01-announcing-wren/index.html" class="no-external-icon">Announcing Wren.jl</a>
@@ -864,7 +864,7 @@ Dec 1, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="bmV3cyUyQ2NvbW11bml0eQ==" data-listing-date-sort="1795132800000" data-listing-file-modified-sort="1797957344571" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="440">
+<div class="quarto-post image-right" data-index="1" data-categories="bmV3cyUyQ2NvbW11bml0eQ==" data-listing-date-sort="1795132800000" data-listing-file-modified-sort="1797971932293" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="440">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./news/posts/2026-11-20-community-meeting-1/index.html" class="no-external-icon">JuliaBayes community meeting recap</a>
@@ -1221,6 +1221,38 @@ Nov 20, 2026
       event.preventDefault();
       if (!event.repeat) toggle.click();
     });
+  })();
+</script>
+<!-- Quarto marks a navbar link as current only on the page that it opens. Mark it
+     on the other pages of its section too, such as news posts. -->
+<script>
+  (() => {
+    const folderOf = (link) => new URL(".", link.href).pathname;
+    const home = folderOf(document.querySelector(".navbar-brand"));
+    for (const link of document.querySelectorAll(".navbar-nav .nav-link:not(.active)")) {
+      const section = folderOf(link);
+      // Links to pages at the site root, such as Contact, have no section.
+      if (section === home || !window.location.pathname.startsWith(section)) continue;
+      link.classList.add("active");
+      // "page" would claim that the link opens this very page.
+      link.setAttribute("aria-current", "true");
+    }
+  })();
+</script>
+<!-- The current entry in the table of contents is semibold. A hidden semibold
+     copy of each label reserves its space, so that no entry wraps differently
+     when it becomes current. theming/rules/_toc.scss stacks the two. -->
+<script>
+  (() => {
+    for (const link of document.querySelectorAll("#TOC ul a")) {
+      const label = document.createElement("span");
+      label.className = "toc-label";
+      label.append(...link.childNodes);
+      const reserve = label.cloneNode(true);
+      reserve.className = "toc-label-reserve";
+      reserve.setAttribute("aria-hidden", "true");
+      link.append(label, reserve);
+    }
   })();
 </script>
 <script>

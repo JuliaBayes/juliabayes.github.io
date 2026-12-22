@@ -22,8 +22,10 @@ main div.code-copy-outer-scaffold:is(:hover, :has(> .code-copy-button:focus-visi
     }
   }
 
-  &:is(:hover, :focus-visible) > .bi::before {
-    background-color: var(--bs-body-color);
+  @media (forced-colors: none) {
+    &:is(:hover, :focus-visible) > .bi::before {
+      background-color: var(--bs-body-color);
+    }
   }
 
   &.code-copy-button-checked > .bi::before {

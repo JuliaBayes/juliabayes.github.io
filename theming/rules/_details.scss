@@ -40,7 +40,7 @@ $details-panel-bg: mix($body-color, $accent-card-bg, $details-tint-strength);
     }
 
     &::after {
-      @include callout-icon("caret-down");
+      @include icon-mask("caret-down-bold");
       content: "";
       position: absolute;
       top: calc(50% - 0.5rem);

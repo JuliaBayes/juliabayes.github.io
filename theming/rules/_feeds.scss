@@ -1,21 +1,37 @@
+// The menu looks like the open dropdown of the listing filters. The colours
+// are Sass values, because Quarto marks the navbar as dark in both themes,
+// which changes Bootstrap's colour variables.
+$feed-menu-hover-bg: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+
 .rss-feed-menu {
   width: max-content;
   min-width: 0;
   max-width: calc(100vw - 1.5rem);
   --bs-dropdown-font-size: 0.875rem;
-  --bs-dropdown-padding-y: 0.25rem;
-  --bs-dropdown-bg: #{$body-bg};
+  --bs-dropdown-bg: #{$accent-card-bg};
   --bs-dropdown-color: #{$body-color};
-  --bs-dropdown-border-color: #{$border-color};
+  --bs-dropdown-border-width: #{$accent-border-width};
+  --bs-dropdown-border-color: #{$julia-blue};
   --bs-dropdown-link-color: #{$body-color};
-  --bs-dropdown-link-hover-bg: #{mix($body-color, $body-bg, 8%)};
+  --bs-dropdown-link-hover-bg: #{$feed-menu-hover-bg};
   --bs-dropdown-link-hover-color: #{$body-color};
-  --bs-dropdown-link-active-bg: #{mix($body-color, $body-bg, 8%)};
+  --bs-dropdown-link-active-bg: #{$feed-menu-hover-bg};
   --bs-dropdown-link-active-color: #{$body-color};
+  // Cosmo disables rounding and shadows, so Bootstrap's variables for them
+  // have no effect.
+  border-radius: $accent-button-border-radius;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
 
   .dropdown-item {
-    padding: 0.25rem 0.75rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.5rem;
   }
+}
+
+// Quarto removes the vertical padding of navbar menus with a rule of this
+// specificity.
+.navbar ul.rss-feed-menu {
+  padding: 0.5rem;
 }
 
 body.quarto-light .rss-feed-menu {
@@ -24,6 +40,28 @@ body.quarto-light .rss-feed-menu {
 
 body.quarto-dark .rss-feed-menu {
   color-scheme: dark;
+}
+
+// The caret of the listing filters, in place of Bootstrap's triangle.
+@include media-breakpoint-up(md) {
+  .navbar .quarto-navbar-tools .rss-feed-toggle::after {
+    @include icon-mask("caret-down-bold");
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: 0.15em;
+    border: 0;
+    vertical-align: -0.1em;
+    background-color: currentColor;
+    transition: transform 0.15s ease-in-out;
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+
+  .navbar .quarto-navbar-tools .rss-feed-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+  }
 }
 
 @include media-breakpoint-down(md) {

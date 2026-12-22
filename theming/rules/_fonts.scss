@@ -20,6 +20,7 @@ $plex-splits: (
 @each $file, $weight, $style in (
   "Regular" 400 normal,
   "Italic" 400 italic,
+  "Medium" 500 normal,
   "SemiBold" 600 normal,
   "Bold" 700 normal,
   "BoldItalic" 700 italic

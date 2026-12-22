@@ -71,19 +71,30 @@ body.nav-fixed {
 }
 
 .navbar-nav .nav-link {
-  font-weight: 600;
+  font-weight: 500;
 }
 
-// Leave room for the tools and the expanded search before widening the gaps.
+// The padding is both the gap between the links and the inside of the pill
+// behind the current page. Just above md, the bar has the least room for it.
 @include media-breakpoint-up(md) {
   .navbar-expand-md .navbar-nav {
-    --bs-navbar-nav-link-padding-x: 0.375rem;
+    --bs-navbar-nav-link-padding-x: 0.5rem;
+    --bs-nav-link-padding-y: 0.2rem;
+    --bs-nav-link-font-size: 0.9375rem;
+
+    .nav-link {
+      border-radius: 0.5rem;
+    }
+
+    .nav-link.active {
+      background-color: $navbar-active-pill-bg;
+    }
   }
 }
 
-@include media-breakpoint-up(xxl) {
+@include media-breakpoint-up(lg) {
   .navbar-expand-md .navbar-nav {
-    --bs-navbar-nav-link-padding-x: 0.625rem;
+    --bs-navbar-nav-link-padding-x: 0.5625rem;
   }
 }
 

@@ -67,6 +67,9 @@
   --bs-btn-color: #{$body-color};
   --bs-btn-hover-color: #{$body-color};
   --bs-btn-active-color: #{$body-color};
+  --bs-btn-disabled-border-color: var(--accent-color);
+  --bs-btn-disabled-bg: #{$accent-card-bg};
+  --bs-btn-disabled-color: #{$body-color};
   border-radius: $accent-button-border-radius;
 
   // Cosmo removes the focus shadow, which left keyboard focus invisible.

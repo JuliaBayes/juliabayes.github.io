@@ -4,6 +4,8 @@ $accent-card-bg: desaturate($body-bg, 6%);
 $tint-strength: 0.16;
 $package-tint-strength: 0.2;$border-color: rgba(255, 255, 255, 0.2);
 $diff-tint-strength: 20%;
+// The code colour is 4.6:1 on this panel; a stronger tint falls under 4.5:1.
+$details-tint-strength: 12%;
 $border-color-translucent: rgba(255, 255, 255, 0.15);
 // Inline code sits on a lighter background than the page, where Julia green
 // is 3.5:1.

@@ -13,7 +13,43 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/flexichains.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 15 Dec 2026 00:29:07 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 20:00:11 GMT</lastBuildDate>
+  <item>
+    <title>FlexiChains.jl v0.7.7</title>
+    <link>https://github.com/JuliaBayes/FlexiChains.jl/releases/tag/v0.7.7</link>
+    <guid isPermaLink="false">github-release:491769404</guid>
+    <pubDate>Mon, 21 Dec 2026 20:00:11 GMT</pubDate>
+    <category>FlexiChains.jl</category>
+    <description>&lt;p&gt;Documentation updates only. Merged pull requests: docs again (#441) (@penelopeysm)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;FlexiChains v0.7.7&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/FlexiChains.jl/compare/v0.7.6...v0.7.7&quot;&gt;Diff since v0.7.6&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Documentation updates only.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;docs again (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7164607566&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/FlexiChains.jl/issues/441&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/FlexiChains.jl/pull/441/hovercard&quot; href=&quot;https://github.com/JuliaBayes/FlexiChains.jl/pull/441&quot;&gt;#441&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>FlexiChains.jl v0.7.6</title>
+    <link>https://github.com/JuliaBayes/FlexiChains.jl/releases/tag/v0.7.6</link>
+    <guid isPermaLink="false">github-release:489429348</guid>
+    <pubDate>Sat, 19 Dec 2026 20:36:51 GMT</pubDate>
+    <category>FlexiChains.jl</category>
+    <description>&lt;p&gt;Documentation updates only. Merged pull requests: Silence summarystats warnings (#428) (@simonsteiger) Backport Parameter and Extra hash methods to v0.6 (#435) (@simonsteiger) Link to Wren docs in pf plots (#437) (@penelopeysm) Closed…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;FlexiChains v0.7.6&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/FlexiChains.jl/compare/v0.7.5...v0.7.6&quot;&gt;Diff since v0.7.5&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Documentation updates only.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Silence &lt;code&gt;summarystats&lt;/code&gt; warnings (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6822856990&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/FlexiChains.jl/issues/428&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/FlexiChains.jl/pull/428/hovercard&quot; href=&quot;https://github.com/JuliaBayes/FlexiChains.jl/pull/428&quot;&gt;#428&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Backport &lt;code&gt;Parameter&lt;/code&gt; and &lt;code&gt;Extra&lt;/code&gt; hash methods to v0.6 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7010426525&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/FlexiChains.jl/issues/435&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/FlexiChains.jl/pull/435/hovercard&quot; href=&quot;https://github.com/JuliaBayes/FlexiChains.jl/pull/435&quot;&gt;#435&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Link to Wren docs in pf plots (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7127020514&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/FlexiChains.jl/issues/437&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/FlexiChains.jl/pull/437/hovercard&quot; href=&quot;https://github.com/JuliaBayes/FlexiChains.jl/pull/437&quot;&gt;#437&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Closed issues:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Documentation: Pushforward plots (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7055379333&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/FlexiChains.jl/issues/436&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/FlexiChains.jl/issues/436/hovercard&quot; href=&quot;https://github.com/JuliaBayes/FlexiChains.jl/issues/436&quot;&gt;#436&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>FlexiChains.jl v0.6.46</title>
     <link>https://github.com/JuliaBayes/FlexiChains.jl/releases/tag/v0.6.46</link>

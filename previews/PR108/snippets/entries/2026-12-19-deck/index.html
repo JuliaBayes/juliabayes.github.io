@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -82,14 +82,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-63e020bb3453c0796ae1471d3fb7052b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-82b15c358ab7eb45c3796063829996d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-04652d19843ec32c170cdd9353946061.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-82b15c358ab7eb45c3796063829996d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-3ae71c016bbe9c40003ba6dcf42ebdc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-57bc5b84b3db7f3cd8042724e09dade7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-3ae71c016bbe9c40003ba6dcf42ebdc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -494,31 +494,36 @@ Where does the €908.13 come from?
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Distributions</span>: Hypergeometric, DiscreteNonParametric</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">deck</span>(n, k)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> <span class="fl">2</span>n <span class="op">-</span> k</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> <span class="fu">collect</span>(<span class="fu">max</span>(<span class="fl">0</span>, k <span class="op">-</span> n)<span class="op">:</span><span class="fu">min</span>(k, n))</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    ways <span class="op">=</span> <span class="fu">binomial</span>.(<span class="fu">big</span>(m), n <span class="op">.-</span> h)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    actual <span class="op">=</span> <span class="fu">Hypergeometric</span>(n, n, k)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    equal <span class="op">=</span> <span class="fu">DiscreteNonParametric</span>(h, <span class="fu">Float64</span>.(ways <span class="op">.//</span> <span class="fu">sum</span>(ways)))</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (; n, k, m, h, ways, actual, equal)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">deal</span>(n, k, t, prior)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    hidden <span class="op">~</span> prior</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">~</span> <span class="fu">Hypergeometric</span>(n <span class="op">-</span> hidden, n <span class="op">-</span> k <span class="op">+</span> hidden, t)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">black</span>(d, r, b, prior)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="fu">deal</span>(d.n, d.k, r <span class="op">+</span> b, prior) <span class="op">|</span> (; seen<span class="op">=</span>r)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    logw <span class="op">=</span> [<span class="fu">logjoint</span>(model, <span class="fu">VarNamedTuple</span>(hidden<span class="op">=</span>j)) for j <span class="kw">in</span> d.h]</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> <span class="fu">exp</span>.(logw <span class="op">.-</span> <span class="fu">maximum</span>(logw))</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    left <span class="op">=</span> d.n <span class="op">-</span> d.k <span class="op">.+</span> d.h <span class="op">.-</span> b</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">sum</span>(w <span class="op">.*</span> left) <span class="op">/</span> (<span class="fu">sum</span>(w) <span class="op">*</span> (d.m <span class="op">-</span> r <span class="op">-</span> b))</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="fu">deck</span>(<span class="fl">26</span>, <span class="fl">2</span>)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">black</span>(d, <span class="fl">25</span>, <span class="fl">24</span>, d.actual), <span class="fu">black</span>(d, <span class="fl">25</span>, <span class="fl">24</span>, d.equal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">deck</span>(n_each, n_hidden)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    n_visible <span class="op">=</span> <span class="fl">2</span>n_each <span class="op">-</span> n_hidden</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    lo <span class="op">=</span> <span class="fu">max</span>(<span class="fl">0</span>, n_hidden <span class="op">-</span> n_each)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    red_counts <span class="op">=</span> <span class="fu">collect</span>(lo<span class="op">:</span><span class="fu">min</span>(n_hidden, n_each))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ways <span class="op">=</span> <span class="fu">binomial</span>.(<span class="fu">big</span>(n_visible), n_each <span class="op">.-</span> red_counts)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    actual <span class="op">=</span> <span class="fu">Hypergeometric</span>(n_each, n_each, n_hidden)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    equal <span class="op">=</span> <span class="fu">DiscreteNonParametric</span>(red_counts, <span class="fu">Float64</span>.(ways <span class="op">.//</span> <span class="fu">sum</span>(ways)))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (; n_each, n_hidden, n_visible, red_counts, ways, actual, equal)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">deal</span>(n_each, n_hidden, n_seen, prior)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    hidden_red <span class="op">~</span> prior</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    reds <span class="op">=</span> n_each <span class="op">-</span> hidden_red</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    blacks <span class="op">=</span> n_each <span class="op">-</span> (n_hidden <span class="op">-</span> hidden_red)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    seen_red <span class="op">~</span> <span class="fu">Hypergeometric</span>(reds, blacks, n_seen)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">p_black</span>(d, reds, blacks, prior)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    n_seen <span class="op">=</span> reds <span class="op">+</span> blacks</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="fu">deal</span>(d.n_each, d.n_hidden, n_seen, prior) <span class="op">|</span> (; seen_red<span class="op">=</span>reds)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    logw <span class="op">=</span> [<span class="fu">logjoint</span>(model, <span class="pp">@vnt</span>(hidden_red)) for hidden_red <span class="kw">in</span> d.red_counts]</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> <span class="fu">exp</span>.(logw <span class="op">.-</span> <span class="fu">maximum</span>(logw))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    black_left <span class="op">=</span> d.n_each <span class="op">-</span> d.n_hidden <span class="op">.+</span> d.red_counts <span class="op">.-</span> blacks</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">sum</span>(w <span class="op">.*</span> black_left) <span class="op">/</span> (<span class="fu">sum</span>(w) <span class="op">*</span> (d.n_visible <span class="op">-</span> n_seen))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="fu">deck</span>(<span class="fl">26</span>, <span class="fl">2</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">p_black</span>(d, <span class="fl">25</span>, <span class="fl">24</span>, d.actual), <span class="fu">p_black</span>(d, <span class="fl">25</span>, <span class="fl">24</span>, d.equal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<p>There are only three possible values of <code>hidden_red</code>. We pass each one to <code>logjoint</code> with <code>@vnt(hidden_red)</code> and normalise the weights.</p>
 <p>The actual probability of black is <strong>two-thirds</strong>. Our decidedly dodgy prior gives us <strong>a half</strong>.</p>
 <p>Why do we care? Under the second prior, <span class="math inline">\(q\)</span> is the fraction of surviving sequences that have black next. If a fraction <span class="math inline">\(q\)</span> of the money backs black and the rest backs red, our net stake on black is <span class="math inline">\(2q-1\)</span> times our balance. A negative stake means we bet on red.</p>
 <p>So the first strategy bets a third of the money on black. The second bets nothing.</p>
@@ -530,15 +535,15 @@ Where does the €908.13 come from?
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Printf</span>: @sprintf</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">play</span>(d, prior, cards)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> b <span class="op">=</span> <span class="fl">0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    reds <span class="op">=</span> blacks <span class="op">=</span> <span class="fl">0</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    cash <span class="op">=</span> [<span class="fl">100.0</span>]</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> card <span class="kw">in</span> cards</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        q <span class="op">=</span> <span class="fu">black</span>(d, r, b, prior)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        q <span class="op">=</span> <span class="fu">p_black</span>(d, reds, blacks, prior)</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">push!</span>(cash, <span class="fu">last</span>(cash) <span class="op">*</span> <span class="fl">2</span> <span class="op">*</span> (card <span class="op">==</span> <span class="ch">'B'</span> ? q <span class="op">:</span> <span class="fl">1</span> <span class="op">-</span> q))</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> card <span class="op">==</span> <span class="ch">'B'</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            b <span class="op">+=</span> <span class="fl">1</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            blacks <span class="op">+=</span> <span class="fl">1</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            r <span class="op">+=</span> <span class="fl">1</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            reds <span class="op">+=</span> <span class="fl">1</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cash</span>
@@ -551,33 +556,53 @@ Where does the €908.13 come from?
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    xticks<span class="op">=</span><span class="fl">42</span><span class="op">:</span><span class="fl">50</span>, yticks<span class="op">=</span><span class="fl">200</span><span class="op">:</span><span class="fl">50</span><span class="op">:</span><span class="fl">450</span>, xgridvisible<span class="op">=</span><span class="cn">false</span>)</span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>prefix <span class="op">=</span> <span class="st">"RB"</span><span class="op">^</span><span class="fl">24</span> <span class="op">*</span> <span class="st">"R"</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (prior, colour, line, label, ends) <span class="kw">in</span> [</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>strategies <span class="op">=</span> [</span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    (d.actual, navy, <span class="op">:</span>solid, <span class="st">"Actual prior"</span>, [(<span class="ch">'B'</span>, <span class="st">"Black"</span>), (<span class="ch">'R'</span>, <span class="st">"Red"</span>)]),</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    (d.equal, blue, <span class="op">:</span>dash, <span class="st">"Equal payouts"</span>, [(<span class="ch">'B'</span>, <span class="st">"Either"</span>)]),</span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    cash <span class="op">=</span> <span class="fu">play</span>(d, prior, prefix)</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatterlines!</span>(ax, <span class="fl">42</span><span class="op">:</span><span class="fl">49</span>, cash[<span class="fl">43</span><span class="op">:</span><span class="fl">50</span>]; color<span class="op">=</span>colour, linestyle<span class="op">=</span>line,</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        linewidth<span class="op">=</span><span class="fl">3</span>, markersize<span class="op">=</span><span class="fl">10</span>, label)</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (card, result) <span class="kw">in</span> ends</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        final <span class="op">=</span> <span class="fu">last</span>(<span class="fu">play</span>(d, prior, prefix <span class="op">*</span> card))</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="fu">lines!</span>(ax, <span class="fl">49</span><span class="op">:</span><span class="fl">50</span>, [<span class="fu">last</span>(cash), final]; color<span class="op">=</span>colour,</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>            linestyle<span class="op">=</span>line, linewidth<span class="op">=</span><span class="fl">3</span>)</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        <span class="fu">scatter!</span>(ax, <span class="fl">50</span>, final; color<span class="op">=</span>colour, markersize<span class="op">=</span><span class="fl">13</span>)</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        <span class="fu">text!</span>(ax, <span class="fl">50</span>, final; text<span class="op">=</span><span class="pp">@sprintf</span>(<span class="st">"%s  €%.2f"</span>, result, final),</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span>colour, offset<span class="op">=</span>(<span class="fl">12</span>, <span class="fl">0</span>), align<span class="op">=</span>(<span class="op">:</span>left, <span class="op">:</span>center), font<span class="op">=:</span>bold)</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="fu">limits!</span>(ax, <span class="fl">41.8</span>, <span class="fl">53.8</span>, <span class="fl">185</span>, <span class="fl">480</span>)</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="fu">hidespines!</span>(ax, <span class="op">:</span>t, <span class="op">:</span>r)</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="fu">axislegend</span>(ax; position<span class="op">=:</span>lt, framevisible<span class="op">=</span><span class="cn">false</span>, patchsize<span class="op">=</span>(<span class="fl">42</span>, <span class="fl">18</span>))</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(<span class="st">"deck.svg"</span>, fig)</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (prior, colour, line, label, ends) <span class="kw">in</span> strategies</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    cash <span class="op">=</span> <span class="fu">play</span>(d, prior, prefix)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatterlines!</span>(ax, <span class="fl">42</span><span class="op">:</span><span class="fl">49</span>, cash[<span class="fl">43</span><span class="op">:</span><span class="fl">50</span>]; color<span class="op">=</span>colour, linestyle<span class="op">=</span>line,</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        linewidth<span class="op">=</span><span class="fl">3</span>, markersize<span class="op">=</span><span class="fl">10</span>, label)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (card, result) <span class="kw">in</span> ends</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        final <span class="op">=</span> <span class="fu">last</span>(<span class="fu">play</span>(d, prior, prefix <span class="op">*</span> card))</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        <span class="fu">lines!</span>(ax, <span class="fl">49</span><span class="op">:</span><span class="fl">50</span>, [<span class="fu">last</span>(cash), final]; color<span class="op">=</span>colour,</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>            linestyle<span class="op">=</span>line, linewidth<span class="op">=</span><span class="fl">3</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        <span class="fu">scatter!</span>(ax, <span class="fl">50</span>, final; color<span class="op">=</span>colour, markersize<span class="op">=</span><span class="fl">13</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        <span class="fu">text!</span>(ax, <span class="fl">50</span>, final; text<span class="op">=</span><span class="pp">@sprintf</span>(<span class="st">"%s  €%.2f"</span>, result, final),</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span>colour, offset<span class="op">=</span>(<span class="fl">12</span>, <span class="fl">0</span>), align<span class="op">=</span>(<span class="op">:</span>left, <span class="op">:</span>center), font<span class="op">=:</span>bold)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="fu">limits!</span>(ax, <span class="fl">41.8</span>, <span class="fl">53.8</span>, <span class="fl">185</span>, <span class="fl">480</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="fu">hidespines!</span>(ax, <span class="op">:</span>t, <span class="op">:</span>r)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="fu">axislegend</span>(ax; position<span class="op">=:</span>lt, framevisible<span class="op">=</span><span class="cn">false</span>, patchsize<span class="op">=</span>(<span class="fl">42</span>, <span class="fl">18</span>))</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(<span class="st">"deck.svg"</span>, fig)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <p>In fact, the second strategy leaves you with <strong>€304.70</strong> whatever order I deal the cards in.</p>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">guarantee</span>(d) <span class="op">=</span> <span class="fu">Float64</span>(<span class="fl">100</span> <span class="op">*</span> <span class="fu">big</span>(<span class="fl">2</span>)<span class="op">^</span>d.m <span class="op">//</span> <span class="fu">sum</span>(d.ways))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">guarantee</span>(d) <span class="op">=</span> <span class="fu">Float64</span>(<span class="fl">100</span> <span class="op">*</span> <span class="fu">big</span>(<span class="fl">2</span>)<span class="op">^</span>d.n_visible <span class="op">//</span> <span class="fu">sum</span>(d.ways))</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">guarantee</span>(<span class="fu">deck</span>(<span class="fl">26</span>, <span class="fl">0</span>)), <span class="fu">guarantee</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<details>
+<summary class="text-body">
+Hang on, did we just price an option?
+</summary>
+<p>Keep score. Add one for black and subtract one for red. A €1 bet on black earns you exactly the change in the score, in euros. With two cards in my pocket, the only possible final scores are <span class="math inline">\(-2\)</span>, <span class="math inline">\(0\)</span> and <span class="math inline">\(2\)</span>.</p>
+<p>Draw the full <a href="https://ow3.math.rutgers.edu/courses/495/495f06/495lecture8.pdf">binomial tree</a>, including the impossible branches. Let’s price a digital option that pays €1 if we finish on any of those three scores and nothing otherwise.</p>
+<p>Suppose you need <span class="math inline">\(V_B\)</span> after a black card and <span class="math inline">\(V_R\)</span> after a red one. With a balance of <span class="math inline">\(V\)</span> and a signed stake of <span class="math inline">\(\Delta\)</span> on black, you’ll have <span class="math inline">\(V+\Delta\)</span> or <span class="math inline">\(V-\Delta\)</span>. So the price and the hedge are</p>
+<p><span class="math display">\[
+\begin{aligned}
+V &amp;= \tfrac12(V_B+V_R),\\
+\Delta &amp;= \tfrac12(V_B-V_R).
+\end{aligned}
+\]</span></p>
+<p>Those halves come from my offer of even money. I didn’t say the two colours were equally likely.</p>
+<p>Work backwards 50 times and each of the <span class="math inline">\(S\)</span> possible colour sequences contributes <span class="math inline">\(1/2^{50}\)</span> euros to the price. Your €100 buys <span class="math inline">\(100\times 2^{50}/S\)</span> options, worth €304.70 whatever I deal.</p>
+<p>Now <span class="math inline">\(V_B\)</span> and <span class="math inline">\(V_R\)</span> are proportional to the number of possible continuations after black and red respectively. So with <code>equal</code>, <span class="math inline">\(q=V_B/(V_B+V_R)\)</span> and <span class="math inline">\(\Delta/V=2q-1\)</span>. That’s exactly the fraction Wren told us to bet.</p>
+<p>After 25 reds and 24 blacks the score is <span class="math inline">\(-1\)</span>. Black takes you to zero, red to <span class="math inline">\(-2\)</span>. Both pay €1, so <span class="math inline">\(\Delta=0\)</span>.</p>
+<p>The technical term for doing absolutely sod all on the last card is <em>delta hedging</em>.</p>
 </details>
 <p>One last question.</p>
 <p>I’ll need my €100 back whatever happens. <strong>What’s the best chance you have of finishing with at least €400 before you repay me?</strong></p>
@@ -597,16 +622,16 @@ Oh, go on then.
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">chance</span>(d, target<span class="op">::</span><span class="dt">Integer</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    target <span class="op">&lt;=</span> <span class="fl">100</span> <span class="op">&amp;&amp;</span> <span class="cf">return</span> <span class="fl">1.0</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    budget <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> (<span class="fu">big</span>(<span class="fl">2</span>)<span class="op">^</span>d.m <span class="op">-</span> <span class="fu">sum</span>(d.ways))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    budget <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> (<span class="fu">big</span>(<span class="fl">2</span>)<span class="op">^</span>d.n_visible <span class="op">-</span> <span class="fu">sum</span>(d.ways))</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    slots <span class="op">=</span> budget <span class="op">÷</span> (target <span class="op">-</span> <span class="fl">100</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    copies <span class="op">=</span> <span class="fu">binomial</span>.(<span class="fu">big</span>(d.k), d.h)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    copies <span class="op">=</span> <span class="fu">binomial</span>.(<span class="fu">big</span>(d.n_hidden), d.red_counts)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    wins <span class="op">=</span> <span class="fu">big</span>(<span class="fl">0</span>)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fu">sortperm</span>(copies; rev<span class="op">=</span><span class="cn">true</span>)</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        take <span class="op">=</span> <span class="fu">min</span>(slots, d.ways[i])</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        wins <span class="op">+=</span> take <span class="op">*</span> copies[i]</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        slots <span class="op">-=</span> take</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">Float64</span>(wins <span class="op">//</span> <span class="fu">binomial</span>(<span class="fu">big</span>(<span class="fl">2</span> <span class="op">*</span> d.n), d.n))</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">Float64</span>(wins <span class="op">//</span> <span class="fu">binomial</span>(<span class="fu">big</span>(<span class="fl">2</span> <span class="op">*</span> d.n_each), d.n_each))</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">chance</span>(d, <span class="fl">400</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

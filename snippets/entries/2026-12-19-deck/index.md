@@ -79,31 +79,38 @@ We'll condition on the number of reds we've seen and average over the possible c
 using Wren
 using Distributions: Hypergeometric, DiscreteNonParametric
 
-function deck(n, k)
-    m = 2n - k
-    h = collect(max(0, k - n):min(k, n))
-    ways = binomial.(big(m), n .- h)
-    actual = Hypergeometric(n, n, k)
-    equal = DiscreteNonParametric(h, Float64.(ways .// sum(ways)))
-    return (; n, k, m, h, ways, actual, equal)
+function deck(n_each, n_hidden)
+    n_visible = 2n_each - n_hidden
+    lo = max(0, n_hidden - n_each)
+    red_counts = collect(lo:min(n_hidden, n_each))
+    ways = binomial.(big(n_visible), n_each .- red_counts)
+    actual = Hypergeometric(n_each, n_each, n_hidden)
+    equal = DiscreteNonParametric(red_counts, Float64.(ways .// sum(ways)))
+    return (; n_each, n_hidden, n_visible, red_counts, ways, actual, equal)
 end
 
-@wren function deal(n, k, t, prior)
-    hidden ~ prior
-    seen ~ Hypergeometric(n - hidden, n - k + hidden, t)
+@wren function deal(n_each, n_hidden, n_seen, prior)
+    hidden_red ~ prior
+    reds = n_each - hidden_red
+    blacks = n_each - (n_hidden - hidden_red)
+    seen_red ~ Hypergeometric(reds, blacks, n_seen)
 end
 
-function black(d, r, b, prior)
-    model = deal(d.n, d.k, r + b, prior) | (; seen=r)
-    logw = [logjoint(model, VarNamedTuple(hidden=j)) for j in d.h]
+function p_black(d, reds, blacks, prior)
+    n_seen = reds + blacks
+    model = deal(d.n_each, d.n_hidden, n_seen, prior) | (; seen_red=reds)
+    logw = [logjoint(model, @vnt(hidden_red)) for hidden_red in d.red_counts]
     w = exp.(logw .- maximum(logw))
-    left = d.n - d.k .+ d.h .- b
-    return sum(w .* left) / (sum(w) * (d.m - r - b))
+    black_left = d.n_each - d.n_hidden .+ d.red_counts .- blacks
+    return sum(w .* black_left) / (sum(w) * (d.n_visible - n_seen))
 end
 
 d = deck(26, 2)
-black(d, 25, 24, d.actual), black(d, 25, 24, d.equal)
+p_black(d, 25, 24, d.actual), p_black(d, 25, 24, d.equal)
 ```
+
+There are only three possible values of `hidden_red`.
+We pass each one to `logjoint` with `@vnt(hidden_red)` and normalise the weights.
 
 The actual probability of black is **two-thirds**.
 Our decidedly dodgy prior gives us **a half**.
@@ -125,15 +132,15 @@ using CairoMakie
 using Printf: @sprintf
 
 function play(d, prior, cards)
-    r = b = 0
+    reds = blacks = 0
     cash = [100.0]
     for card in cards
-        q = black(d, r, b, prior)
+        q = p_black(d, reds, blacks, prior)
         push!(cash, last(cash) * 2 * (card == 'B' ? q : 1 - q))
         if card == 'B'
-            b += 1
+            blacks += 1
         else
-            r += 1
+            reds += 1
         end
     end
     return cash
@@ -146,10 +153,11 @@ ax = Axis(fig[1, 1]; title="One card left. Do you bet?",
     xticks=42:50, yticks=200:50:450, xgridvisible=false)
 
 prefix = "RB"^24 * "R"
-for (prior, colour, line, label, ends) in [
+strategies = [
     (d.actual, navy, :solid, "Actual prior", [('B', "Black"), ('R', "Red")]),
     (d.equal, blue, :dash, "Equal payouts", [('B', "Either")]),
 ]
+for (prior, colour, line, label, ends) in strategies
     cash = play(d, prior, prefix)
     scatterlines!(ax, 42:49, cash[43:50]; color=colour, linestyle=line,
         linewidth=3, markersize=10, label)
@@ -172,9 +180,48 @@ fig
 In fact, the second strategy leaves you with **€304.70** whatever order I deal the cards in.
 
 ```{.julia .cell-code}
-guarantee(d) = Float64(100 * big(2)^d.m // sum(d.ways))
+guarantee(d) = Float64(100 * big(2)^d.n_visible // sum(d.ways))
 guarantee(deck(26, 0)), guarantee(d)
 ```
+
+<details>
+<summary class="text-body">Hang on, did we just price an option?</summary>
+
+Keep score. Add one for black and subtract one for red.
+A €1 bet on black earns you exactly the change in the score, in euros.
+With two cards in my pocket, the only possible final scores are $-2$, $0$ and $2$.
+
+Draw the full [binomial tree](https://ow3.math.rutgers.edu/courses/495/495f06/495lecture8.pdf), including the impossible branches.
+Let's price a digital option that pays €1 if we finish on any of those three scores and nothing otherwise.
+
+Suppose you need $V_B$ after a black card and $V_R$ after a red one.
+With a balance of $V$ and a signed stake of $\Delta$ on black, you'll have $V+\Delta$ or $V-\Delta$.
+So the price and the hedge are
+
+$$
+\begin{aligned}
+V &= \tfrac12(V_B+V_R),\\
+\Delta &= \tfrac12(V_B-V_R).
+\end{aligned}
+$$
+
+Those halves come from my offer of even money.
+I didn't say the two colours were equally likely.
+
+Work backwards 50 times and each of the $S$ possible colour sequences contributes $1/2^{50}$ euros to the price.
+Your €100 buys $100\times 2^{50}/S$ options, worth €304.70 whatever I deal.
+
+Now $V_B$ and $V_R$ are proportional to the number of possible continuations after black and red respectively.
+So with `equal`, $q=V_B/(V_B+V_R)$ and $\Delta/V=2q-1$.
+That's exactly the fraction Wren told us to bet.
+
+After 25 reds and 24 blacks the score is $-1$.
+Black takes you to zero, red to $-2$.
+Both pay €1, so $\Delta=0$.
+
+The technical term for doing absolutely sod all on the last card is *delta hedging*.
+
+</details>
 
 One last question.
 
@@ -206,16 +253,16 @@ Then we promote as many of the others as we can afford, breaking ties however we
 ```{.julia .cell-code}
 function chance(d, target::Integer)
     target <= 100 && return 1.0
-    budget = 100 * (big(2)^d.m - sum(d.ways))
+    budget = 100 * (big(2)^d.n_visible - sum(d.ways))
     slots = budget ÷ (target - 100)
-    copies = binomial.(big(d.k), d.h)
+    copies = binomial.(big(d.n_hidden), d.red_counts)
     wins = big(0)
     for i in sortperm(copies; rev=true)
         take = min(slots, d.ways[i])
         wins += take * copies[i]
         slots -= take
     end
-    return Float64(wins // binomial(big(2 * d.n), d.n))
+    return Float64(wins // binomial(big(2 * d.n_each), d.n_each))
 end
 
 chance(d, 400)

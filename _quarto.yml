@@ -16,7 +16,8 @@ project:
     # The font licence asks that it ships with the fonts. Quarto copies the
     # fonts themselves from the url() in theming/rules/_fonts.scss.
     - theming/fonts/LICENSE.txt
-    # The same goes for the callout icons in theming/rules/_callouts.scss.
+    # The same goes for the icons in theming/rules/_callouts.scss and
+    # theming/rules/_blockquotes.scss.
     - theming/icons/LICENSE.txt
     - "snippets/entries/**/Project.toml"
     - "snippets/entries/**/Manifest.toml"

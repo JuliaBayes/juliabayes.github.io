@@ -9,15 +9,25 @@ $code-fold-border-color: mix($body-color, $accent-card-bg, 22%);
   border: $accent-border-width solid $code-fold-border-color;
   border-radius: $accent-button-border-radius;
 
+  // The caret is positioned absolutely: as a flex container, the summary
+  // would make every text run and code element a separate flex item.
   > summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    display: block;
+    position: relative;
+    padding-right: 1.5rem;
+    color: var(--bs-body-color);
     font-weight: 700;
     list-style: none;
     cursor: pointer;
     overflow-wrap: anywhere;
+
+    // Long identifiers need to wrap before they push the caret off screen.
+    // Bootstrap sets `word-wrap` on code, which overrides the inherited value.
+    code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background-color: transparent;
+    }
 
     &::-webkit-details-marker {
       display: none;
@@ -26,7 +36,9 @@ $code-fold-border-color: mix($body-color, $accent-card-bg, 22%);
     &::after {
       @include callout-icon("caret-down");
       content: "";
-      flex: none;
+      position: absolute;
+      top: calc(50% - 0.5rem);
+      right: 0;
       width: 1rem;
       height: 1rem;
       background-color: currentColor;
@@ -35,7 +47,7 @@ $code-fold-border-color: mix($body-color, $accent-card-bg, 22%);
     }
 
     &:focus-visible {
-      outline: 2px solid $code-fold-border-color;
+      outline: 2px solid currentColor;
       outline-offset: 2px;
       border-radius: 0.25rem;
     }

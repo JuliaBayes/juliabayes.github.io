@@ -1,0 +1,8 @@
+[deps]
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
+
+[compat]
+CairoMakie = "0.15"
+Wren = "0.2"
+julia = "1.13"

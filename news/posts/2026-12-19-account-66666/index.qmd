@@ -1,0 +1,666 @@
+---
+title: "Account 66666"
+description: "A final-round interview at Buryings Bank"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"What was the bank's largest single loss last year?"
+
+"By trade date or settlement date?"
+
+"Date of discovery."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+Draw $\theta$ uniformly on $(0,1)$ once for the desk.
+Given $\theta$, trades are independent.
+
+- With probability $\theta$ a trade is **matched**. It wins for certain.
+- Otherwise it is **unmatched**. An independent fair coin decides whether it wins.
+
+The desk chooses the stake before learning the type.
+A win returns twice the stake, including the stake itself.
+A loss returns nothing.
+
+An audit of 666 consecutive trades finds 444 wins and 222 losses.
+The trade types are missing.
+The audit period was fixed in advance.
+
+For its next book the desk starts at £1, doubles after every loss and stops at the first win.
+There is no interest, no limit on the stake and no intervening income.
+The bank advances each stake in full before the outcome is known.
+Let $C$ be the peak amount outstanding, in pounds, including the winning stake just before it pays out.
+
+**Questions**
+
+1. Does the book close almost surely? Find the profit on closure and the expected number of trades given $\theta$.
+2. Given the audit, find the posterior mean of $\theta$ and the probability that none of the 666 trades was matched. Use Wren to find the probability that the book needs more than £65,535.
+3. Find $\mathbb E[C\mid\theta]$ and the posterior mean of $C$. Would another 666 ordinary wins change whether the latter is finite?
+4. Before the book starts, an independent check certifies that a single additional trade, specified in advance, was matched. The check is infallible. Find the new posterior mean of $C$.
+5. Instead, the check always certifies a match and also certifies an unmatched trade with probability $\varepsilon>0$. You observe only the certificate. What happens to your answer?
+
+The additional trade uses the same $\theta$ and is separate from the book.
+Show your working throughout.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Closing the book**
+
+Given $\theta$ the loss probability is $q=(1-\theta)/2$.
+The waiting time to the first win is geometric with mean $2/(1+\theta)<2$.
+The book closes almost surely.
+
+After $\ell$ losses the advances total $C=2^{\ell+1}-1$.
+The win returns $2^{\ell+1}$, leaving **£1**.
+
+**2. The audit**
+
+Let $K$ count matches among $n=666$ trades and let $d=222$ be the observed loss count.
+Integrating the uniform prior gives $K$ a uniform distribution on $0,\ldots,n$.
+Given $K=k$, losses are binomial with $n-k$ trials and probability $1/2$.
+
+For $k=0,\ldots,n-d$, normalise the following weights to sum to one.
+
+$$
+w_k\propto \binom{n-k}{d}2^{-(n-k)}.
+$$
+
+Given $K=k$, the loss count gives no further information about $\theta$.
+The conditional posterior is
+
+$$
+\mathrm{Beta}(k+1,n-k+1).
+$$
+
+Thus the posterior mean $a$ of $\theta$ is the weighted mean of $(k+1)/(n+2)$.
+We get $a\approx0.33233533$ and $w_0\approx6.824\times10^{-19}$.
+
+A credit line of £65,535 funds 16 stakes.
+Needing more requires 16 initial losses.
+Given $K=k$, their probability is
+
+$$
+2^{-16}\prod_{i=0}^{15}
+\frac{n-k+1+i}{n+2+i}.
+$$
+
+Averaging over $k$ gives approximately $3.369\times10^{-8}$.
+See **Reconstruct the blotter** and **Ring Treasury** for the Wren calculations.
+
+**3. The mean advance**
+
+Stake $2^j$ is required with probability $q^j$.
+Summing non-negative contributions gives
+
+$$
+\mathbb E[C\mid\theta]
+=\sum_{j=0}^\infty(1-\theta)^j
+=\frac1\theta.
+$$
+
+The posterior density $f$ of $\theta$ is proportional to
+
+$$
+(1+\theta)^{444}(1-\theta)^{222}.
+$$
+
+It has a strictly positive limit at zero, so integrating $f(\theta)/\theta$ gives **infinity**.
+Any finite number of further wins preserves that positive limit.
+
+**4. Perfect certification**
+
+A certificate has likelihood $\theta$.
+The updated density is $\theta f(\theta)/a$.
+The factor $\theta$ cancels when taking the expectation of $1/\theta$, giving $1/a$, about **£3.009009**.
+
+**5. Imperfect certification**
+
+Now the likelihood is $\theta+\varepsilon(1-\theta)$.
+Its limit at zero is $\varepsilon$.
+The posterior mean of $C$ is again **infinite** for any positive false positive rate.
+
+</details>
+
+## The Singapore office
+
+Buryings is a merchant bank of considerable antiquity.
+The interview takes place beneath a portrait of one of the founding partners.
+
+"Is he still involved in the business?"
+
+"Very much so. He's just gone to get the coffees."
+
+Your interviewer is called Mammon.
+He runs the bank's exceptionally profitable arbitrage desk in Singapore.
+
+"We buy a contract in one market and sell it in another at a slightly higher price."
+
+"How often can you do that?"
+
+"That's what we'd like you to estimate."
+
+"And if there's nobody to take the other side?"
+
+"We take a view."
+
+"On what?"
+
+"Whether there'll be somebody along in a minute."
+
+## An error of judgement
+
+Here's a simplified account of the business.
+
+Sometimes both legs of a trade are lined up.
+We'll call that a *match*.
+A matched trade wins.
+
+The rest of the time the desk has a punt.
+A punt wins with probability a half.
+
+In either case you put up the stake first.
+If you win you get twice your stake back.
+If you lose you get nothing.
+
+The probability of finding a match is $\theta$.
+We draw it once, uniformly between zero and one.
+Given $\theta$, every trade is independent.
+You have to put the money up before you know whether you've got a match.
+
+Mammon shows you the procedure for opening a new book.
+
+Put a pound on.
+If you win, close the book.
+If you lose, put the loss in account 66666 and put two pounds on.
+Keep doubling until you win, clear the account and book the profit.
+
+"What's account 66666?"
+
+"That's where we put mistakes."
+
+"Whose?"
+
+"So far, the bank's."
+
+**Does the book ever close? How long does it take on average, given $\theta$? What's the profit?**
+
+<details>
+<summary class="text-body mb-2"><strong>Clear the account</strong></summary>
+
+The only way to lose is to have a punt and lose it.
+
+$$
+q=P(\text{loss}\mid\theta)=\frac{1-\theta}{2}.
+$$
+
+The chance we still haven't won after $r$ trades is $q^r$, which goes to zero.
+The number of trades, including the win, is geometric with mean
+
+$$
+\frac1{1-q}=\frac2{1+\theta}.
+$$
+
+Fewer than two.
+
+Say we lose the first three.
+We've borrowed £1, £2 and £4, all of which we've lost.
+We borrow a further £8 and win.
+The bank gets its £15 back and we're left with a pound.
+
+In general, after $\ell$ losses we have to borrow a total of
+
+$$
+1+2+\cdots+2^\ell=2^{\ell+1}-1
+$$
+
+pounds.
+Our last trade returns $2^{\ell+1}$.
+
+**A pound. Every time.**
+
+"Is it worth going to all that trouble for a pound?"
+
+"You'd be surprised what you can buy for a pound."
+
+</details>
+
+## The blotter
+
+The auditors have produced a record of 666 consecutive trades.
+They picked the dates before any of the trades took place.
+
+444 wins.
+222 losses.
+
+"Which ones were matched?"
+
+"There's a column for that."
+
+"It's empty."
+
+"We didn't want to prejudice the audit."
+
+The figure we want is the posterior mean of $\theta$.
+Whilst we're at it, what's the probability that this internationally renowned arbitrage desk **didn't manage a single arbitrage**?
+
+<details>
+<summary class="text-body mb-2">A hint from the auditors</summary>
+
+If you knew how often they had a punt, how many times would you expect them to lose?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Reconstruct the blotter</strong></summary>
+
+Let's call the number of matches $K$.
+We have no idea which trades they were.
+Rather nicely, we don't need to.
+
+We drew $\theta$ uniformly and had 666 goes at finding a match.
+That gives $K$ a beta-binomial distribution with both shape parameters equal to one.
+Every count from zero to 666 is equally likely before we see the losses.
+
+If we had $k$ matches, we had $666-k$ punts.
+Every one of our 222 losses came from those punts.
+
+That's the whole model in [Wren](https://juliabayes.org/Wren.jl/).
+
+```{julia}
+using Wren
+using Distributions: BetaBinomial, Binomial
+
+@wren function blotter(n)
+    matched ~ BetaBinomial(n, 1, 1)
+    losses ~ Binomial(n - matched, 0.5)
+end
+
+n, lost = 666, 222
+file = blotter(n) | (; losses=lost)
+ks = 0:(n - lost)
+lw = [logjoint(file, VarNamedTuple(matched=k)) for k in ks]
+w = exp.(lw .- maximum(lw))
+w ./= sum(w);
+```
+
+We've conditioned on the number of losses.
+The only unknown in the model is the number of matches.
+There are 445 possibilities, which is a fairly modest workload, even for the bank's computer.
+
+We get the log joint probability at each value.
+Subtract the largest before exponentiating and normalise.
+
+Now suppose we did have $k$ matches.
+The posterior for $\theta$ would be
+
+$$
+\mathrm{Beta}(k+1,n-k+1).
+$$
+
+Once we know how many punts there were, the results of those fair coin tosses tell us absolutely nothing else about $\theta$.
+
+So take the mean of each beta distribution and weight it by the corresponding probability we just got from Wren.
+
+```{julia}
+using Printf
+edge = sum(w .* (ks .+ 1)) / (n + 2)
+@printf("P(no matches) = %.6g\n", first(w))
+@printf("Mean edge     = %.8f", edge)
+```
+
+About a third of the trades are matched, in expectation.
+The probability that all 666 trades were the work of a man in a blazer tossing a coin is about $6.8\times10^{-19}$.
+
+"Shall I round that to zero?"
+
+**Please don't.**
+
+</details>
+
+## A modest overdraft
+
+London will advance the stakes.
+It has offered the desk a credit line of £65,535.
+
+"Is that a particularly significant number?"
+
+"We asked IT how much the field would hold."
+
+The desk draws each stake in full before it trades.
+There are no fees, no interest and no other money coming in.
+
+**What's the probability they'll be on the phone asking for more?**
+
+<details>
+<summary class="text-body mb-2"><strong>Ring Treasury</strong></summary>
+
+The first 16 stakes add up to $2^{16}-1$, which is precisely what we've been offered.
+
+We can afford to lose 15 times and win on the sixteenth.
+If we lose the sixteenth we need another £65,536.
+
+All 16 trades have to be punts and we have to lose every one of them.
+
+For each possible number of matches $k$ on the old blotter, we've got a beta posterior for $\theta$.
+Use it to predict the number of matches in the next 16 trades.
+
+Same model, slightly better informed prior.
+
+```{julia}
+@wren function next_orders(n, k, r)
+    matched ~ BetaBinomial(r, k + 1, n - k + 1)
+    losses ~ Binomial(r - matched, 0.5)
+end
+
+function breach(r)
+    function chance(k)
+        m = next_orders(n, k, r) | (; losses=r)
+        return exp(logjoint(m, VarNamedTuple(matched=0)))
+    end
+    return sum(w .* chance.(ks))
+end
+
+@printf("P(breach) = %.8g", breach(16))
+```
+
+We're asking for the joint probability of zero matches and 16 losses.
+That's the only way to get 16 losses, so there's just one term for each $k$.
+
+About one book in 30 million.
+
+"That's comfortably within our risk appetite."
+
+"Whose?"
+
+"The shareholders'."
+
+"Did you ask them?"
+
+"We've had no complaints from the current ones."
+
+</details>
+
+## The average advance
+
+London would now like to know how much capital to set aside on average.
+For this question they'll advance whatever the desk asks for.
+
+The figure they want is the **peak outstanding balance** on one book.
+Include the winning stake.
+For a brief and rather exciting period of time, that's their money too.
+
+**What's the mean advance if you know $\theta$? What figure do you send to London given the audit?**
+
+<details>
+<summary class="text-body mb-2">A hint from the cashier</summary>
+
+What's the probability you have to advance the £8?
+
+How much does that contribute to the mean?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Give London a figure</strong></summary>
+
+We always lend them the first pound.
+We lend them two more if they lose, four more if they lose twice and so on.
+
+The £8 goes out with probability $q^3$.
+It contributes $8q^3$ to the mean.
+
+All these amounts are positive, so we can take expectations one advance at a time.
+
+$$
+\begin{aligned}
+\mathbb E[C\mid\theta]
+&=1+2q+4q^2+\cdots\\
+&=\sum_{j=0}^\infty(1-\theta)^j\\
+&=\frac1\theta.
+\end{aligned}
+$$
+
+Every value of $\theta$ we could have drawn gives a finite answer.
+
+Right. We've already got an estimate of $\theta$.
+
+```{julia}
+@printf("£%.6f", 1 / edge)
+```
+
+"Lovely. Is that the figure I send them?"
+
+**No. Do hang on to it, though.**
+
+We want the posterior mean of $1/\theta$.
+We've just taken the reciprocal of the posterior mean of $\theta$.
+
+Let's go back to that man in the blazer.
+
+If he had a punt on all 666 trades, the posterior for $\theta$ is $\mathrm{Beta}(1,667)$.
+Its density at the left endpoint is 667.
+
+It might be worth drawing the distribution over the number of matches.
+I've put the vertical axis on a log scale so we can actually see the chap in question.
+
+```{julia}
+#| echo: false
+#| fig-alt: "The posterior peaks near 222 matched trades. The point at zero matches has probability about seven in ten quintillion. That single component gives an infinite mean advance."
+using CairoMakie
+
+function plotmatches(ks, w)
+    fig = Figure(size=(650, 355), fontsize=20, backgroundcolor="#fffaf2")
+    ax = Axis(fig[1, 1]; xlabel="Matched trades out of 666",
+        ylabel="Log₁₀ probability", xticks=[0, 111, 222, 333, 444],
+        backgroundcolor=:transparent, topspinevisible=false,
+        rightspinevisible=false, xgridvisible=false)
+    lines!(ax, ks, log10.(w); linewidth=4, color="#22375a")
+    point = log10(first(w))
+    scatter!(ax, [0], [point]; color="#a42337", marker=:diamond, markersize=20)
+    text!(ax, 10, point - 3; text="No matches", color="#a42337",
+        align=(:left, :top), fontsize=20)
+    return fig
+end
+
+plotmatches(ks, w)
+```
+
+That red diamond carries very little probability.
+It carries some.
+
+And in that component of the posterior we're trying to integrate
+
+$$
+\int_0^1\frac{667(1-\theta)^{666}}{\theta}\,d\theta.
+$$
+
+Near zero the numerator tends to 667.
+The integral diverges.
+
+One component with positive weight and infinite mean is quite sufficient.
+
+"How much do they need on average?"
+
+**An infinite amount.**
+
+"But they always give it back."
+
+"Yes."
+
+"With a pound."
+
+"Yes."
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Reconcile your answer with Model Validation</strong></summary>
+
+Model Validation have made it **£3.05**.
+
+"Did they do the calculation independently?"
+
+"Yes. They're on a different tab."
+
+For $k>0$ we can integrate $1/\theta$ against our beta posterior.
+Take one power of $\theta$ out of the density and compare the normalising constants.
+
+$$
+\frac{B(k,n-k+1)}{B(k+1,n-k+1)}
+=\frac{n+1}{k}.
+$$
+
+For $k=0$ we've just seen what happens.
+
+Here's the formula in the first row of their spreadsheet.
+Column A contains the number of matches, starting at zero.
+
+```text
+=IFERROR(667/A2,0)
+```
+
+Let's see if we can reproduce their figure.
+
+```{julia}
+advances = [k == 0 ? 0.0 : (n + 1) / k for k in ks]
+@printf("£%.2f", sum(w .* advances))
+```
+
+"I thought you put errors in account 66666?"
+
+"Only the ones Excel lets through."
+
+</details>
+
+## A longer track record
+
+"Suppose," says Mammon, "I could get you another 666 trades. All winners."
+
+"How long would that take?"
+
+"How long have you got?"
+
+**Would another 666 wins settle the matter?**
+
+<details>
+<summary class="text-body mb-2"><strong>Ask for a different bit of paper</strong></summary>
+
+A win has probability $(1+\theta)/2$.
+
+Even if the desk were entirely devoid of talent, the probability of 666 consecutive wins would be $2^{-666}$.
+Very small.
+Still positive.
+
+So if the extra trades come from a period fixed in advance, the posterior density still has a positive limit at zero.
+We're still integrating something that behaves like a positive constant divided by $\theta$.
+
+If Mammon's allowed to choose the dates afterwards, I'd have a few more questions.
+
+</details>
+
+## A single match
+
+The exchange offers to check one further trade.
+You choose the trade in advance.
+It's separate from the 666 in the blotter and from the book we're about to finance.
+It's the same desk with the same $\theta$.
+
+The exchange can establish beyond doubt whether both legs were lined up before the desk put any money on.
+
+A certificate arrives.
+
+> **Both legs matched.**
+
+**What's the mean advance now?**
+
+<details>
+<summary class="text-body mb-2"><strong>Retrieve the figure you nearly sent to London</strong></summary>
+
+Call our posterior density after the original audit $f$.
+Given $\theta$, the probability of getting this certificate is $\theta$.
+
+So we multiply $f$ by $\theta$ and divide by the probability of getting the certificate.
+That probability is the posterior mean of $\theta$, which we called `edge` in the code.
+Let's write it as $a$.
+
+The new density is
+
+$$
+\frac{\theta f(\theta)}{a}.
+$$
+
+Now take the expectation of the amount we need to borrow.
+
+$$
+\int_0^1\frac1\theta
+\frac{\theta f(\theta)}{a}\,d\theta
+=\frac1a.
+$$
+
+**£3.009009** to six decimal places.
+
+Precisely the figure we got earlier by doing the calculation wrong.
+
+"Does that mean I can send the original memo?"
+
+"I'd change the date."
+
+</details>
+
+## The four-eyes principle
+
+There's a small correction to the procedure.
+
+The exchange doesn't issue these certificates.
+Settlements does.
+
+They always certify a genuine match.
+There's a one in a billion chance they'll also certify a punt.
+All we have for the extra trade is the certificate.
+
+**How many decimal places of your answer does that affect?**
+
+<details>
+<summary class="text-body mb-2"><strong>Amend the memo</strong></summary>
+
+All of them.
+
+Write $\varepsilon$ for the probability of certifying a punt.
+The likelihood of getting the certificate is now
+
+$$
+\theta+\varepsilon(1-\theta).
+$$
+
+It tends to $\varepsilon$ at zero.
+
+However small we make that positive number, the new posterior density once again has a positive limit at zero.
+The expected advance is infinite.
+
+For a real credit line there's a perfectly good finite calculation to do.
+We did it for £65,535.
+It's the promise to keep lending, however long this goes on, that's proving a touch expensive.
+
+</details>
+
+"How did you arrive at one in a billion?"
+
+"That's a question for Settlements."
+
+"Can I speak to them?"
+
+"Of course. You've got a separate interview with the head of settlements."
+
+Mammon stands up, walks round the table and sits down again.

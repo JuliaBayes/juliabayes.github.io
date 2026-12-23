@@ -4,6 +4,7 @@ description: "Bayesian g-computation and inverse probability weighting in Wren. 
 author: "Jessica Cox"
 date: 2026-12-23
 categories: [Wren, FlexiChains, Julia]
+fig-format: svg
 resources:
   - Project.toml
   - Manifest.toml
@@ -11,24 +12,51 @@ resources:
 
 Half the students who came to my office hours passed the exam.
 
-Of those who didn't come, 70% passed.
+Of those who didn't come, 60% passed.
 
-My office hours are at nine on a Friday morning and I'd be ever so grateful if we could leave the analysis there.
+My office hours are at 8am on a Friday and I'd be ever so grateful if we could leave the analysis there.
 
 "How did they do in the mock?"
 
 Oh, sod it.
 
-| Mock exam | Came | Didn't come |
-|:--|--:|--:|
-| Failed | 32/80 | 6/20 |
-| Passed | 18/20 | 64/80 |
-| **Total** | **50/100** | **70/100** |
+<table class="table table-sm text-center align-middle">
+<caption class="caption-top">Final exam pass rates by mock result and attendance at office hours.</caption>
+<thead>
+<tr>
+  <th scope="col" class="text-start">Mock</th>
+  <th scope="col">Came</th>
+  <th scope="col">Didn't come</th>
+  <th scope="col" class="table-active">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th scope="row" class="text-start">Failed</th>
+  <td>40%<br><small class="text-body-secondary">32/80</small></td>
+  <td>20%<br><small class="text-body-secondary">4/20</small></td>
+  <td class="table-active"><strong>36%</strong><br><small class="text-body-secondary">36/100</small></td>
+</tr>
+<tr>
+  <th scope="row" class="text-start">Passed</th>
+  <td>90%<br><small class="text-body-secondary">18/20</small></td>
+  <td>70%<br><small class="text-body-secondary">56/80</small></td>
+  <td class="table-active"><strong>74%</strong><br><small class="text-body-secondary">74/100</small></td>
+</tr>
+</tbody>
+<tfoot class="table-active table-group-divider">
+<tr>
+  <th scope="row" class="text-start">Total</th>
+  <td><strong>50%</strong><br><small class="text-body-secondary">50/100</small></td>
+  <td><strong>60%</strong><br><small class="text-body-secondary">60/100</small></td>
+  <td><strong>55%</strong><br><small class="text-body-secondary">110/200</small></td>
+</tr>
+</tfoot>
+</table>
 
-That's passes out of attempts on the final exam.
-I've made the figures up.
+I've made the figures up. The fractions show how many passed the final out of those who sat it.
 
-I'm ten percentage points ahead in both rows (40% versus 30%, 90% versus 80%) and twenty behind overall.
+I'm **twenty percentage points ahead** in each row and **ten behind** overall.
 Eighty of the hundred students who came to see me had just failed an exam.
 Funny, that.
 
@@ -51,7 +79,7 @@ Half the class failed the mock.
 Let's keep it that way in both calculations.
 
 - Everyone comes. We get $(40\%+90\%)/2 = 65\%$.
-- Nobody comes. We get $(30\%+80\%)/2 = 55\%$.
+- Nobody comes. We get $(20\%+70\%)/2 = 45\%$.
 
 That's *g-computation*.
 
@@ -64,7 +92,7 @@ $$
 \frac{32 \times 1.25 + 18 \times 5}{80 \times 1.25 + 20 \times 5} = 65\%.
 $$
 
-Swap the weights for the students who stayed away and we get 55%.
+Swap the weights for the students who stayed away and we get 45%.
 That's *inverse probability weighting* (IPW).
 
 ## How many exam papers did I mark?
@@ -88,13 +116,15 @@ Start Julia there with `julia --project=.` and run `using Pkg; Pkg.instantiate()
 </details>
 
 Of the 80 who failed the mock and came to see me, 32 passed the final and 48 failed.
-Of the 20 who stayed away, six passed and 14 failed.
-There's our first row of counts, `[32, 48, 6, 14]`.
+Of the 20 who stayed away, four passed and 16 failed.
+There's our first row of counts, `[32, 48, 4, 16]`.
 
 Each row gets its own Dirichlet prior, uniform over the possible splits between those four cells.
 `gap` works out the difference in pass rates within a row.
-`@track` saves the average of those two differences for every posterior draw.
-That's our [Bayesian g-computation](https://arxiv.org/abs/1512.04809).
+I'd quite like to keep my original answer as well, so let's get Wren to save two quantities with `@track`.
+
+- `crude` averages the two rows **before** we call `gap`. That's the comparison I made at the top of the post.
+- `effect` calls `gap` on each row **before** we average. That's our [Bayesian g-computation](https://arxiv.org/abs/1512.04809).
 
 ```{julia}
 #| output: false
@@ -116,29 +146,74 @@ end
     high ~ Dirichlet(ones(4))
     failed_mock ~ Multinomial(100, low)
     passed_mock ~ Multinomial(100, high)
+    @track crude = gap((low .+ high) ./ 2)
     @track effect = (gap(low) + gap(high)) / 2
 end
 ```
 
-We condition on the counts and run four chains of NUTS, each with 1,000 warmup and 1,000 retained draws.
+Why does the order matter?
+In my data, 80% of those who came failed the mock, compared with 20% of those who stayed away.
+`crude` lets those proportions differ.
+`effect` fixes both at 50%.
+
+We condition on the counts with `|` and run four chains of NUTS, each with 1,000 warmup and 1,000 retained draws.
 
 ```{julia}
-failed_mock = [32, 48, 6, 14]
-passed_mock = [18, 2, 64, 16]
+failed_mock = [32, 48, 4, 16]
+passed_mock = [18, 2, 56, 24]
 model = exam() | (; failed_mock, passed_mock)
 
 warmup = default_warmup_stages(; terminating_steps=150)
 chain = nuts(Xoshiro(23), model, 1000, 4;
     adtype=AutoForwardDiff(), warmup_stages=warmup, progress=false);
 
+crude = 100 .* vec(chain[@vn(crude)])
 effect = 100 .* vec(chain[@vn(effect)])
-lo, hi = quantile(effect, [0.025, 0.975])
-round.((mean(effect), lo, hi); digits=1)
+
+function summary90(x)
+    lo, hi = quantile(x, [0.05, 0.95])
+    return round.((mean(x), lo, hi); digits=1)
+end
+
+summary90(crude), summary90(effect)
 ```
 
-We estimate a posterior mean of **+7.7 percentage points**, with a central 95% credible interval from **−7.1 to +20.5**.
+The same 4,000 draws give me **−9.7 points** for the comparison I wanted and **+17.2 points** for the one I should have made.
+The dots mark the posterior means and the bars above the histograms span the central 90% credible intervals.
 
-Why did we lose a couple of points?
+```{julia}
+#| label: pass-rates
+#| code-fold: true
+#| code-summary: "Plotting code"
+#| fig-alt: "The unadjusted difference averages minus 9.7 points. After adjustment the mean is 17.2 points and the central 90 per cent credible interval runs from 5.6 to 27.8."
+using CairoMakie
+
+navy, blue, red = "#1A1A2E", "#4063D8", "#BD3736"
+fig = Figure(size=(660, 510), fontsize=20, figure_padding=22)
+comparisons = [
+    ("Those who came vs those who stayed away", crude, red),
+    ("Everyone comes vs nobody comes", effect, blue),
+]
+for (i, (title, draws, colour)) in enumerate(comparisons)
+    ax = Axis(fig[i, 1]; title, titlealign=:left, titlecolor=navy,
+        xlabel="Difference in pass rates (percentage points)",
+        ylabel="Draws", xticks=-40:10:40, yticks=0:200:400,
+        xgridvisible=false, limits=((-44, 44), (0, 620)))
+    hist!(ax, draws; bins=-44:2:44, color=colour, gap=0.1)
+    vlines!(ax, 0; color=navy, linestyle=:dash, linewidth=2)
+    lo, hi = quantile(draws, [0.05, 0.95])
+    lines!(ax, [lo, hi], [570, 570]; color=navy, linewidth=4)
+    scatter!(ax, mean(draws), 570; color=navy, markersize=14)
+    hidespines!(ax, :t, :r)
+    i == 1 && hidexdecorations!(ax)
+end
+rowgap!(fig.layout, 20)
+fig
+```
+
+The entire 90% interval for the effect, **+5.6 to +27.8 percentage points**, is above zero.
+
+Where did the other 2.8 points go?
 Our prior adds one to each cell.
 That 18/20, for instance, becomes a posterior mean of 19/22.
 
@@ -170,18 +245,43 @@ all(isapprox.(weighted, chain[@vn(effect)]; atol=1e-12))
 
 We get the same answer **draw for draw**.
 The weights and the probabilities they multiply come from the same table.
+Each exam paper enters the likelihood once. We do the weighting afterwards.
 If you draw just the propensity scores and reweight the original observations, there's no such guarantee.
 
 [Saarela et al.](https://doi.org/10.1111/biom.12269) go into Bayesian IPW in rather more detail.
 
-* * *
+## Same time next year?
 
-"Hang on. What did you estimate the effect of?"
+Suppose I get another 200 students next year, half of whom fail the mock.
+How likely is it that the students who come to office hours will once again have the lower pass rate?
 
-"Coming to office hours."
+Give `simulate` the unconditioned model and our posterior chain.
+For each draw, Wren keeps `low` and `high` and draws two fresh rows of exam results.
+I add the rows together and conveniently forget the mock ever happened.
 
-"And how many students weren't *offered* office hours?"
+```{julia}
+next_year = simulate(exam(), chain; rng=Xoshiro(24))
+counts = next_year[@vn(failed_mock)] .+ next_year[@vn(passed_mock)]
+mean(gap.(counts) .< 0)
+```
 
-Oh.
+**84.5%** of the time. Excellent.
+We've let the students choose whether to come again, so I get my lovely confounding back.
 
-See you at nine.
+"And what's the probability that coming to office hours actually helps?"
+
+```{julia}
+mean(effect .> 0)
+```
+
+Under our assumptions, about **99%**.
+
+How bloody irritating.
+
+I could always just show them the bottom row of the table.
+
+Unfortunately, I've taught them about confounding.
+
+At office hours.
+
+See you at eight.

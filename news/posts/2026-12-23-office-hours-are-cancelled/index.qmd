@@ -10,7 +10,7 @@ resources:
   - Manifest.toml
 ---
 
-Half the students who came to my office hours passed the exam.
+Half the students who came to my office hours passed the final exam.
 
 Of those who didn't come, 60% passed.
 
@@ -20,11 +20,14 @@ My office hours are at 8am on a Friday and I'd be ever so grateful if we could l
 
 Oh, sod it.
 
+All 200 of my entirely fictitious students sat both exams, with office hours in between.
+Exactly 100 passed the mock and 100 failed it.
+
 <table class="table table-sm text-center align-middle">
-<caption class="caption-top">Final exam pass rates by mock result and attendance at office hours.</caption>
+<caption class="caption-top">Final exam pass rates by attendance at office hours (passes / students in each group).</caption>
 <thead>
 <tr>
-  <th scope="col" class="text-start">Mock</th>
+  <th scope="col" class="text-start">Mock result</th>
   <th scope="col">Came</th>
   <th scope="col">Didn't come</th>
   <th scope="col" class="table-active">Total</th>
@@ -54,10 +57,12 @@ Oh, sod it.
 </tfoot>
 </table>
 
-I've made the figures up. The fractions show how many passed the final out of those who sat it.
+Of the 100 who failed the mock, 36 passed the final.
+Another 74 passed both.
+That gives us **110 out of 200** who passed the final.
 
 I'm **twenty percentage points ahead** in each row and **ten behind** overall.
-Eighty of the hundred students who came to see me had just failed an exam.
+Eighty of the hundred students who came to see me had just failed the mock.
 Funny, that.
 
 ## Who's coming on Friday?

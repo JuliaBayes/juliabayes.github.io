@@ -1,0 +1,187 @@
+---
+title: "Office hours are cancelled"
+description: "Bayesian g-computation and inverse probability weighting in Wren. I'd quite like my Friday mornings back."
+author: "Jessica Cox"
+date: 2026-12-23
+categories: [Wren, FlexiChains, Julia]
+resources:
+  - Project.toml
+  - Manifest.toml
+---
+
+Half the students who came to my office hours passed the exam.
+
+Of those who didn't come, 70% passed.
+
+My office hours are at nine on a Friday morning and I'd be ever so grateful if we could leave the analysis there.
+
+"How did they do in the mock?"
+
+Oh, sod it.
+
+| Mock exam | Came | Didn't come |
+|:--|--:|--:|
+| Failed | 32/80 | 6/20 |
+| Passed | 18/20 | 64/80 |
+| **Total** | **50/100** | **70/100** |
+
+That's passes out of attempts on the final exam.
+I've made the figures up.
+
+I'm ten percentage points ahead in both rows (40% versus 30%, 90% versus 80%) and twenty behind overall.
+Eighty of the hundred students who came to see me had just failed an exam.
+Funny, that.
+
+## Who's coming on Friday?
+
+**What would the pass rate be if everyone came, and what would it be if nobody did?**
+
+Suppose everyone can take or leave the same tutorial and nobody's attendance affects anyone else's result.
+
+Now for the heroic assumption, *conditional exchangeability*.
+Take the students who failed the mock.
+Suppose all 100 had stayed away.
+I'd expect the same pass rate among the 80 who actually came as among the 20 who didn't.
+Likewise if all 100 had come.
+I need the same assumption for those who passed the mock.
+
+If keener students both revise more and turn up more often within each row, I'm in trouble.
+
+Half the class failed the mock.
+Let's keep it that way in both calculations.
+
+- Everyone comes. We get $(40\%+90\%)/2 = 65\%$.
+- Nobody comes. We get $(30\%+80\%)/2 = 55\%$.
+
+That's *g-computation*.
+
+Alternatively, give each student who came a weight of one over their group's attendance rate.
+One in five students who passed the mock came to see me, so each represents five students.
+Four in five who failed came, so each represents $5/4$.
+We've got a hundred of each again.
+
+$$
+\frac{32 \times 1.25 + 18 \times 5}{80 \times 1.25 + 20 \times 5} = 65\%.
+$$
+
+Swap the weights for the students who stayed away and we get 55%.
+That's *inverse probability weighting* (IPW).
+
+## How many exam papers did I mark?
+
+Can we just multiply each student's log likelihood by their weight and do Bayes?
+
+Try doubling all the weights.
+Our weighted pass rates haven't budged, but we've squared the weighted likelihood.
+We can now make the posterior as narrow as we fancy by doing this repeatedly.
+
+The student who represents five students sat the exam **once**.
+
+Let's give [Wren](https://juliabayes.org/Wren.jl/) the 200 papers I actually marked.
+
+<details>
+<summary>Run this with Julia 1.13.3</summary>
+
+Save [Project.toml](Project.toml) and [Manifest.toml](Manifest.toml) in the same folder.
+Start Julia there with `julia --project=.` and run `using Pkg; Pkg.instantiate()`.
+
+</details>
+
+Of the 80 who failed the mock and came to see me, 32 passed the final and 48 failed.
+Of the 20 who stayed away, six passed and 14 failed.
+There's our first row of counts, `[32, 48, 6, 14]`.
+
+Each row gets its own Dirichlet prior, uniform over the possible splits between those four cells.
+`gap` works out the difference in pass rates within a row.
+`@track` saves the average of those two differences for every posterior draw.
+That's our [Bayesian g-computation](https://arxiv.org/abs/1512.04809).
+
+```{julia}
+#| output: false
+using Wren, Wren.Dists, FlexiChains
+using DynamicHMC: default_warmup_stages
+using Random: Xoshiro
+using Statistics: mean, quantile
+import ForwardDiff
+
+function gap(p)
+    came_pass, came_fail, away_pass, away_fail = p
+    came = came_pass / (came_pass + came_fail)
+    away = away_pass / (away_pass + away_fail)
+    return came - away
+end
+
+@wren function exam()
+    low ~ Dirichlet(ones(4))
+    high ~ Dirichlet(ones(4))
+    failed_mock ~ Multinomial(100, low)
+    passed_mock ~ Multinomial(100, high)
+    @track effect = (gap(low) + gap(high)) / 2
+end
+```
+
+We condition on the counts and run four chains of NUTS, each with 1,000 warmup and 1,000 retained draws.
+
+```{julia}
+failed_mock = [32, 48, 6, 14]
+passed_mock = [18, 2, 64, 16]
+model = exam() | (; failed_mock, passed_mock)
+
+warmup = default_warmup_stages(; terminating_steps=150)
+chain = nuts(Xoshiro(23), model, 1000, 4;
+    adtype=AutoForwardDiff(), warmup_stages=warmup, progress=false);
+
+effect = 100 .* vec(chain[@vn(effect)])
+lo, hi = quantile(effect, [0.025, 0.975])
+round.((mean(effect), lo, hi); digits=1)
+```
+
+We estimate a posterior mean of **+7.7 percentage points**, with a central 95% credible interval from **−7.1 to +20.5**.
+
+Why did we lose a couple of points?
+Our prior adds one to each cell.
+That 18/20, for instance, becomes a posterior mean of 19/22.
+
+## Where did the weights go?
+
+Take one row of one posterior draw.
+The probability of coming to see me (the *propensity score*) is $e = p_1 + p_2$.
+The probability of coming **and** passing is $p_1$.
+Give it a weight of $1/e$.
+
+$$
+\frac{p_1}{e} = P(\text{pass} \mid \text{came}).
+$$
+
+That's the first division in `gap`.
+Weight the passes among those who stayed away by $1/(1-e)$ and there's the second.
+
+```{julia}
+function ipw(p)
+    e = p[1] + p[2]
+    return p[1] / e - p[3] / (1 - e)
+end
+
+low = ipw.(chain[@vn(low)])
+high = ipw.(chain[@vn(high)])
+weighted = (low .+ high) ./ 2
+all(isapprox.(weighted, chain[@vn(effect)]; atol=1e-12))
+```
+
+We get the same answer **draw for draw**.
+The weights and the probabilities they multiply come from the same table.
+If you draw just the propensity scores and reweight the original observations, there's no such guarantee.
+
+[Saarela et al.](https://doi.org/10.1111/biom.12269) go into Bayesian IPW in rather more detail.
+
+* * *
+
+"Hang on. What did you estimate the effect of?"
+
+"Coming to office hours."
+
+"And how many students weren't *offered* office hours?"
+
+Oh.
+
+See you at nine.

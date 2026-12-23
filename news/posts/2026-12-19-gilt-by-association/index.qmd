@@ -1,0 +1,538 @@
+---
+title: "Gilt by Association"
+description: "A final-round interview at Legal & Infernal"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"How's the funding position?"
+
+"Considerably improved."
+
+"Excellent."
+
+"We've got until eleven to find £800 million."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+A pension scheme starts with £10 billion in assets and £10 billion in liabilities.
+After a rise in yields, the present value of the liabilities falls to £8 billion.
+The scheme loses £800 million on its hedge.
+All other asset values are unchanged.
+The loss must be settled in cash by 11 am.
+The scheme has no free cash.
+
+To raise the £800 million it must sell one block of gilts.
+There are $N=100$ schemes including this one.
+Each can sell at most one block.
+The following rules model the effect of sales on prices and hence on the other schemes' collateral calls.
+
+- Initially only the first scheme has an order in the queue.
+- Execute one order at a time. After sale $j$, every other scheme with threshold $j$ adds its order to the queue.
+- Orders cannot be withdrawn. Stop when the queue is empty.
+
+Each of the $N-1$ thresholds is marginally uniform on $1,\ldots,N$.
+Under the **local** policy they are independent.
+
+**Questions**
+
+1. Find the new funding ratio (assets divided by liabilities) after settling the loss. How much cash must the scheme raise?
+2. Under the local policy, what is the probability that all $N$ schemes sell? Give the answer after any history with $m$ unsold blocks, of which $q$ are queued.
+3. Drop independence but retain the uniform marginals. Find the smallest and largest possible probabilities that all schemes sell, for $N\geq3$.
+4. A **central** policy sets every threshold to $N$ with probability $1/N$. Otherwise it assigns a uniform random permutation of $1,\ldots,N-1$. Give the local and central policies equal prior probabilities. Each of the first six sales brings in exactly one new order. Find the posterior probability of the central policy and the probability that all schemes sell. Check your answers in Wren.
+
+Show your working throughout.
+For question 4 you start watching before the first sale.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Funding**
+
+The scheme has £9.2 billion in assets after settlement.
+Its funding ratio rises from 100% to $9.2/8=115\%$.
+It still needs to raise **£800 million** to settle the loss.
+
+**2. Independent thresholds**
+
+After $N-m$ sales the $m-q$ schemes outside the queue have independent thresholds uniform on the $m$ remaining values.
+If $0<q<m$, the next sale adds
+
+$$
+X\sim\mathrm{Binomial}(m-q,1/m)
+$$
+
+orders.
+The next state is $(m-1,q-1+X)$.
+
+The probability of selling all the blocks is **$q/m$** for $m>0$.
+This holds at $q=0$ and $q=m$, including both states with $m=1$.
+For the induction step the expected probability after the next sale is
+
+$$
+\frac{q-1+(m-q)/m}{m-1}
+=\frac qm.
+$$
+
+Initially the probability is $1/N$, or **1%**.
+
+**3. Dependent thresholds**
+
+A scheme with threshold $N$ can never be triggered.
+At most $N-1$ blocks can sell without it.
+Considering just one named scheme gives the upper bound $1-1/N$.
+
+The central policy attains it.
+Each threshold is uniform, and the permutation gives exactly one new order after each of the first $N-1$ sales.
+
+For the lower bound draw a single uniform threshold $U$.
+Give it to all but one of the followers.
+Give the last follower $U$ with 1 and $N$ interchanged.
+Every threshold is uniform.
+Either nobody has threshold 1 or somebody has threshold $N$.
+The probability is **zero**.
+
+**4. Six sales**
+
+Let $D_t$ denote one new order at each of the first $t$ sales, with $1\leq t<N$.
+The queue stays at one.
+Under the local policy, when $m$ blocks remain, the probability of one new order is
+
+$$
+a_m=\frac{m-1}{m}
+\left(1-\frac1m\right)^{m-2}.
+$$
+
+The local likelihood $L_t$ is the product of $a_m$ for $m=N,N-1,\ldots,N-t+1$.
+The central likelihood is $C=(N-1)/N$.
+With equal prior weights the posterior probability of the central policy is
+
+$$
+b_t=\frac{C}{C+L_t}.
+$$
+
+Under that policy the first new order establishes that the permutation was used.
+The probability of all selling is therefore
+
+$$
+b_t+\frac{1-b_t}{N-t}.
+$$
+
+For $N=100$ and $t=6$ the two answers are **99.7424%** and **99.7452%** respectively.
+The Wren calculation is under **Read the tape** below.
+
+</details>
+
+## A long-term commitment
+
+Legal & Infernal administers the defined benefit pension scheme for the employees of Hell.
+
+"What's the normal retirement age?"
+
+"Sixty-five."
+
+"And how long, on average, do you expect to pay out?"
+
+Belial puts down his biro.
+
+"That's actually the bit of the calculation we're most confident about."
+
+He's the scheme actuary.
+On his desk is a photograph of a lettuce in a little silver frame.
+
+"Did you know her?"
+
+"Only professionally."
+
+## A surplus
+
+On Thursday evening the scheme had £10 billion in assets.
+The present value of all the pensions it had promised to pay was also £10 billion.
+
+On Friday morning somebody made a short speech in the House of Commons.
+
+Gilt yields went up.
+The scheme still owes its members exactly the same pensions.
+Discount those payments at the new, higher rates, though, and they're worth £8 billion today.
+
+Some time ago the trustees had the eminently sensible idea of hedging against a fall in yields.
+If yields fell, the pensions would become more expensive and the hedge would pay out.
+
+Yields have gone the other way.
+The hedge has lost £800 million.
+For the purposes of the interview everything else on the asset side has stayed put.
+
+"Can I see the letter you've sent the members?"
+
+> We are delighted to inform you that the scheme has moved into surplus.
+
+"And the letter from the bank?"
+
+> By eleven, please.
+
+The scheme hasn't got any spare cash.
+The bank wants the entire loss settled this morning.
+
+**What's the funding ratio once we've paid up? How much money do we need to raise?**
+
+<details>
+<summary class="text-body mb-2"><strong>Write to the members</strong></summary>
+
+We'll be left with £9.2 billion against £8 billion of liabilities.
+We're **115% funded**.
+We've got a surplus of £1.2 billion.
+
+Unfortunately, the £2 billion we've saved on the present value of the pensions hasn't turned up in the current account.
+
+We need **£800 million**.
+
+"Could we ask the members to bring forward some of the savings?"
+
+"How?"
+
+Belial looks at you for a moment.
+
+"Ah, yes. Force of habit."
+
+</details>
+
+## A very liquid market
+
+There's a buyer for a block of the scheme's gilts at £800 million.
+Belial puts the order in.
+
+"How many other schemes do you look after?"
+
+"Ninety-nine."
+
+"Do they have the same hedge?"
+
+"Good heavens, no. Each set of trustees took independent advice."
+
+"From whom?"
+
+"Us."
+
+Here's the model you've been given.
+Each sale pushes the gilt price down another notch.
+That can leave other schemes needing cash for their own collateral calls.
+They too sell gilts.
+
+Each of the other 99 schemes has a number written in its file.
+If yours says 7, you put your block up for sale as soon as the seventh block sells.
+Several schemes can have the same number.
+
+Everybody gets one go.
+Orders are binding and the dealer executes them one at a time.
+When he runs out of orders he goes to lunch.
+
+For now, assume each scheme drew its number independently and uniformly from 1 to 100.
+
+"Can the market absorb a sale of this size?"
+
+"Certainly," says Belial. "We've got a buyer."
+
+**What's the probability that all 100 blocks go?**
+
+<details>
+<summary class="text-body mb-2">A hint from the dealer</summary>
+
+There are ten blocks left.
+Three are already in the queue.
+
+What's the expected length of the queue after the next sale?
+What fraction of the remaining blocks will that be?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Go to lunch</strong></summary>
+
+Suppose we've sold 90.
+Seven of the remaining ten schemes haven't yet put an order in.
+
+What do we know about their numbers?
+They're bigger than 90.
+That's it.
+Each is equally likely to be any of 91 through 100.
+
+So the next sale takes one order out and brings in, on average, seven tenths of an order.
+That leaves us with an expected 2.7 orders out of nine blocks.
+
+We started with three out of ten.
+
+Oh.
+
+Let's try that again with $m$ blocks left and $q$ in the queue.
+There are $m-q$ schemes still dithering, each with a $1/m$ chance of joining at the next sale.
+
+The expected fraction in the queue afterwards is
+
+$$
+\frac{q-1+(m-q)/m}{m-1}
+=\frac qm.
+$$
+
+So long as there's somebody in the queue and somebody outside it, that fraction is a martingale.
+
+When it hits zero the dealer goes to lunch.
+When it hits one, every remaining block is committed.
+We can stop there.
+One of those things has to happen by the time there's a single block left.
+
+The final fraction is either zero or one and its expectation is the fraction we started with.
+That's rather handy.
+We've just worked out the probability of selling the lot.
+
+**One in a hundred.**
+
+"Shall I put that in the minutes?"
+
+"I'd put the bit about independence in as well."
+
+</details>
+
+## Independent financial advice
+
+The trustees have sent over the reports.
+
+All 99 contain the following sentence.
+
+> Each possible trigger level is equally likely.
+
+"Where's the bit about independence?"
+
+Belial takes you to the back page.
+
+> Legal & Infernal is an independent financial adviser.
+
+**How high could that 1% actually be? How low? Every single report has to be true.**
+
+<details>
+<summary class="text-body mb-2"><strong>Give the trustees some space</strong></summary>
+
+Pick a scheme. Any one of the 99 will do.
+
+If it's got a 100 in its file we're buggered.
+We need 100 sales to get it to sell and there are only 99 other blocks.
+
+So the probability we sell everything is at most 99%.
+
+Can we manage 99%?
+
+Give all the files to one chap.
+
+One morning in a hundred, chosen at random, he writes 100 in every file.
+On the other mornings he shuffles the numbers 1 to 99 and puts one in each file.
+
+Take a look at your own file.
+The chance of a 100 is one in a hundred.
+The chance of, say, 37 is
+
+$$
+\frac{99}{100}\frac{1}{99}
+=\frac{1}{100}.
+$$
+
+Every report is absolutely bang on.
+
+On the mornings he shuffles, each sale produces precisely one further order until everyone's in.
+The dealer spends the entire morning reassuring people that there's only one seller in the market.
+
+**99%.**
+
+"What's this chap's job title?"
+
+"Head of Diversification."
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Get it down to zero</strong></summary>
+
+Draw one number uniformly and photocopy it for 98 of the files.
+
+The chap with the last file gets a slightly different instruction.
+Copy the number unless it's a 1 or a 100.
+In those two cases write down the other one.
+
+He's still got a uniform draw.
+All we've done is exchange two labels.
+
+If anybody's got a 1, somebody else has a 100.
+Either we can't get past the first sale or we can't get to the last one.
+
+**Zero.**
+
+You can even pick the chap who does the swap at random if you're concerned about treating the schemes fairly.
+
+"Which committee would that come under?"
+
+Belial has to look it up.
+
+</details>
+
+## An orderly market
+
+We've narrowed it down to two policies.
+
+- **Local.** Each scheme draws its number independently.
+- **Central.** The Head of Diversification runs his rota. With probability $1/100$ he gives everybody 100. Otherwise he deals out 1 to 99 in random order.
+
+You'd put even money on which policy they're using.
+You get to watch from the start.
+
+```text
+Sale   New orders   Waiting
+   1        1          1
+   2        1          1
+   3        1          1
+   4        1          1
+   5        1          1
+   6        1          1
+```
+
+The dealer's on the phone to the Bank of England.
+
+"Yes, Governor. No change in the backlog whatsoever."
+
+He gives you a thumbs up.
+
+**How likely is it that the Head of Diversification's been involved? How likely is it that all 100 blocks sell?**
+
+<details>
+<summary class="text-body mb-2"><strong>Read the tape</strong></summary>
+
+Under the central policy, what did we learn from the first sale?
+
+Somebody came in.
+That rules out the morning where everybody got a 100.
+Once we've seen the first line we get the remaining five for free.
+
+Under the local policy we have to keep getting lucky.
+For the first line we want exactly one of 99 independent schemes to draw a 1.
+
+For the next line we want exactly one of the remaining 98 to draw a 2, given they all missed 1.
+Each now has a one in 99 chance.
+
+Let's give [Wren](https://juliabayes.org/Wren.jl/) the number of new orders after each sale.
+
+Under the local policy that's a binomial draw.
+Under the central policy the first sale gets either zero or one new order.
+If we get as far as a second sale, we know exactly what happens from there.
+`Dirac` puts all the probability on that one answer.
+
+```{julia}
+using Wren
+using Distributions: Bernoulli, Binomial, Dirac
+
+@wren function auction(n, steps)
+    rota ~ Bernoulli(0.5)
+    orders = Vector{Int}(undef, steps)
+    waiting = 1
+
+    for j in 1:steps
+        waiting == 0 && break
+        left = n - j + 1
+        if !rota
+            orders[j] ~ Binomial(left - waiting, 1 / left)
+        elseif j == 1
+            orders[j] ~ Bernoulli((n - 1) / n)
+        else
+            orders[j] ~ Dirac(Int(j < n))
+        end
+        waiting += orders[j] - 1
+    end
+    return waiting
+end;
+```
+
+We've only got two possible values of `rota`.
+Condition on the orders, get Wren to evaluate the log joint probability at each value and turn the difference into a posterior probability.
+
+If the policy is local, our old calculation still works.
+There's one block waiting out of $100-t$ left after $t$ lines of the tape.
+
+If it's central and we've seen at least one line, the dealer can cancel his lunch.
+
+```{julia}
+function risk(n, t)
+    tape = auction(n, t) | (; orders=ones(Int, t))
+    a = logjoint(tape, VarNamedTuple(rota=false))
+    b = logjoint(tape, VarNamedTuple(rota=true))
+    rota = 1 / (1 + exp(a - b))
+    independent = 1 / (n - t)
+    central = t == 0 ? (n - 1) / n : 1.0
+    total = (1 - rota) * independent + rota * central
+    return (; independent, rota, total)
+end
+
+using Printf
+println("t      Local     P(rota)     Overall")
+for t in (0, 1, 3, 6)
+    r = risk(100, t)
+    @printf("%d   %8.4f%%   %8.4f%%   %8.4f%%\n", t,
+        100 * r.independent, 100 * r.rota, 100 * r.total)
+end
+```
+
+The first column of percentages is the probability of selling the lot **if we know the policy is local**.
+The second is the posterior probability of the central policy, labelled `P(rota)`.
+The last averages the two sale probabilities using our posterior weights.
+
+Six sales in, the answer you'd have given the Governor on the strength of the independent advice is **1.06%**.
+
+Taking the independence of the advisers a little less seriously, it's **99.75%**.
+
+```{julia}
+#| echo: false
+#| fig-alt: "Over six sales with one order always waiting, the chance of selling every block rises from a half to nearly one. Assuming independent thresholds keeps the estimate near one per cent."
+using CairoMakie
+
+function saleplot()
+    fig = Figure(size=(650, 355), fontsize=21, backgroundcolor="#fffaf2")
+    ax = Axis(fig[1, 1]; xlabel="Blocks sold", ylabel="Chance all 100 sell",
+        xticks=0:6, yticks=(0:0.25:1, ["0%", "25%", "50%", "75%", "100%"]),
+        limits=((-0.15, 6.15), (-0.04, 1.04)), backgroundcolor=:transparent,
+        topspinevisible=false, rightspinevisible=false, xgridvisible=false)
+    t = 0:6
+    r = risk.(100, t)
+    scatterlines!(ax, t, [x.total for x in r]; label="Both policies possible",
+        color="#a42337", linewidth=4, markersize=13)
+    scatterlines!(ax, t, [x.independent for x in r]; label="Local only",
+        color="#22375a", linewidth=3, linestyle=:dash, marker=:rect, markersize=11)
+    Legend(fig[2, 1], ax; orientation=:horizontal, framevisible=false, padding=0)
+    rowgap!(fig.layout, 7)
+    return fig
+end
+
+saleplot()
+```
+
+"At what point did you become concerned about the orderly functioning of the gilt market?"
+
+"About the fourth time it functioned in precisely the right order."
+
+</details>
+
+Belial rings the trustees.
+
+"Good news. The Bank of England's going to buy the gilts."
+
+He listens for a bit.
+
+"No, I don't think we can put them down as the sponsoring employer."
+
+Another pause.
+
+"I do appreciate that they've made the largest contribution this year."

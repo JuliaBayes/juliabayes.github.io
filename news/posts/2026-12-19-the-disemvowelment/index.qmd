@@ -1,0 +1,665 @@
+---
+title: "The Disemvowelment"
+description: "A final-round interview at abddn"
+author: "Jessica Cox"
+date: 2026-12-19
+categories: [Wren]
+fig-format: svg
+---
+
+"You've redacted the entire credit history."
+
+"No, that's the house style."
+
+If you fancy a go, open **Problem and questions** and stop there.
+The worked solutions and the interview below contain spoilers.
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Problem and questions</strong></summary>
+
+**Setup**
+
+Every bond starts at AAA.
+At each year end it stays at its current rating or moves one step along
+
+$$
+\mathrm{AAA}\to\mathrm{AA}\to\mathrm{A}\to\mathrm{D}.
+$$
+
+D means default and ends the record.
+The annual probabilities of moving on are $a,b,c$ respectively, all strictly between zero and one.
+The three rates are common to all bonds.
+Given the rates, each decision uses fresh independent randomness.
+
+The archive records the rating after each year, with all vowels removed.
+You know the following exact probabilities for the year of default $T$.
+
+| $t$ | $P(T=t)$ |
+|---:|---:|
+| 3 | $1/36$ |
+| 4 | $1/18$ |
+| 5 | $97/1296$ |
+
+Value a payment of £1 in year $t$ at $(2/3)^t$ pounds today.
+Use expected discounted payments throughout.
+
+**Questions**
+
+1. Recover the three rates. Could the entire distribution of $T$ tell you which rate belongs to which rating?
+2. Two contracts on a fresh bond each pay £666 once. One pays on default, the other at the first downgrade. Find all possible values of each contract. For your own quotes give equal prior weight to every assignment consistent with the table.
+3. An archivist picks a bond using only the fact that it defaulted in year 666. The original form has three boxes, one per possible A, filled from the left. You recover the third box for year 663. It contains an A. Update your first-downgrade quote on the fresh bond.
+4. Go back to just before the box was opened. A dealer commits to buying one first-downgrade contract from you at your original quote. After seeing the box you may sell or decline. How much would you pay to see the box?
+
+Show your working throughout.
+Use Wren to check the effect of restoring the letter.
+
+</details>
+
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2"><strong>Worked solutions</strong></summary>
+
+**1. Recovering the rates**
+
+Let $u,v,w$ be the respective probabilities of staying put and write $f_t=P(T=t)$.
+Default in year three requires three immediate moves, so $abc=f_3$.
+For years four and five, distribute one or two stays across the three ratings.
+
+$$
+\begin{aligned}
+u+v+w&=f_4/f_3=2,\\
+uv+uw+vw&=2^2-f_5/f_3\\
+&=47/36.
+\end{aligned}
+$$
+
+Expanding $(1-u)(1-v)(1-w)=f_3$ gives $uvw=10/36$.
+Hence $u,v,w$ are the roots of
+
+$$
+36x^3-72x^2+47x-10=0.
+$$
+
+They are $1/2,2/3,5/6$.
+The move probabilities are **$1/6,1/3,1/2$** in some order.
+Default time is a sum of three independent geometric waiting times.
+All six assignments give the same distribution for this sum.
+
+**2. Quotes**
+
+For a stage with move probability $p$, the expected discount factor $g$ satisfies
+
+$$
+g=\tfrac23\big(p+(1-p)g\big).
+$$
+
+Thus $g(p)=2p/(1+2p)$.
+At the three rates this gives $1/4,2/5,1/2$.
+
+On default the factors multiply by independence.
+The value is **£33.30** under every assignment.
+On the first downgrade only the first factor matters.
+The possible values are **£166.50, £266.40 and £333**.
+Each occurs twice, giving a mean of **£255.30**.
+
+**3. The recovered A**
+
+The bond stayed at AAA for 663 years, then moved in each of the next three.
+The joint probability of this record is $(1-a)^{663}abc$.
+Conditioning on $T=666$ divides this by the same number for every assignment.
+
+For $a=1/6,1/3,1/2$ the relative posterior weights are therefore
+
+$$
+1,\quad(4/5)^{663},\quad(3/5)^{663}.
+$$
+
+The weighted first-downgrade quote is **£166.50** to the penny.
+
+**4. Buying the information**
+
+Given the known default year, the probability of an A in the box is
+
+$$
+\frac{abc}{3f_{666}}\sum_r(1-r)^{663},
+$$
+
+where $r$ runs over the three rates.
+Compute $f_{666}$ by summing $abc\,u^xv^yw^z$ over non-negative $x+y+z=663$.
+This gives about **2.6667%** for the conditional probability of an A.
+
+The new quote averages to the original bid before the box is opened.
+It falls on an A, so it must rise on a blank.
+Sell only on an A.
+The expected gain is about $0.026667\times$ £88.80, or **£2.37**.
+The Wren calculations are under **Restore one vowel** and **Pay the archivist** below.
+
+</details>
+
+## A brief history of abddn
+
+Until fairly recently the firm traded as Standard Afterlife Abaddon.
+
+A consultancy was engaged to establish what, precisely, the public associated with the name Abaddon.
+
+"The bottomless pit," says your interviewer.
+
+"That must have been rather disappointing."
+
+"Quite. We'd spent a fortune sponsoring the rugby."
+
+The consultants recommended removing the vowels.
+
+"You've kept the first a."
+
+"It does quite a lot of work for us in the league tables."
+
+"Which league tables?"
+
+"The alphabetical ones."
+
+## Fixed income
+
+Abaddon himself will be conducting the technical interview.
+He's brought along a printout from the credit desk.
+
+```text
+Year    Rating
+   1
+   2
+   3
+   4
+   5
+   6    D
+```
+
+"There's been a slight issue with the rollout."
+
+Every bond starts at AAA.
+At the end of each year it can stay where it is or drop one rating.
+From AAA we go to AA, then to A, then to D, at which point we stop.
+
+The annual probabilities of dropping a rating are $a$, $b$ and $c$ respectively.
+They're all strictly between zero and one.
+Every bond uses the same three numbers.
+Given the numbers, each decision is independent of all the others.
+
+The new house style applies to every rating in the archive.
+We still know exactly when each bond defaulted.
+
+"Has anybody queried the lack of upgrades?"
+
+"Look where we are."
+
+The research department has had an eternity to collect data.
+Abaddon gives you three probabilities.
+You may take them as exact.
+
+| Default in year | Probability |
+|---:|---:|
+| 3 | $1/36$ |
+| 4 | $1/18$ |
+| 5 | $97/1296$ |
+
+**What were the three downgrade probabilities?**
+
+<details>
+<summary class="text-body mb-2">A hint from Fixed Income</summary>
+
+What's the quickest way to default?
+
+If you take a year longer, where can you spend the extra year?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Account for the delay</strong></summary>
+
+To default in year three you have to be downgraded every year.
+So $abc=1/36$.
+
+For year four, we have to spend one extra year somewhere.
+
+Call the probabilities of staying put $u=1-a$, $v=1-b$ and $w=1-c$.
+Here are all the options, with the vowels reinstated at my own expense.
+
+```text
+AAA    AA    A    D
+ AA    AA    A    D
+ AA     A    A    D
+```
+
+Each path has the same three downgrades.
+The extra year costs us a factor of $u$, $v$ or $w$.
+Divide the year four probability by the year three probability and we're left with
+
+$$
+u+v+w=2.
+$$
+
+For year five we can spend both extra years at the same rating, or one each at two different ratings.
+
+$$
+\begin{aligned}
+&u^2+v^2+w^2\\
+&\quad+uv+uw+vw=\frac{97}{36}.
+\end{aligned}
+$$
+
+There's only one way to spend an extra year at AAA and an extra year at AA.
+You can't do the AA one first.
+
+Squaring $u+v+w$ counts each of those cross terms twice.
+Subtract $97/36$ from that square and we get
+
+$$
+uv+uw+vw=\frac{47}{36}.
+$$
+
+We've also got
+
+$$
+\begin{aligned}
+\tfrac1{36}&=(1-u)(1-v)(1-w)\\
+&=1-2+\tfrac{47}{36}-uvw.
+\end{aligned}
+$$
+
+So $uvw=10/36$.
+
+We know the sum, the sum of the pairwise products and the product.
+Those are precisely the things you get when you multiply out $(x-u)(x-v)(x-w)$.
+
+Clear the denominators and factor the cubic.
+
+$$
+\begin{aligned}
+&36x^3-72x^2+47x-10\\
+&\quad=(2x-1)(3x-2)(6x-5).
+\end{aligned}
+$$
+
+Those roots are the probabilities of staying put.
+Subtract each from one and we have the probabilities of moving on.
+
+**A sixth, a third and a half.**
+
+"Which one's which?"
+
+</details>
+
+## The long end
+
+There's a second printout.
+
+"This goes all the way up to year 666," says Abaddon. "I can get you the rest after lunch."
+
+**How many more default probabilities do you need to put the rates in the right order?**
+
+<details>
+<summary class="text-body mb-2"><strong>Save a tree</strong></summary>
+
+Imagine drawing three waiting times.
+One for the first downgrade, one for the second and one for the third.
+
+Put them in three envelopes and write the ratings on the front.
+
+To get the default year we open the envelopes and add up the numbers.
+
+"Would you like me to shuffle them?"
+
+By all means.
+
+We could have the exact probability of default in every year from now until the end of time.
+We'd still have six perfectly good answers.
+
+"Isn't it obvious that the better the rating, the less likely the downgrade?"
+
+You can certainly put that in the model.
+You might have some very good reasons for doing so.
+Just don't tell me you learnt it from this printout.
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Give Wren all six answers</strong></summary>
+
+Let's give each ordering equal prior probability.
+
+For [Wren](https://juliabayes.org/Wren.jl/) we'll count how many times a bond *stays* at each rating.
+That's convenient because `Geometric(p)` in Distributions.jl counts failures before the first success.
+Here a success is a downgrade.
+
+It's nice that somebody's pleased.
+
+```{julia}
+using Wren
+using Distributions: DiscreteUniform, Geometric
+using Printf
+
+rates = (1/6, 1/3, 1/2)
+orders = [(a, b, c) for a in rates for b in rates for c in rates
+          if a != b && b != c && c != a]
+
+@wren function history(orders)
+    row ~ DiscreteUniform(1, length(orders))
+    a, b, c = orders[row]
+    x ~ Geometric(a)
+    y ~ Geometric(b)
+    z ~ Geometric(c)
+    return 3 + x + y + z
+end
+
+book = history(orders);
+```
+
+`row` tells us which of the six orderings we're using.
+With `x`, `y` and `z` extra years at the three ratings, the default year is $3+x+y+z$.
+
+Suppose we observe a default in year $t$.
+We're missing the three individual waiting times, but we know how many extra years we've got to distribute.
+
+Try every way of doing it.
+For each one, ask Wren for the log joint probability of the ordering and the three counts.
+Add the probabilities within each row.
+
+```{julia}
+function annual(t)
+    m = t - 3
+    function mass(row)
+        return sum(
+            exp(logjoint(book, VarNamedTuple(; row, x, y, z=m-x-y)))
+            for x in 0:m for y in 0:(m-x)
+        )
+    end
+    w = mass.(eachindex(orders))
+    return sum(w), w ./ sum(w)
+end
+
+for t in 3:5
+    prob, posterior = annual(t)
+    @printf("Year %d    %.8f\n", t, prob)
+end
+
+_, weights = annual(12)
+round.(weights; digits=6)
+```
+
+The sum over all six rows gives the probability of default in that year.
+Dividing by that sum gives the posterior over the rows.
+
+There's the result for a bond that lasted twelve years.
+A sixth apiece.
+
+"Would you like to try another bond?"
+
+"I've got a fairly good idea how that's going to go."
+
+</details>
+
+## A difference of one letter
+
+Abaddon offers you a choice of two contracts on a new AAA bond.
+
+- The first pays £666 when the bond defaults.
+- The second pays £666 the first time the bond drops from AAA to AA.
+
+You get paid at the end of the year in which the event occurs.
+A pound due next year is worth two thirds of a pound today.
+Apply the same discount each year and take the expectation.
+
+"Fifty per cent interest?"
+
+"We do a lot of business with students."
+
+**What would you pay for each? How much does your answer depend on the ordering?**
+
+<details>
+<summary class="text-body mb-2"><strong>Make two markets</strong></summary>
+
+Start with a pound payable at the next downgrade.
+Call its value $g(p)$ when the annual probability of a downgrade is $p$.
+
+In a year's time either we'll have our pound or we'll be in exactly the same position as we are now.
+Discount back one year.
+
+$$
+\begin{aligned}
+g(p)&=\tfrac23\big(p+(1-p)g(p)\big),\\
+g(p)&=\frac{2p}{1+2p}.
+\end{aligned}
+$$
+
+For the three possible rates we get a quarter, two fifths and a half.
+
+The discount factor to default is the product of the three individual discount factors.
+The waiting times are independent given the ordering, so we can multiply their expectations.
+
+Every single ordering gives
+
+$$
+£666\times\tfrac14\times\tfrac25\times\tfrac12
+=£33.30.
+$$
+
+For the first downgrade, we only get the first factor.
+
+| Annual chance of leaving AAA | Value |
+|---:|---:|
+| $1/6$ | £166.50 |
+| $1/3$ | £266.40 |
+| $1/2$ | £333.00 |
+
+Each occurs twice in our six rows.
+Use the weights we got from Wren.
+
+```{julia}
+discount(p) = 2p / (1 + 2p)
+first_price = [666 * discount(a) for (a, b, c) in orders]
+last_price = [666 * prod(discount, row) for row in orders]
+
+@printf("Default     £%.2f\n", sum(weights .* last_price))
+@printf("Downgrade  £%.2f", sum(weights .* first_price))
+```
+
+```{julia}
+#| echo: false
+#| fig-alt: "The six orderings give the same distribution for the year of default. The first downgrade has three possible distributions, with first year probabilities of a sixth, a third and a half."
+using CairoMakie
+using Distributions: pdf
+
+function paymentplot()
+    fig = Figure(size=(665, 370), fontsize=20, backgroundcolor="#fffaf2")
+    years = 1:15
+    defaults = [t < 3 ? 0.0 : first(annual(t)) for t in years]
+    for i in 1:2
+        ax = Axis(fig[1, i]; title=i == 1 ? "Default" : "First downgrade",
+            xlabel="Year", xticks=[1, 5, 10, 15], ylabel="Probability",
+            topspinevisible=false, rightspinevisible=false,
+            backgroundcolor=:transparent, xgridvisible=false)
+        if i == 1
+            scatterlines!(ax, years, defaults; color="#22375a",
+                linewidth=3, markersize=9)
+        else
+            for (p, label, colour, marker) in zip(rates, ["1/6", "1/3", "1/2"],
+                    ["#22375a", "#a42337", "#077461"], [:circle, :rect, :diamond])
+                scatterlines!(ax, years, pdf.(Geometric(p), years .- 1);
+                    color=colour, marker, label, linewidth=3, markersize=11)
+            end
+            axislegend(ax; position=:rt, framevisible=false,
+                labelsize=18, padding=1)
+        end
+    end
+    return fig
+end
+
+paymentplot()
+```
+
+"How much of that second price came from the data?"
+
+The three possible prices.
+We supplied the bit about how much weight to give them.
+
+</details>
+
+## The third box
+
+Somebody from Records comes in with an old form.
+
+Before the rebrand there were three boxes for the annual rating.
+You filled them in from the left, one letter per box.
+
+```text
+AAA    [A][A][A]
+ AA    [A][A][ ]
+  A    [A][ ][ ]
+```
+
+Records picked a bond solely because it defaulted in year 666.
+They've managed to recover the third box for year 663.
+
+"Do you want to see it?"
+
+Very much so.
+
+It's an A.
+
+**What would you pay now for that first downgrade on the new bond?**
+
+<details>
+<summary class="text-body mb-2">A hint from Records</summary>
+
+What's the latest year in which the old bond could still have been AAA?
+
+</details>
+
+<details>
+<summary class="text-body mb-2"><strong>Restore one vowel</strong></summary>
+
+That A tells us the bond was still AAA at the end of year 663.
+
+There were three years left and three downgrades to fit into them.
+We've just recovered the entire credit history.
+
+```text
+Years 1–663    AAA
+Year 664        AA
+Year 665         A
+Year 666         D
+```
+
+So there were 663 extra years in the first envelope and none in either of the others.
+
+We can condition our original model on precisely that.
+Only `row` is left to fill in.
+
+```{julia}
+restored = book | (; x=663, y=0, z=0)
+logw = [logjoint(restored, VarNamedTuple(; row))
+        for row in eachindex(orders)]
+w = exp.(logw .- maximum(logw))
+w ./= sum(w)
+
+other = sum(w[i] for i in eachindex(w)
+            if first(orders[i]) != 1/6)
+@printf("Other two rates   %.4g\n", other)
+@printf("Downgrade       £%.2f", sum(w .* first_price))
+```
+
+Every row gets a factor of $abc$ for the three downgrades.
+That's the same for everybody.
+The interesting bit is the chance of hanging on to all three As for 663 years.
+
+Divide through by the largest likelihood.
+For the three possible first rates, in ascending order, the relative weights are
+
+$$
+1,\quad\left(\tfrac45\right)^{663},
+\quad\left(\tfrac35\right)^{663}.
+$$
+
+That leaves about $5.6\times10^{-65}$ on the first rate being anything other than a sixth.
+We added up those tiny probabilities directly.
+Subtracting the probability of a sixth from one on my laptop would give zero.
+
+We still haven't the foggiest which way round the other two rates go.
+
+"Didn't you select the bond because it defaulted in year 666?"
+
+Yes.
+To get the likelihood of the letter **given** the default year we'd divide by the probability of default in year 666.
+That number is the same in every row.
+It cancels when we normalise.
+
+"You can leave that number on the board," says Abaddon.
+
+</details>
+
+## A small consultancy fee
+
+"How much was that A worth?"
+
+"The difference between my two quotes," you say.
+
+"Fine. The archivist downstairs can restore a letter for a fiver."
+
+Let's go back to just before Records showed us the box.
+We already know which year the old bond defaulted in.
+
+Abaddon will buy one first-downgrade contract on the new bond from us at our original quote.
+He'll keep the bid open whilst we go downstairs.
+We can sell to him or walk away.
+
+**Do you pay the fiver?**
+
+<details>
+<summary class="text-body mb-2"><strong>Pay the archivist</strong></summary>
+
+If we see an A, we'll sell him a contract worth £166.50 for £255.30.
+That's £88.80 in expectation, to the nearest penny.
+
+What if it's blank?
+
+Before we look, the average of our two possible new quotes, weighted by their probabilities, must be £255.30.
+We know one quote's lower.
+The other one has to be higher.
+
+So on a blank we walk away.
+
+We only need to work out how often we'll get that A.
+And now we really do need the number Abaddon asked us to leave on the board.
+
+The six log probabilities in `logw` came from the full model.
+Exponentiate and add them and we've got the joint probability of the A **and** default in year 666.
+
+Divide by the probability of default in year 666.
+
+```{julia}
+prob666, _ = annual(666)
+letter = sum(exp, logw) / prob666
+bid = 255.30
+gain = bid - sum(w .* first_price)
+
+@printf("Chance of an A  %.6f\n", letter)
+@printf("Value of a look   £%.2f", letter * gain)
+```
+
+Just under one chance in 37 of getting an A.
+The most we'd pay to look is **£2.37**, to the nearest penny.
+
+"She's very good, though."
+
+I'm sure she is.
+I'd happily pay her a fiver if she'd tell me in advance which boxes she was going to find an A in.
+
+</details>
+
+On the way out you pass two men putting the vowels back up above the door.
+
+"Have you changed your mind about the name?"
+
+"We've had some feedback from the regulator."
+
+"What did they say?"
+
+"Apparently we have to spell out the risks."

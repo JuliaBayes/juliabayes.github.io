@@ -31,38 +31,79 @@ Skip to main content
 
 
 <p>Half the students who came to my office hours passed the exam.</p>
-<p>Of those who didn’t come, 70% passed.</p>
-<p>My office hours are at nine on a Friday morning and I’d be ever so grateful if we could leave the analysis there.</p>
+<p>Of those who didn’t come, 60% passed.</p>
+<p>My office hours are at 8am on a Friday and I’d be ever so grateful if we could leave the analysis there.</p>
 <p>“How did they do in the mock?”</p>
 <p>Oh, sod it.</p>
-<table class="caption-top table">
+<table class="table table-sm text-center align-middle">
+<caption class="caption-top">
+Final exam pass rates by mock result and attendance at office hours.
+</caption>
 <thead>
-<tr class="header">
-<th style="text-align: left;">Mock exam</th>
-<th style="text-align: right;">Came</th>
-<th style="text-align: right;">Didn’t come</th>
+<tr>
+<th scope="col" class="text-start">
+Mock
+</th>
+<th scope="col">
+Came
+</th>
+<th scope="col">
+Didn’t come
+</th>
+<th scope="col" class="table-active">
+Total
+</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="text-align: left;">Failed</td>
-<td style="text-align: right;">32/80</td>
-<td style="text-align: right;">6/20</td>
+<tr>
+<th scope="row" class="text-start">
+Failed
+</th>
+<td>
+40%<br><small class="text-body-secondary">32/80</small>
+</td>
+<td>
+20%<br><small class="text-body-secondary">4/20</small>
+</td>
+<td class="table-active">
+<strong>36%</strong><br><small class="text-body-secondary">36/100</small>
+</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Passed</td>
-<td style="text-align: right;">18/20</td>
-<td style="text-align: right;">64/80</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: right;"><strong>50/100</strong></td>
-<td style="text-align: right;"><strong>70/100</strong></td>
+<tr>
+<th scope="row" class="text-start">
+Passed
+</th>
+<td>
+90%<br><small class="text-body-secondary">18/20</small>
+</td>
+<td>
+70%<br><small class="text-body-secondary">56/80</small>
+</td>
+<td class="table-active">
+<strong>74%</strong><br><small class="text-body-secondary">74/100</small>
+</td>
 </tr>
 </tbody>
+<tfoot class="table-active table-group-divider">
+<tr>
+<th scope="row" class="text-start">
+Total
+</th>
+<td>
+<strong>50%</strong><br><small class="text-body-secondary">50/100</small>
+</td>
+<td>
+<strong>60%</strong><br><small class="text-body-secondary">60/100</small>
+</td>
+<td>
+<strong>55%</strong><br><small class="text-body-secondary">110/200</small>
+</td>
+</tr>
+</tfoot>
 </table>
-<p>That’s passes out of attempts on the final exam. I’ve made the figures up.</p>
-<p>I’m ten percentage points ahead in both rows (40% versus 30%, 90% versus 80%) and twenty behind overall. Eighty of the hundred students who came to see me had just failed an exam. Funny, that.</p>
+<p>I’ve made the figures up. The fractions show how many passed the final out of those who sat it.</p>
+<p>I’m <strong>twenty percentage points ahead</strong> in each row and <strong>ten behind</strong> overall. Eighty of the hundred students who came to see me had just failed an exam. Funny, that.</p>
 <section id="whos-coming-on-friday" class="level2">
 <h2 class="anchored" data-anchor-id="whos-coming-on-friday">Who’s coming on Friday?</h2>
 <p><strong>What would the pass rate be if everyone came, and what would it be if nobody did?</strong></p>
@@ -72,12 +113,12 @@ Skip to main content
 <p>Half the class failed the mock. Let’s keep it that way in both calculations.</p>
 <ul>
 <li>Everyone comes. We get <img src="https://latex.codecogs.com/png.latex?(40%5C%25+90%5C%25)/2%20=%2065%5C%25">.</li>
-<li>Nobody comes. We get <img src="https://latex.codecogs.com/png.latex?(30%5C%25+80%5C%25)/2%20=%2055%5C%25">.</li>
+<li>Nobody comes. We get <img src="https://latex.codecogs.com/png.latex?(20%5C%25+70%5C%25)/2%20=%2045%5C%25">.</li>
 </ul>
 <p>That’s <em>g-computation</em>.</p>
 <p>Alternatively, give each student who came a weight of one over their group’s attendance rate. One in five students who passed the mock came to see me, so each represents five students. Four in five who failed came, so each represents <img src="https://latex.codecogs.com/png.latex?5/4">. We’ve got a hundred of each again.</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B32%20%5Ctimes%201.25%20+%2018%20%5Ctimes%205%7D%7B80%20%5Ctimes%201.25%20+%2020%20%5Ctimes%205%7D%20=%2065%5C%25.%0A"></p>
-<p>Swap the weights for the students who stayed away and we get 55%. That’s <em>inverse probability weighting</em> (IPW).</p>
+<p>Swap the weights for the students who stayed away and we get 45%. That’s <em>inverse probability weighting</em> (IPW).</p>
 </section>
 <section id="how-many-exam-papers-did-i-mark" class="level2">
 <h2 class="anchored" data-anchor-id="how-many-exam-papers-did-i-mark">How many exam papers did I mark?</h2>
@@ -91,8 +132,12 @@ Run this with Julia 1.13.3
 </summary>
 <p>Save <a href="Project.toml">Project.toml</a> and <a href="Manifest.toml">Manifest.toml</a> in the same folder. Start Julia there with <code>julia --project=.</code> and run <code>using Pkg; Pkg.instantiate()</code>.</p>
 </details>
-<p>Of the 80 who failed the mock and came to see me, 32 passed the final and 48 failed. Of the 20 who stayed away, six passed and 14 failed. There’s our first row of counts, <code>[32, 48, 6, 14]</code>.</p>
-<p>Each row gets its own Dirichlet prior, uniform over the possible splits between those four cells. <code>gap</code> works out the difference in pass rates within a row. <code>@track</code> saves the average of those two differences for every posterior draw. That’s our <a href="https://arxiv.org/abs/1512.04809">Bayesian g-computation</a>.</p>
+<p>Of the 80 who failed the mock and came to see me, 32 passed the final and 48 failed. Of the 20 who stayed away, four passed and 16 failed. There’s our first row of counts, <code>[32, 48, 4, 16]</code>.</p>
+<p>Each row gets its own Dirichlet prior, uniform over the possible splits between those four cells. <code>gap</code> works out the difference in pass rates within a row. I’d quite like to keep my original answer as well, so let’s get Wren to save two quantities with <code>@track</code>.</p>
+<ul>
+<li><code>crude</code> averages the two rows <strong>before</strong> we call <code>gap</code>. That’s the comparison I made at the top of the post.</li>
+<li><code>effect</code> calls <code>gap</code> on each row <strong>before</strong> we average. That’s our <a href="https://arxiv.org/abs/1512.04809">Bayesian g-computation</a>.</li>
+</ul>
 <div id="2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><span class="im" style="color: #00769E;
 background-color: null;
@@ -200,6 +245,19 @@ background-color: null;
 font-style: inherit;">100</span>, high)</span>
 <span id="cb1-19">    <span class="pp" style="color: #AD0000;
 background-color: null;
+font-style: inherit;">@track</span> crude <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gap</span>((low <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.+</span> high) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">./</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-20">    <span class="pp" style="color: #AD0000;
+background-color: null;
 font-style: inherit;">@track</span> effect <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> (<span class="fu" style="color: #4758AB;
@@ -213,12 +271,13 @@ background-color: null;
 font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span></span>
-<span id="cb1-20"><span class="kw" style="color: #003B4F;
+<span id="cb1-21"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">end</span></span></code></pre></div></div>
 </div>
-<p>We condition on the counts and run four chains of NUTS, each with 1,000 warmup and 1,000 retained draws.</p>
+<p>Why does the order matter? In my data, 80% of those who came failed the mock, compared with 20% of those who stayed away. <code>crude</code> lets those proportions differ. <code>effect</code> fixes both at 50%.</p>
+<p>We condition on the counts with <code>|</code> and run four chains of NUTS, each with 1,000 warmup and 1,000 retained draws.</p>
 <div id="4" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1">failed_mock <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -228,9 +287,9 @@ font-style: inherit;">32</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">48</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">6</span>, <span class="fl" style="color: #AD0000;
+font-style: inherit;">4</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">14</span>]</span>
+font-style: inherit;">16</span>]</span>
 <span id="cb2-2">passed_mock <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> [<span class="fl" style="color: #AD0000;
@@ -239,9 +298,9 @@ font-style: inherit;">18</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">64</span>, <span class="fl" style="color: #AD0000;
+font-style: inherit;">56</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">16</span>]</span>
+font-style: inherit;">24</span>]</span>
 <span id="cb2-3">model <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
@@ -284,7 +343,18 @@ font-style: inherit;">=</span><span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">false</span>);</span>
 <span id="cb2-8"></span>
-<span id="cb2-9">effect <span class="op" style="color: #5E5E5E;
+<span id="cb2-9">crude <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">vec</span>(chain[<span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@vn</span>(crude)])</span>
+<span id="cb2-10">effect <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
 background-color: null;
@@ -295,44 +365,287 @@ background-color: null;
 font-style: inherit;">vec</span>(chain[<span class="pp" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">@vn</span>(effect)])</span>
-<span id="cb2-10">lo, hi <span class="op" style="color: #5E5E5E;
+<span id="cb2-11"></span>
+<span id="cb2-12"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary90</span>(x)</span>
+<span id="cb2-13">    lo, hi <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">quantile</span>(effect, [<span class="fl" style="color: #AD0000;
+font-style: inherit;">quantile</span>(x, [<span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">0.025</span>, <span class="fl" style="color: #AD0000;
+font-style: inherit;">0.05</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">0.975</span>])</span>
-<span id="cb2-11"><span class="fu" style="color: #4758AB;
+font-style: inherit;">0.95</span>])</span>
+<span id="cb2-14">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">round</span>.((<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">mean</span>(effect), lo, hi); digits<span class="op" style="color: #5E5E5E;
+font-style: inherit;">mean</span>(x), lo, hi); digits<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">1</span>)</span></code></pre></div></div>
+font-style: inherit;">1</span>)</span>
+<span id="cb2-15"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb2-16"></span>
+<span id="cb2-17"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary90</span>(crude), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary90</span>(effect)</span></code></pre></div></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>(7.7, -7.1, 20.5)</code></pre>
+<pre><code>((-9.7, -20.9, 1.5), (17.2, 5.6, 27.8))</code></pre>
 </div>
 </div>
-<p>We estimate a posterior mean of <strong>+7.7 percentage points</strong>, with a central 95% credible interval from <strong>−7.1 to +20.5</strong>.</p>
-<p>Why did we lose a couple of points? Our prior adds one to each cell. That 18/20, for instance, becomes a posterior mean of 19/22.</p>
+<p>The same 4,000 draws give me <strong>−9.7 points</strong> for the comparison I wanted and <strong>+17.2 points</strong> for the one I should have made. The dots mark the posterior means and the bars above the histograms span the central 90% credible intervals.</p>
+<div id="cell-pass-rates" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Plotting code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">CairoMakie</span></span>
+<span id="cb4-2"></span>
+<span id="cb4-3">navy, blue, red <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#1A1A2E"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#4063D8"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#BD3736"</span></span>
+<span id="cb4-4">fig <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Figure</span>(size<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">660</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">510</span>), fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, figure_padding<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>)</span>
+<span id="cb4-5">comparisons <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [</span>
+<span id="cb4-6">    (<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Those who came vs those who stayed away"</span>, crude, red),</span>
+<span id="cb4-7">    (<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Everyone comes vs nobody comes"</span>, effect, blue),</span>
+<span id="cb4-8">]</span>
+<span id="cb4-9"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> (i, (title, draws, colour)) <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">enumerate</span>(comparisons)</span>
+<span id="cb4-10">    ax <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Axis</span>(fig[i, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]; title, titlealign<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=:</span>left, titlecolor<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>navy,</span>
+<span id="cb4-11">        xlabel<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Difference in pass rates (percentage points)"</span>,</span>
+<span id="cb4-12">        ylabel<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Draws"</span>, xticks<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>, yticks<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">400</span>,</span>
+<span id="cb4-13">        xgridvisible<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">false</span>, limits<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>((<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">44</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">44</span>), (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">620</span>)))</span>
+<span id="cb4-14">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">hist!</span>(ax, draws; bins<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">44</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">44</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>colour, gap<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span>)</span>
+<span id="cb4-15">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">vlines!</span>(ax, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>; color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>navy, linestyle<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=:</span>dash, linewidth<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb4-16">    lo, hi <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(draws, [<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.05</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>])</span>
+<span id="cb4-17">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lines!</span>(ax, [lo, hi], [<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">570</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">570</span>]; color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>navy, linewidth<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)</span>
+<span id="cb4-18">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scatter!</span>(ax, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(draws), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">570</span>; color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>navy, markersize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>)</span>
+<span id="cb4-19">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">hidespines!</span>(ax, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>t, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>r)</span>
+<span id="cb4-20">    i <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&amp;&amp;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">hidexdecorations!</span>(ax)</span>
+<span id="cb4-21"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb4-22"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rowgap!</span>(fig.layout, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>)</span>
+<span id="cb4-23">fig</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="https://juliabayes.org/news/posts/2026-12-23-office-hours-are-cancelled/index_files/figure-html/pass-rates-output-1.svg" id="pass-rates" class="img-fluid figure-img" alt="The unadjusted difference averages minus 9.7 points. After adjustment the mean is 17.2 points and the central 90 per cent credible interval runs from 5.6 to 27.8."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The entire 90% interval for the effect, <strong>+5.6 to +27.8 percentage points</strong>, is above zero.</p>
+<p>Where did the other 2.8 points go? Our prior adds one to each cell. That 18/20, for instance, becomes a posterior mean of 19/22.</p>
 </section>
 <section id="where-did-the-weights-go" class="level2">
 <h2 class="anchored" data-anchor-id="where-did-the-weights-go">Where did the weights go?</h2>
 <p>Take one row of one posterior draw. The probability of coming to see me (the <em>propensity score</em>) is <img src="https://latex.codecogs.com/png.latex?e%20=%20p_1%20+%20p_2">. The probability of coming <strong>and</strong> passing is <img src="https://latex.codecogs.com/png.latex?p_1">. Give it a weight of <img src="https://latex.codecogs.com/png.latex?1/e">.</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7Bp_1%7D%7Be%7D%20=%20P(%5Ctext%7Bpass%7D%20%5Cmid%20%5Ctext%7Bcame%7D).%0A"></p>
 <p>That’s the first division in <code>gap</code>. Weight the passes among those who stayed away by <img src="https://latex.codecogs.com/png.latex?1/(1-e)"> and there’s the second.</p>
-<div id="6" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><span class="kw" style="color: #003B4F;
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ipw</span>(p)</span>
-<span id="cb4-2">    <span class="cn" style="color: #8f5902;
+<span id="cb5-2">    <span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">e</span> <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -343,7 +656,7 @@ background-color: null;
 font-style: inherit;">+</span> p[<span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>]</span>
-<span id="cb4-3">    <span class="cf" style="color: #003B4F;
+<span id="cb5-3">    <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> p[<span class="fl" style="color: #AD0000;
@@ -365,26 +678,26 @@ background-color: null;
 font-style: inherit;">-</span> <span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">e</span>)</span>
-<span id="cb4-4"><span class="kw" style="color: #003B4F;
+<span id="cb5-4"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">end</span></span>
-<span id="cb4-5"></span>
-<span id="cb4-6">low <span class="op" style="color: #5E5E5E;
+<span id="cb5-5"></span>
+<span id="cb5-6">low <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ipw</span>.(chain[<span class="pp" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">@vn</span>(low)])</span>
-<span id="cb4-7">high <span class="op" style="color: #5E5E5E;
+<span id="cb5-7">high <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ipw</span>.(chain[<span class="pp" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">@vn</span>(high)])</span>
-<span id="cb4-8">weighted <span class="op" style="color: #5E5E5E;
+<span id="cb5-8">weighted <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> (low <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -393,7 +706,7 @@ background-color: null;
 font-style: inherit;">./</span> <span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span></span>
-<span id="cb4-9"><span class="fu" style="color: #4758AB;
+<span id="cb5-9"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">all</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
@@ -408,14 +721,69 @@ font-style: inherit;">1e-12</span>))</span></code></pre></div></div>
 <pre><code>true</code></pre>
 </div>
 </div>
-<p>We get the same answer <strong>draw for draw</strong>. The weights and the probabilities they multiply come from the same table. If you draw just the propensity scores and reweight the original observations, there’s no such guarantee.</p>
+<p>We get the same answer <strong>draw for draw</strong>. The weights and the probabilities they multiply come from the same table. Each exam paper enters the likelihood once. We do the weighting afterwards. If you draw just the propensity scores and reweight the original observations, there’s no such guarantee.</p>
 <p><a href="https://doi.org/10.1111/biom.12269">Saarela et al.</a> go into Bayesian IPW in rather more detail.</p>
-<hr>
-<p>“Hang on. What did you estimate the effect of?”</p>
-<p>“Coming to office hours.”</p>
-<p>“And how many students weren’t <em>offered</em> office hours?”</p>
-<p>Oh.</p>
-<p>See you at nine.</p>
+</section>
+<section id="same-time-next-year" class="level2">
+<h2 class="anchored" data-anchor-id="same-time-next-year">Same time next year?</h2>
+<p>Suppose I get another 200 students next year, half of whom fail the mock. How likely is it that the students who come to office hours will once again have the lower pass rate?</p>
+<p>Give <code>simulate</code> the unconditioned model and our posterior chain. For each draw, Wren keeps <code>low</code> and <code>high</code> and draws two fresh rows of exam results. I add the rows together and conveniently forget the mock ever happened.</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1">next_year <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">simulate</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exam</span>(), chain; rng<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Xoshiro</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">24</span>))</span>
+<span id="cb7-2">counts <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> next_year[<span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@vn</span>(failed_mock)] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.+</span> next_year[<span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@vn</span>(passed_mock)]</span>
+<span id="cb7-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gap</span>.(counts) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.&lt;</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>0.845</code></pre>
+</div>
+</div>
+<p><strong>84.5%</strong> of the time. Excellent. We’ve let the students choose whether to come again, so I get my lovely confounding back.</p>
+<p>“And what’s the probability that coming to office hours actually helps?”</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(effect <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.&gt;</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>0.9915</code></pre>
+</div>
+</div>
+<p>Under our assumptions, about <strong>99%</strong>.</p>
+<p>How bloody irritating.</p>
+<p>I could always just show them the bottom row of the table.</p>
+<p>Unfortunately, I’ve taught them about confounding.</p>
+<p>At office hours.</p>
+<p>See you at eight.</p>
 
 
 </section>

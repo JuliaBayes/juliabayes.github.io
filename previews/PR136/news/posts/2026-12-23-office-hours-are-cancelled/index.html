@@ -87,9 +87,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-9e9fa49be153b4999e6d45c40b109981.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-cb8285c91ad9f92d304774964ed7685b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-9e9fa49be153b4999e6d45c40b109981.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-2dfc6e5f5e01b500f1302fab50da59e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-e3cb547c80c50eab3bb4e221cca6578a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-2dfc6e5f5e01b500f1302fab50da59e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -151,7 +151,9 @@ window.Quarto = {
 
 <meta property="og:title" content="Office hours are cancelled – JuliaBayes">
 <meta property="og:description" content="Bayesian g-computation and inverse probability weighting in Wren. I’d quite like my Friday mornings back.">
+<meta property="og:image" content="https://juliabayes.org/news/posts/2026-12-23-office-hours-are-cancelled/index_files/figure-html/pass-rates-output-1.svg">
 <meta property="og:site_name" content="JuliaBayes">
+<meta property="og:image:alt" content="The unadjusted difference averages minus 9.7 points. After adjustment the mean is 17.2 points and the central 90 per cent credible interval runs from 5.6 to 27.8.">
 </head>
 
 <body class="nav-fixed news-post quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -417,6 +419,7 @@ window.Quarto = {
   <li><a href="#whos-coming-on-friday" id="toc-whos-coming-on-friday" class="nav-link active" data-scroll-target="#whos-coming-on-friday">Who’s coming on Friday?</a></li>
   <li><a href="#how-many-exam-papers-did-i-mark" id="toc-how-many-exam-papers-did-i-mark" class="nav-link" data-scroll-target="#how-many-exam-papers-did-i-mark">How many exam papers did I mark?</a></li>
   <li><a href="#where-did-the-weights-go" id="toc-where-did-the-weights-go" class="nav-link" data-scroll-target="#where-did-the-weights-go">Where did the weights go?</a></li>
+  <li><a href="#same-time-next-year" id="toc-same-time-next-year" class="nav-link" data-scroll-target="#same-time-next-year">Same time next year?</a></li>
   </ul>
 </nav>
     </div>
@@ -467,38 +470,79 @@ window.Quarto = {
 
 
 <p>Half the students who came to my office hours passed the exam.</p>
-<p>Of those who didn’t come, 70% passed.</p>
-<p>My office hours are at nine on a Friday morning and I’d be ever so grateful if we could leave the analysis there.</p>
+<p>Of those who didn’t come, 60% passed.</p>
+<p>My office hours are at 8am on a Friday and I’d be ever so grateful if we could leave the analysis there.</p>
 <p>“How did they do in the mock?”</p>
 <p>Oh, sod it.</p>
-<table class="caption-top table">
+<table class="table table-sm text-center align-middle">
+<caption class="caption-top">
+Final exam pass rates by mock result and attendance at office hours.
+</caption>
 <thead>
-<tr class="header">
-<th style="text-align: left;">Mock exam</th>
-<th style="text-align: right;">Came</th>
-<th style="text-align: right;">Didn’t come</th>
+<tr>
+<th scope="col" class="text-start">
+Mock
+</th>
+<th scope="col">
+Came
+</th>
+<th scope="col">
+Didn’t come
+</th>
+<th scope="col" class="table-active">
+Total
+</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="text-align: left;">Failed</td>
-<td style="text-align: right;">32/80</td>
-<td style="text-align: right;">6/20</td>
+<tr>
+<th scope="row" class="text-start">
+Failed
+</th>
+<td>
+40%<br><small class="text-body-secondary">32/80</small>
+</td>
+<td>
+20%<br><small class="text-body-secondary">4/20</small>
+</td>
+<td class="table-active">
+<strong>36%</strong><br><small class="text-body-secondary">36/100</small>
+</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Passed</td>
-<td style="text-align: right;">18/20</td>
-<td style="text-align: right;">64/80</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: right;"><strong>50/100</strong></td>
-<td style="text-align: right;"><strong>70/100</strong></td>
+<tr>
+<th scope="row" class="text-start">
+Passed
+</th>
+<td>
+90%<br><small class="text-body-secondary">18/20</small>
+</td>
+<td>
+70%<br><small class="text-body-secondary">56/80</small>
+</td>
+<td class="table-active">
+<strong>74%</strong><br><small class="text-body-secondary">74/100</small>
+</td>
 </tr>
 </tbody>
+<tfoot class="table-active table-group-divider">
+<tr>
+<th scope="row" class="text-start">
+Total
+</th>
+<td>
+<strong>50%</strong><br><small class="text-body-secondary">50/100</small>
+</td>
+<td>
+<strong>60%</strong><br><small class="text-body-secondary">60/100</small>
+</td>
+<td>
+<strong>55%</strong><br><small class="text-body-secondary">110/200</small>
+</td>
+</tr>
+</tfoot>
 </table>
-<p>That’s passes out of attempts on the final exam. I’ve made the figures up.</p>
-<p>I’m ten percentage points ahead in both rows (40% versus 30%, 90% versus 80%) and twenty behind overall. Eighty of the hundred students who came to see me had just failed an exam. Funny, that.</p>
+<p>I’ve made the figures up. The fractions show how many passed the final out of those who sat it.</p>
+<p>I’m <strong>twenty percentage points ahead</strong> in each row and <strong>ten behind</strong> overall. Eighty of the hundred students who came to see me had just failed an exam. Funny, that.</p>
 <section id="whos-coming-on-friday" class="level2">
 <h2 class="anchored" data-anchor-id="whos-coming-on-friday">Who’s coming on Friday?</h2>
 <p><strong>What would the pass rate be if everyone came, and what would it be if nobody did?</strong></p>
@@ -508,14 +552,14 @@ window.Quarto = {
 <p>Half the class failed the mock. Let’s keep it that way in both calculations.</p>
 <ul>
 <li>Everyone comes. We get <span class="math inline">\((40\%+90\%)/2 = 65\%\)</span>.</li>
-<li>Nobody comes. We get <span class="math inline">\((30\%+80\%)/2 = 55\%\)</span>.</li>
+<li>Nobody comes. We get <span class="math inline">\((20\%+70\%)/2 = 45\%\)</span>.</li>
 </ul>
 <p>That’s <em>g-computation</em>.</p>
 <p>Alternatively, give each student who came a weight of one over their group’s attendance rate. One in five students who passed the mock came to see me, so each represents five students. Four in five who failed came, so each represents <span class="math inline">\(5/4\)</span>. We’ve got a hundred of each again.</p>
 <p><span class="math display">\[
 \frac{32 \times 1.25 + 18 \times 5}{80 \times 1.25 + 20 \times 5} = 65\%.
 \]</span></p>
-<p>Swap the weights for the students who stayed away and we get 55%. That’s <em>inverse probability weighting</em> (IPW).</p>
+<p>Swap the weights for the students who stayed away and we get 45%. That’s <em>inverse probability weighting</em> (IPW).</p>
 </section>
 <section id="how-many-exam-papers-did-i-mark" class="level2">
 <h2 class="anchored" data-anchor-id="how-many-exam-papers-did-i-mark">How many exam papers did I mark?</h2>
@@ -529,8 +573,12 @@ Run this with Julia 1.13.3
 </summary>
 <p>Save <a href="Project.toml">Project.toml</a> and <a href="Manifest.toml">Manifest.toml</a> in the same folder. Start Julia there with <code>julia --project=.</code> and run <code>using Pkg; Pkg.instantiate()</code>.</p>
 </details>
-<p>Of the 80 who failed the mock and came to see me, 32 passed the final and 48 failed. Of the 20 who stayed away, six passed and 14 failed. There’s our first row of counts, <code>[32, 48, 6, 14]</code>.</p>
-<p>Each row gets its own Dirichlet prior, uniform over the possible splits between those four cells. <code>gap</code> works out the difference in pass rates within a row. <code>@track</code> saves the average of those two differences for every posterior draw. That’s our <a href="https://arxiv.org/abs/1512.04809">Bayesian g-computation</a>.</p>
+<p>Of the 80 who failed the mock and came to see me, 32 passed the final and 48 failed. Of the 20 who stayed away, four passed and 16 failed. There’s our first row of counts, <code>[32, 48, 4, 16]</code>.</p>
+<p>Each row gets its own Dirichlet prior, uniform over the possible splits between those four cells. <code>gap</code> works out the difference in pass rates within a row. I’d quite like to keep my original answer as well, so let’s get Wren to save two quantities with <code>@track</code>.</p>
+<ul>
+<li><code>crude</code> averages the two rows <strong>before</strong> we call <code>gap</code>. That’s the comparison I made at the top of the post.</li>
+<li><code>effect</code> calls <code>gap</code> on each row <strong>before</strong> we average. That’s our <a href="https://arxiv.org/abs/1512.04809">Bayesian g-computation</a>.</li>
+</ul>
 <div id="2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren</span>, <span class="bu">Wren.Dists</span>, <span class="bu">FlexiChains</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DynamicHMC</span>: default_warmup_stages</span>
@@ -550,28 +598,72 @@ Run this with Julia 1.13.3
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    high <span class="op">~</span> <span class="fu">Dirichlet</span>(<span class="fu">ones</span>(<span class="fl">4</span>))</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    failed_mock <span class="op">~</span> <span class="fu">Multinomial</span>(<span class="fl">100</span>, low)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    passed_mock <span class="op">~</span> <span class="fu">Multinomial</span>(<span class="fl">100</span>, high)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> effect <span class="op">=</span> (<span class="fu">gap</span>(low) <span class="op">+</span> <span class="fu">gap</span>(high)) <span class="op">/</span> <span class="fl">2</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> crude <span class="op">=</span> <span class="fu">gap</span>((low <span class="op">.+</span> high) <span class="op">./</span> <span class="fl">2</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@track</span> effect <span class="op">=</span> (<span class="fu">gap</span>(low) <span class="op">+</span> <span class="fu">gap</span>(high)) <span class="op">/</span> <span class="fl">2</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>We condition on the counts and run four chains of NUTS, each with 1,000 warmup and 1,000 retained draws.</p>
+<p>Why does the order matter? In my data, 80% of those who came failed the mock, compared with 20% of those who stayed away. <code>crude</code> lets those proportions differ. <code>effect</code> fixes both at 50%.</p>
+<p>We condition on the counts with <code>|</code> and run four chains of NUTS, each with 1,000 warmup and 1,000 retained draws.</p>
 <div id="4" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>failed_mock <span class="op">=</span> [<span class="fl">32</span>, <span class="fl">48</span>, <span class="fl">6</span>, <span class="fl">14</span>]</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>passed_mock <span class="op">=</span> [<span class="fl">18</span>, <span class="fl">2</span>, <span class="fl">64</span>, <span class="fl">16</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>failed_mock <span class="op">=</span> [<span class="fl">32</span>, <span class="fl">48</span>, <span class="fl">4</span>, <span class="fl">16</span>]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>passed_mock <span class="op">=</span> [<span class="fl">18</span>, <span class="fl">2</span>, <span class="fl">56</span>, <span class="fl">24</span>]</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> <span class="fu">exam</span>() <span class="op">|</span> (; failed_mock, passed_mock)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>warmup <span class="op">=</span> <span class="fu">default_warmup_stages</span>(; terminating_steps<span class="op">=</span><span class="fl">150</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>chain <span class="op">=</span> <span class="fu">nuts</span>(<span class="fu">Xoshiro</span>(<span class="fl">23</span>), model, <span class="fl">1000</span>, <span class="fl">4</span>;</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    adtype<span class="op">=</span><span class="fu">AutoForwardDiff</span>(), warmup_stages<span class="op">=</span>warmup, progress<span class="op">=</span><span class="cn">false</span>);</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>effect <span class="op">=</span> <span class="fl">100</span> <span class="op">.*</span> <span class="fu">vec</span>(chain[<span class="pp">@vn</span>(effect)])</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> <span class="fu">quantile</span>(effect, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>.((<span class="fu">mean</span>(effect), lo, hi); digits<span class="op">=</span><span class="fl">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>crude <span class="op">=</span> <span class="fl">100</span> <span class="op">.*</span> <span class="fu">vec</span>(chain[<span class="pp">@vn</span>(crude)])</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>effect <span class="op">=</span> <span class="fl">100</span> <span class="op">.*</span> <span class="fu">vec</span>(chain[<span class="pp">@vn</span>(effect)])</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">summary90</span>(x)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> <span class="fu">quantile</span>(x, [<span class="fl">0.05</span>, <span class="fl">0.95</span>])</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">round</span>.((<span class="fu">mean</span>(x), lo, hi); digits<span class="op">=</span><span class="fl">1</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">summary90</span>(crude), <span class="fu">summary90</span>(effect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>(7.7, -7.1, 20.5)</code></pre>
+<pre><code>((-9.7, -20.9, 1.5), (17.2, 5.6, 27.8))</code></pre>
 </div>
 </div>
-<p>We estimate a posterior mean of <strong>+7.7 percentage points</strong>, with a central 95% credible interval from <strong>−7.1 to +20.5</strong>.</p>
-<p>Why did we lose a couple of points? Our prior adds one to each cell. That 18/20, for instance, becomes a posterior mean of 19/22.</p>
+<p>The same 4,000 draws give me <strong>−9.7 points</strong> for the comparison I wanted and <strong>+17.2 points</strong> for the one I should have made. The dots mark the posterior means and the bars above the histograms span the central 90% credible intervals.</p>
+<div id="cell-pass-rates" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Plotting code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>navy, blue, red <span class="op">=</span> <span class="st">"#1A1A2E"</span>, <span class="st">"#4063D8"</span>, <span class="st">"#BD3736"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size<span class="op">=</span>(<span class="fl">660</span>, <span class="fl">510</span>), fontsize<span class="op">=</span><span class="fl">20</span>, figure_padding<span class="op">=</span><span class="fl">22</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>comparisons <span class="op">=</span> [</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Those who came vs those who stayed away"</span>, crude, red),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Everyone comes vs nobody comes"</span>, effect, blue),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i, (title, draws, colour)) <span class="kw">in</span> <span class="fu">enumerate</span>(comparisons)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> <span class="fu">Axis</span>(fig[i, <span class="fl">1</span>]; title, titlealign<span class="op">=:</span>left, titlecolor<span class="op">=</span>navy,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        xlabel<span class="op">=</span><span class="st">"Difference in pass rates (percentage points)"</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        ylabel<span class="op">=</span><span class="st">"Draws"</span>, xticks<span class="op">=-</span><span class="fl">40</span><span class="op">:</span><span class="fl">10</span><span class="op">:</span><span class="fl">40</span>, yticks<span class="op">=</span><span class="fl">0</span><span class="op">:</span><span class="fl">200</span><span class="op">:</span><span class="fl">400</span>,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        xgridvisible<span class="op">=</span><span class="cn">false</span>, limits<span class="op">=</span>((<span class="op">-</span><span class="fl">44</span>, <span class="fl">44</span>), (<span class="fl">0</span>, <span class="fl">620</span>)))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hist!</span>(ax, draws; bins<span class="op">=-</span><span class="fl">44</span><span class="op">:</span><span class="fl">2</span><span class="op">:</span><span class="fl">44</span>, color<span class="op">=</span>colour, gap<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">vlines!</span>(ax, <span class="fl">0</span>; color<span class="op">=</span>navy, linestyle<span class="op">=:</span>dash, linewidth<span class="op">=</span><span class="fl">2</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> <span class="fu">quantile</span>(draws, [<span class="fl">0.05</span>, <span class="fl">0.95</span>])</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines!</span>(ax, [lo, hi], [<span class="fl">570</span>, <span class="fl">570</span>]; color<span class="op">=</span>navy, linewidth<span class="op">=</span><span class="fl">4</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax, <span class="fu">mean</span>(draws), <span class="fl">570</span>; color<span class="op">=</span>navy, markersize<span class="op">=</span><span class="fl">14</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hidespines!</span>(ax, <span class="op">:</span>t, <span class="op">:</span>r)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    i <span class="op">==</span> <span class="fl">1</span> <span class="op">&amp;&amp;</span> <span class="fu">hidexdecorations!</span>(ax)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">rowgap!</span>(fig.layout, <span class="fl">20</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/pass-rates-output-1.svg" id="pass-rates" class="img-fluid figure-img" alt="The unadjusted difference averages minus 9.7 points. After adjustment the mean is 17.2 points and the central 90 per cent credible interval runs from 5.6 to 27.8."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The entire 90% interval for the effect, <strong>+5.6 to +27.8 percentage points</strong>, is above zero.</p>
+<p>Where did the other 2.8 points go? Our prior adds one to each cell. That 18/20, for instance, becomes a posterior mean of 19/22.</p>
 </section>
 <section id="where-did-the-weights-go" class="level2">
 <h2 class="anchored" data-anchor-id="where-did-the-weights-go">Where did the weights go?</h2>
@@ -580,28 +672,49 @@ Run this with Julia 1.13.3
 \frac{p_1}{e} = P(\text{pass} \mid \text{came}).
 \]</span></p>
 <p>That’s the first division in <code>gap</code>. Weight the passes among those who stayed away by <span class="math inline">\(1/(1-e)\)</span> and there’s the second.</p>
-<div id="6" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">ipw</span>(p)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cn">e</span> <span class="op">=</span> p[<span class="fl">1</span>] <span class="op">+</span> p[<span class="fl">2</span>]</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> p[<span class="fl">1</span>] <span class="op">/</span> <span class="cn">e</span> <span class="op">-</span> p[<span class="fl">3</span>] <span class="op">/</span> (<span class="fl">1</span> <span class="op">-</span> <span class="cn">e</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> <span class="fu">ipw</span>.(chain[<span class="pp">@vn</span>(low)])</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> <span class="fu">ipw</span>.(chain[<span class="pp">@vn</span>(high)])</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>weighted <span class="op">=</span> (low <span class="op">.+</span> high) <span class="op">./</span> <span class="fl">2</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(<span class="fu">isapprox</span>.(weighted, chain[<span class="pp">@vn</span>(effect)]; atol<span class="op">=</span><span class="fl">1e-12</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">ipw</span>(p)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cn">e</span> <span class="op">=</span> p[<span class="fl">1</span>] <span class="op">+</span> p[<span class="fl">2</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> p[<span class="fl">1</span>] <span class="op">/</span> <span class="cn">e</span> <span class="op">-</span> p[<span class="fl">3</span>] <span class="op">/</span> (<span class="fl">1</span> <span class="op">-</span> <span class="cn">e</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> <span class="fu">ipw</span>.(chain[<span class="pp">@vn</span>(low)])</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> <span class="fu">ipw</span>.(chain[<span class="pp">@vn</span>(high)])</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>weighted <span class="op">=</span> (low <span class="op">.+</span> high) <span class="op">./</span> <span class="fl">2</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(<span class="fu">isapprox</span>.(weighted, chain[<span class="pp">@vn</span>(effect)]; atol<span class="op">=</span><span class="fl">1e-12</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>true</code></pre>
 </div>
 </div>
-<p>We get the same answer <strong>draw for draw</strong>. The weights and the probabilities they multiply come from the same table. If you draw just the propensity scores and reweight the original observations, there’s no such guarantee.</p>
+<p>We get the same answer <strong>draw for draw</strong>. The weights and the probabilities they multiply come from the same table. Each exam paper enters the likelihood once. We do the weighting afterwards. If you draw just the propensity scores and reweight the original observations, there’s no such guarantee.</p>
 <p><a href="https://doi.org/10.1111/biom.12269">Saarela et al.</a> go into Bayesian IPW in rather more detail.</p>
-<hr>
-<p>“Hang on. What did you estimate the effect of?”</p>
-<p>“Coming to office hours.”</p>
-<p>“And how many students weren’t <em>offered</em> office hours?”</p>
-<p>Oh.</p>
-<p>See you at nine.</p>
+</section>
+<section id="same-time-next-year" class="level2">
+<h2 class="anchored" data-anchor-id="same-time-next-year">Same time next year?</h2>
+<p>Suppose I get another 200 students next year, half of whom fail the mock. How likely is it that the students who come to office hours will once again have the lower pass rate?</p>
+<p>Give <code>simulate</code> the unconditioned model and our posterior chain. For each draw, Wren keeps <code>low</code> and <code>high</code> and draws two fresh rows of exam results. I add the rows together and conveniently forget the mock ever happened.</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>next_year <span class="op">=</span> <span class="fu">simulate</span>(<span class="fu">exam</span>(), chain; rng<span class="op">=</span><span class="fu">Xoshiro</span>(<span class="fl">24</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> next_year[<span class="pp">@vn</span>(failed_mock)] <span class="op">.+</span> next_year[<span class="pp">@vn</span>(passed_mock)]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">gap</span>.(counts) <span class="op">.&lt;</span> <span class="fl">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>0.845</code></pre>
+</div>
+</div>
+<p><strong>84.5%</strong> of the time. Excellent. We’ve let the students choose whether to come again, so I get my lovely confounding back.</p>
+<p>“And what’s the probability that coming to office hours actually helps?”</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(effect <span class="op">.&gt;</span> <span class="fl">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>0.9915</code></pre>
+</div>
+</div>
+<p>Under our assumptions, about <strong>99%</strong>.</p>
+<p>How bloody irritating.</p>
+<p>I could always just show them the bottom row of the table.</p>
+<p>Unfortunately, I’ve taught them about confounding.</p>
+<p>At office hours.</p>
+<p>See you at eight.</p>
 
 
 </section>

@@ -2,3 +2,7 @@ $navbar-bg: darken($body-bg, 3%);
 // On hover, this much of the text colour goes into a tinted panel: it darkens
 // the light theme and lightens the dark one.
 $panel-hover-strength: 0.06;
+// The tints of a blue accent card's panels and of a hovered blue accent
+// button, for elements that cannot read the accent classes' variables.
+$blue-panel-bg: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+$blue-hover-bg: mix($julia-blue, $accent-card-bg, percentage($tint-strength));

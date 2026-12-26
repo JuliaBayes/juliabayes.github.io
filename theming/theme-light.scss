@@ -9,6 +9,7 @@
 /*-- scss:rules --*/
 
 @import "rules/fonts";
+@import "rules/mixins";
 @import "rules/icons";
 @import "rules/layout";
 @import "rules/navbar";
@@ -21,7 +22,6 @@
 @import "rules/headings";
 @import "rules/code-documenter";
 @import "rules/code";
-@import "rules/code-fold";
 @import "rules/callouts";
 @import "rules/details";
 @import "rules/hero";

@@ -1,6 +1,3 @@
-// The tint matches the card's blue border.
-$ecosystem-package-tint: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
-
 .ecosystem-list[hidden],
 .ecosystem-card[hidden],
 .ecosystem-package[hidden] {
@@ -27,11 +24,11 @@ $ecosystem-package-tint: mix($julia-blue, $accent-card-bg, percentage($package-t
   gap: 1rem;
   padding: 0.6rem 0.8rem;
   border-radius: 0.5rem;
-  background-color: $ecosystem-package-tint;
+  background-color: $blue-panel-bg;
   transition: background-color 0.15s ease-in-out;
 
   &:hover {
-    background-color: mix($body-color, $ecosystem-package-tint, percentage($panel-hover-strength));
+    background-color: mix($body-color, $blue-panel-bg, percentage($panel-hover-strength));
   }
 
   & + & {

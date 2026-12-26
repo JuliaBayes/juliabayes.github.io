@@ -34,14 +34,10 @@ body.nav-fixed {
 // takes the place of its path.
 .aa-SubmitIcon {
   @include icon-mask("magnifying-glass-bold-duotone");
-  background-color: currentColor;
+  @include icon-fill;
 
   path {
     display: none;
-  }
-
-  @media (forced-colors: active) {
-    background-color: CanvasText;
   }
 }
 
@@ -300,9 +296,7 @@ body.nav-fixed {
 .aa-DetachedFormContainer .aa-Form {
   min-height: 2.75rem;
   padding-inline: 0.5rem 0.25rem;
-  border: $accent-border-width solid $julia-blue;
-  border-radius: $accent-button-border-radius;
-  background-color: $accent-card-bg;
+  @include card-surface($julia-blue);
   color: $body-color;
   font-size: 1.0625rem;
 
@@ -333,9 +327,7 @@ body.nav-fixed {
   width: 400px;
   padding: 0.5rem;
   translate: 0 0.5rem;
-  background-color: $accent-card-bg;
-  border: $accent-border-width solid $julia-blue;
-  border-radius: $accent-button-border-radius;
+  @include card-surface($julia-blue);
   box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
 }
 
@@ -396,7 +388,7 @@ body.nav-fixed {
   li.aa-Item[aria-selected="true"] .search-item {
     &,
     &.search-result-more {
-      background-color: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+      background-color: $blue-panel-bg;
     }
   }
 }

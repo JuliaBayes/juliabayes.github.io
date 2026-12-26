@@ -14,12 +14,8 @@ main div.code-copy-outer-scaffold:is(:hover, :has(> .code-copy-button:focus-visi
     display: inline-block;
     width: 1.2rem;
     height: 1.2rem;
-    background-color: var(--bs-secondary-color);
     background-image: none !important;
-
-    @media (forced-colors: active) {
-      background-color: CanvasText;
-    }
+    @include icon-fill(var(--bs-secondary-color));
   }
 
   @media (forced-colors: none) {
@@ -44,7 +40,7 @@ main .code-copy-button:focus-visible {
 main div.cell-output:has(> pre) {
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
-  background-color: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+  background-color: $blue-panel-bg;
   border: none;
   border-radius: 0.5rem;
 

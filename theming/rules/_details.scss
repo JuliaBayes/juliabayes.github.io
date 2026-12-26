@@ -1,19 +1,12 @@
 $details-border-color: mix($body-color, $accent-card-bg, 22%);
 $details-panel-bg: mix($body-color, $accent-card-bg, $details-tint-strength);
 
-// A details block has the structure of a callout in greys, so that the
-// callout colours keep their meaning. Code folding and the listing filters
-// are details elements with their own styles.
-#quarto-content details:not(.code-fold, .listing-filter-dropdown) {
+// Details blocks and folded code sit in a grey card with the summary as its
+// title. The listing filters are details elements with their own styles.
+#quarto-content details:not(.listing-filter-dropdown) {
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
-  background-color: $accent-card-bg;
-  border: $accent-border-width solid $details-border-color;
-  border-radius: $accent-button-border-radius;
-
-  // The usual link green falls below 4.5:1 on the tinted panel.
-  --bs-link-color-rgb: #{to-rgb($code-color)};
-  --bs-link-hover-color-rgb: var(--bs-link-color-rgb);
+  @include card-surface($details-border-color);
 
   // The caret is positioned absolutely: as a flex container, the summary
   // would make every text run and code element a separate flex item.
@@ -47,9 +40,9 @@ $details-panel-bg: mix($body-color, $accent-card-bg, $details-tint-strength);
       right: 0;
       width: 1rem;
       height: 1rem;
-      background-color: currentColor;
       transform: rotate(-90deg);
       transition: transform 0.15s ease-in-out;
+      @include icon-fill;
     }
 
     &:focus-visible {
@@ -57,17 +50,19 @@ $details-panel-bg: mix($body-color, $accent-card-bg, $details-tint-strength);
       outline-offset: 2px;
       border-radius: 0.25rem;
     }
-
-    @media (forced-colors: active) {
-      &::after {
-        background-color: CanvasText;
-      }
-    }
   }
 
   &[open] > summary::after {
     transform: none;
   }
+}
+
+// A details block has the structure of a callout in greys, so that the
+// callout colours keep their meaning.
+#quarto-content details:not(.code-fold, .listing-filter-dropdown) {
+  // The usual link green falls below 4.5:1 on the tinted panel.
+  --bs-link-color-rgb: #{to-rgb($code-color)};
+  --bs-link-hover-color-rgb: var(--bs-link-color-rgb);
 
   // Browsers without `::details-content` show the text on the card itself.
   &[open]::details-content {
@@ -95,4 +90,12 @@ $details-panel-bg: mix($body-color, $accent-card-bg, $details-tint-strength);
   :is(p, li, dd, td, th) code {
     background-color: transparent;
   }
+}
+
+// Folded code sits directly on the card. Code runs to the screen edges on
+// phones, but not out of the card.
+#quarto-content details.code-fold div.sourceCode {
+  margin: 0.6rem 0 0;
+  border-inline: $accent-pill-border-width solid var(--bs-border-color);
+  border-radius: 0.5rem;
 }

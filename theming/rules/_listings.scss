@@ -108,9 +108,6 @@ div.quarto-post .listing-subtitle:has(> a:empty) {
 // Search and checkbox filters shared by the Ecosystem and Snippets listings.
 // The controls are blue accent buttons, with the landing page's hover tint
 // and an accent panel's tint for an open dropdown and a hovered option.
-$listing-filter-hover-bg: mix($julia-blue, $accent-card-bg, percentage($tint-strength));
-$listing-filter-open-bg: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
-
 .listing-filters {
   display: flex;
   flex-wrap: wrap;
@@ -137,9 +134,7 @@ $listing-filter-open-bg: mix($julia-blue, $accent-card-bg, percentage($package-t
 .listing-filters input[type="search"],
 .listing-filter-dropdown summary {
   color: var(--bs-body-color);
-  background-color: $accent-card-bg;
-  border: $accent-border-width solid $julia-blue;
-  border-radius: $accent-button-border-radius;
+  @include card-surface($julia-blue);
 }
 
 .listing-filters input[type="search"]:focus {
@@ -147,36 +142,17 @@ $listing-filter-open-bg: mix($julia-blue, $accent-card-bg, percentage($package-t
 }
 
 .listing-filters input[type="search"]:focus-visible,
-.listing-filters button[type="reset"]:focus-visible,
 .listing-filter-dropdown summary:focus-visible {
   outline: 2px solid $julia-blue;
   outline-offset: 2px;
 }
 
 .listing-filter-dropdown summary:hover {
-  background-color: $listing-filter-hover-bg;
+  background-color: $blue-hover-bg;
 }
 
 .listing-filter-dropdown[open] summary {
-  background-color: $listing-filter-open-bg;
-}
-
-// Bootstrap's hover and active states read these variables, so setting
-// `background` or `color` directly would disable them. The radius is set
-// directly: cosmo disables rounding, so its `.btn` rule never reads
-// `--bs-btn-border-radius`.
-.listing-filters .btn[type="reset"] {
-  --bs-btn-border-width: #{$accent-border-width};
-  --bs-btn-color: var(--bs-body-color);
-  --bs-btn-bg: #{$accent-card-bg};
-  --bs-btn-border-color: #{$julia-blue};
-  --bs-btn-hover-color: var(--bs-body-color);
-  --bs-btn-hover-bg: #{$listing-filter-hover-bg};
-  --bs-btn-hover-border-color: #{$julia-blue};
-  --bs-btn-active-color: var(--bs-body-color);
-  --bs-btn-active-bg: #{$listing-filter-hover-bg};
-  --bs-btn-active-border-color: #{$julia-blue};
-  border-radius: $accent-button-border-radius;
+  background-color: $blue-panel-bg;
 }
 
 .listing-filters input[type="search"]::placeholder {
@@ -217,14 +193,8 @@ body.quarto-light .listing-filters {
       flex: none;
       width: 1rem;
       height: 1rem;
-      background-color: currentColor;
       transition: transform 0.15s ease-in-out;
-    }
-
-    @media (forced-colors: active) {
-      &::after {
-        background-color: CanvasText;
-      }
+      @include icon-fill;
     }
   }
 
@@ -240,9 +210,7 @@ body.quarto-light .listing-filters {
   z-index: 3;
   padding: 0.5rem;
   color: var(--bs-body-color);
-  background-color: $accent-card-bg;
-  border: $accent-border-width solid $julia-blue;
-  border-radius: $accent-button-border-radius;
+  @include card-surface($julia-blue);
   box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
 
   fieldset {
@@ -260,7 +228,7 @@ body.quarto-light .listing-filters {
     cursor: pointer;
 
     &:hover {
-      background-color: $listing-filter-open-bg;
+      background-color: $blue-panel-bg;
     }
   }
 

@@ -10,6 +10,16 @@
   mask: url("theming/icons/#{$file}.svg") center / contain no-repeat;
 }
 
+// Colours a masked icon. Forced colours would otherwise paint the mask in the
+// page background.
+@mixin icon-fill($color: currentColor) {
+  background-color: $color;
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+}
+
 // Phosphor leaves a margin inside the view box that Bootstrap Icons do not
 // have. The larger box makes up for it, and the offset keeps the icon centred
 // on the text.
@@ -19,13 +29,8 @@
   width: 1.2em;
   height: 1.2em;
   vertical-align: -0.225em;
-  background-color: currentColor;
   background-image: none;
-
-  // Forced colours would otherwise paint the mask in the page background.
-  @media (forced-colors: active) {
-    background-color: CanvasText;
-  }
+  @include icon-fill;
 }
 
 // Quarto and the pages name their icons by Bootstrap Icons classes.

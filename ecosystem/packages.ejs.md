@@ -94,7 +94,7 @@ const sections = [
       </div>
     </details>
   </div>
-  <button type="reset" class="btn">Clear</button>
+  <button type="reset" class="btn accent-button accent-blue">Clear</button>
   <p id="package-count" role="status" aria-live="polite" aria-atomic="true"></p>
 </form>
 

@@ -13,7 +13,26 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/plaice.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sat, 26 Dec 2026 23:49:08 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 17:46:59 GMT</lastBuildDate>
+  <item>
+    <title>Plaice.jl v0.1.8</title>
+    <link>https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.8</link>
+    <guid isPermaLink="false">github-release:501245187</guid>
+    <pubDate>Mon, 28 Dec 2026 17:46:59 GMT</pubDate>
+    <category>Plaice.jl</category>
+    <description>&lt;p&gt;Compute simplex transforms (and the associated log-Jacobian) more accurately for very small components. (#45, #27) Merged pull requests: Preserve small simplex components (#27) (@BJMCox) Closed issues: Sparse Dirichlet prior draws can…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Plaice v0.1.8&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Plaice.jl/compare/v0.1.7...v0.1.8&quot;&gt;Diff since v0.1.7&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Compute simplex transforms (and the associated log-Jacobian) more accurately for very small components. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7338121864&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/issues/45/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot;&gt;#45&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5920232309&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/27&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/27/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/27&quot;&gt;#27&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Preserve small simplex components (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5920232309&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/27&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/27/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/27&quot;&gt;#27&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Closed issues:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sparse Dirichlet prior draws can fail VecModel construction in Plaice SimplexBijector (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7338121864&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/issues/45/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot;&gt;#45&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>Plaice.jl v0.1.7</title>
     <link>https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.7</link>

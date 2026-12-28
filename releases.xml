@@ -13,7 +13,59 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sat, 26 Dec 2026 23:49:08 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 17:46:59 GMT</lastBuildDate>
+  <item>
+    <title>Plaice.jl v0.1.8</title>
+    <link>https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.8</link>
+    <guid isPermaLink="false">github-release:501245187</guid>
+    <pubDate>Mon, 28 Dec 2026 17:46:59 GMT</pubDate>
+    <category>Plaice.jl</category>
+    <description>&lt;p&gt;Compute simplex transforms (and the associated log-Jacobian) more accurately for very small components. (#45, #27) Merged pull requests: Preserve small simplex components (#27) (@BJMCox) Closed issues: Sparse Dirichlet prior draws can…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Plaice v0.1.8&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Plaice.jl/compare/v0.1.7...v0.1.8&quot;&gt;Diff since v0.1.7&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Compute simplex transforms (and the associated log-Jacobian) more accurately for very small components. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7338121864&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/issues/45/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot;&gt;#45&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5920232309&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/27&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/27/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/27&quot;&gt;#27&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Preserve small simplex components (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5920232309&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/27&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/27/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/27&quot;&gt;#27&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Closed issues:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sparse Dirichlet prior draws can fail VecModel construction in Plaice SimplexBijector (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7338121864&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/issues/45/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/45&quot;&gt;#45&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
+  <item>
+    <title>MCMCProgress.jl v0.3.0</title>
+    <link>https://github.com/JuliaBayes/MCMCProgress.jl/releases/tag/v0.3.0</link>
+    <guid isPermaLink="false">github-release:501242328</guid>
+    <pubDate>Mon, 28 Dec 2026 17:44:38 GMT</pubDate>
+    <category>MCMCProgress.jl</category>
+    <description>&lt;p&gt;Breaking changes MCMCProgress no longer comes with a default display, so omitting backend is now the same as passing backend=(). With that, MCMCProgress.set_backend! has been removed; picking and setting default backends is up to packages…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Breaking changes&lt;/h2&gt;
+&lt;p&gt;MCMCProgress no longer comes with a default display, so omitting &lt;code&gt;backend&lt;/code&gt; is now the same as passing &lt;code&gt;backend=()&lt;/code&gt;.&lt;br&gt;
+With that, &lt;code&gt;MCMCProgress.set_backend!&lt;/code&gt; has been removed; picking and setting default backends is up to packages that use MCMCProgress.&lt;/p&gt;
+&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Set Julia compat in test by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7059273213&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/89&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/89/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/89&quot;&gt;#89&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Drop default backend by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6960976640&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/87&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/87/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/87&quot;&gt;#87&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/compare/v0.2.2...v0.3.0&quot;&gt;&lt;tt&gt;v0.2.2...v0.3.0&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
+  </item>
+  <item>
+    <title>WrenCore v0.3.3</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.3.3</link>
+    <guid isPermaLink="false">github-release:501195777</guid>
+    <pubDate>Mon, 28 Dec 2026 17:06:43 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.3.2 Skip unnecessary copies of submodel arguments under Enzyme. (#471, #472) Merged pull requests: Fix iid flat with reactant (#469) (@penelopeysm) Skip unnecessary Enzyme copies in submodels (#472) (@BJMCox)&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.3.3&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.3.2...WrenCore-v0.3.3&quot;&gt;Diff since WrenCore-v0.3.2&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Skip unnecessary copies of submodel arguments under Enzyme. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7193004996&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/471&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/issues/471/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/issues/471&quot;&gt;#471&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7194815920&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/472&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/472/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/472&quot;&gt;#472&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix iid flat with reactant (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7167280753&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/469&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/469/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/469&quot;&gt;#469&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Skip unnecessary Enzyme copies in submodels (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7194815920&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/472&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/472/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/472&quot;&gt;#472&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/BJMCox/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/BJMCox&quot;&gt;@BJMCox&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>Plaice.jl v0.1.7</title>
     <link>https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.7</link>

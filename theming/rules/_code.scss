@@ -15,12 +15,8 @@ a code {
     display: inline-block;
     width: 1.2rem;
     height: 1.2rem;
-    background-color: var(--bs-secondary-color);
     background-image: none;
-
-    @media (forced-colors: active) {
-      background-color: CanvasText;
-    }
+    @include icon-fill(var(--bs-secondary-color));
   }
 
   &:focus-visible > .bi::before {
@@ -49,7 +45,7 @@ main .code-copy-button:focus-visible {
 main div.cell-output:has(> pre) {
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
-  background-color: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+  background-color: $blue-panel-bg;
   border: none;
   border-radius: 0.5rem;
 

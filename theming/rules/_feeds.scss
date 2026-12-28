@@ -1,8 +1,6 @@
 // The menu looks like the open dropdown of the listing filters. The colours
 // are Sass values, because Quarto marks the navbar as dark in both themes,
 // which changes Bootstrap's colour variables.
-$feed-menu-hover-bg: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
-
 .rss-feed-menu {
   width: max-content;
   min-width: 0;
@@ -13,9 +11,9 @@ $feed-menu-hover-bg: mix($julia-blue, $accent-card-bg, percentage($package-tint-
   --bs-dropdown-border-width: #{$accent-border-width};
   --bs-dropdown-border-color: #{$julia-blue};
   --bs-dropdown-link-color: #{$body-color};
-  --bs-dropdown-link-hover-bg: #{$feed-menu-hover-bg};
+  --bs-dropdown-link-hover-bg: #{$blue-panel-bg};
   --bs-dropdown-link-hover-color: #{$body-color};
-  --bs-dropdown-link-active-bg: #{$feed-menu-hover-bg};
+  --bs-dropdown-link-active-bg: #{$blue-panel-bg};
   --bs-dropdown-link-active-color: #{$body-color};
   // Cosmo disables rounding and shadows, so Bootstrap's variables for them
   // have no effect.
@@ -51,12 +49,8 @@ body.quarto-dark .rss-feed-menu {
     margin-left: 0.15em;
     border: 0;
     vertical-align: -0.1em;
-    background-color: currentColor;
     transition: transform 0.15s ease-in-out;
-
-    @media (forced-colors: active) {
-      background-color: CanvasText;
-    }
+    @include icon-fill;
   }
 
   .navbar .quarto-navbar-tools .rss-feed-toggle[aria-expanded="true"]::after {

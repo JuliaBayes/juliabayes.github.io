@@ -12,9 +12,7 @@
 
 .accent-card {
   padding: 1rem 1.25rem 1.25rem;
-  background-color: $accent-card-bg;
-  border: $accent-border-width solid var(--accent-color);
-  border-radius: $accent-button-border-radius;
+  @include card-surface;
 }
 
 // For a tinted entry inside an accent card. The title's link stretches over

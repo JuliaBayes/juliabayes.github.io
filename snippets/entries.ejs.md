@@ -25,7 +25,7 @@ const tags = [...new Set(items.flatMap((item) => item.categories ?? []))].sort((
     </details>
   </div>
   <% } %>
-  <button type="reset" class="btn">Clear</button>
+  <button type="reset" class="btn accent-button accent-blue">Clear</button>
   <p role="status" aria-live="polite" aria-atomic="true"></p>
 </form>
 

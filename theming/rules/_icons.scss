@@ -2,12 +2,21 @@
 // theming/icons/LICENSE.txt). Like the fonts, they are served from this site,
 // and Quarto copies them next to the compiled stylesheet.
 //
-// The `-bold` files are Phosphor's own. The `-bold-duotone` files put the bold
-// outline on the tint of the duotone style. The tint only fills areas that the
-// outline encloses, so the GitHub logo has it in the head but not in the body,
-// and icons without such an area stay bold.
+// The icons use the duotone style, except for the caret and the tick. Those use
+// the regular style, which has the same line width, because their duotone
+// versions add a closed shape: a triangle and a tinted rectangle.
 @mixin icon-mask($file) {
   mask: url("theming/icons/#{$file}.svg") center / contain no-repeat;
+}
+
+// Colours a masked icon. Forced colours would otherwise paint the mask in the
+// page background.
+@mixin icon-fill($color: currentColor) {
+  background-color: $color;
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
 }
 
 // Phosphor leaves a margin inside the view box that Bootstrap Icons do not
@@ -19,24 +28,19 @@
   width: 1.2em;
   height: 1.2em;
   vertical-align: -0.225em;
-  background-color: currentColor;
   background-image: none;
-
-  // Forced colours would otherwise paint the mask in the page background.
-  @media (forced-colors: active) {
-    background-color: CanvasText;
-  }
+  @include icon-fill;
 }
 
 // Quarto and the pages name their icons by Bootstrap Icons classes.
 $bootstrap-icon-files: (
-  "calendar3": "calendar-dots-bold-duotone",
-  "camera-video": "video-camera-bold-duotone",
-  "clock": "clock-bold-duotone",
-  "file-richtext": "file-text-bold-duotone",
-  "github": "github-logo-bold-duotone",
-  "rss": "rss-bold",
-  "slack": "slack-logo-bold-duotone",
+  "calendar3": "calendar-dots-duotone",
+  "camera-video": "video-camera-duotone",
+  "clock": "clock-duotone",
+  "file-richtext": "file-text-duotone",
+  "github": "github-logo-duotone",
+  "rss": "rss-duotone",
+  "slack": "slack-logo-duotone",
 );
 
 @each $name, $file in $bootstrap-icon-files {

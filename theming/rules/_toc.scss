@@ -1,6 +1,3 @@
-$margin-list-hover-bg: mix($julia-blue, $accent-card-bg, percentage($tint-strength));
-$margin-list-current-bg: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
-
 // The lists in the right margin have no card, so that they stay quieter than
 // the content. Only the current row is tinted.
 @mixin margin-list-heading {
@@ -25,13 +22,13 @@ $margin-list-current-bg: mix($julia-blue, $accent-card-bg, percentage($package-t
 
   &:hover {
     color: var(--bs-body-color) !important;
-    background-color: $margin-list-hover-bg;
+    background-color: $blue-hover-bg;
   }
 
   &#{$current} {
     color: var(--bs-body-color) !important;
     font-weight: 600;
-    background-color: $margin-list-current-bg;
+    background-color: $blue-panel-bg;
   }
 
   &:focus-visible {

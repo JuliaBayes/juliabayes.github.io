@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jessica Cox">
+<meta name="dcterms.date" content="2026-12-20">
+<meta name="description" content="A performance review at the Infernal Health and Safety Executive">
+
+<title>Sufficient Statistics for Fun and Plausible Deniability – JuliaBayes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-08c0b8aadf3288d8d5f37094db5b6368.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-3d8c040eb76d41c31bff6250d1a31d21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-08c0b8aadf3288d8d5f37094db5b6368.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="alternate" type="application/rss+xml" title="JuliaBayes package releases" href="../../../releases.xml">
+<link rel="alternate" type="application/rss+xml" title="JuliaBayes blog and news" href="../../../news/index.xml">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Sufficient Statistics for Fun and Plausible Deniability – JuliaBayes">
+<meta property="og:description" content="A performance review at the Infernal Health and Safety Executive">
+<meta property="og:image" content="https://juliabayes.org/news/posts/2026-12-20-sufficient-statistics-for-fun-and-plausible-deniability/index_files/figure-html/cell-12-output-1.svg">
+<meta property="og:site_name" content="JuliaBayes">
+<meta property="og:image:alt" content="Projected time including data preparation. The loop, IID and Celsius models get more expensive as the number of evaluations grows. The summary model stays close to the cost of preparing the readings over this range.">
+</head>
+
+<body class="nav-fixed news-post quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../favicon.svg" alt="JuliaBayes home" class="navbar-logo light-content">
+    <img src="../../../favicon.svg" alt="JuliaBayes home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">JuliaBayes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about/index.html"> 
+<span class="menu-text">About us</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ecosystem/index.html"> 
+<span class="menu-text">Ecosystem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../news/index.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../snippets/index.html"> 
+<span class="menu-text">Snippets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/JuliaBayes" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="webcal://juliabayes.org/events.ics" title="Community calendar" class="quarto-navigation-tool px-1" aria-label="Community calendar"><i class="bi bi-calendar3"></i></a>
+    <div class="dropdown">
+      <a href="" title="RSS feeds" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="RSS feeds"><i class="bi bi-rss"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../releases.xml">
+            Package releases
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../news/index.xml">
+            Blog and news
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../feeds.opml">
+            All feeds (OPML)
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-usual-sort-of-performance-review" id="toc-the-usual-sort-of-performance-review" class="nav-link active" data-scroll-target="#the-usual-sort-of-performance-review">The usual sort of performance review</a></li>
+  <li><a href="#exhibit-a" id="toc-exhibit-a" class="nav-link" data-scroll-target="#exhibit-a">Exhibit A</a></li>
+  <li><a href="#how-slow-is-it" id="toc-how-slow-is-it" class="nav-link" data-scroll-target="#how-slow-is-it">How slow is it?</a></li>
+  <li><a href="#a-very-long-product" id="toc-a-very-long-product" class="nav-link" data-scroll-target="#a-very-long-product">A very long product</a></li>
+  <li><a href="#a-change-of-scale" id="toc-a-change-of-scale" class="nav-link" data-scroll-target="#a-change-of-scale">A change of scale</a></li>
+  <li><a href="#a-request-from-records" id="toc-a-request-from-records" class="nav-link" data-scroll-target="#a-request-from-records">A request from Records</a></li>
+  <li><a href="#rewriting-the-model" id="toc-rewriting-the-model" class="nav-link" data-scroll-target="#rewriting-the-model">Rewriting the model</a></li>
+  <li><a href="#before-we-tell-anybody" id="toc-before-we-tell-anybody" class="nav-link" data-scroll-target="#before-we-tell-anybody">Before we tell anybody</a></li>
+  <li><a href="#a-small-matter-of-expenses" id="toc-a-small-matter-of-expenses" class="nav-link" data-scroll-target="#a-small-matter-of-expenses">A small matter of expenses</a></li>
+  <li><a href="#sufficient-for-what" id="toc-sufficient-for-what" class="nav-link" data-scroll-target="#sufficient-for-what">Sufficient for what?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<a class="skip-link visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Sufficient Statistics for Fun and Plausible Deniability</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Wren</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A performance review at the Infernal Health and Safety Executive
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jessica Cox </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 20, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>“Why do you record the temperature of Hell in Fahrenheit?”</p>
+<p>“For the benefit of our European guests.”</p>
+<p>Today we’re going to make a <a href="https://juliabayes.org/Wren.jl/">Wren</a> model considerably faster. We’ll need a thermometer, a little bit of statistics and, towards the end, a solicitor.</p>
+<p>If you’d like to have a go yourself, open <strong>Problem and questions</strong> and stop there.</p>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
+<strong>Problem and questions</strong>
+</summary>
+<p><strong>Setup</strong></p>
+<p>A furnace has produced <span class="math inline">\(n=666{,}666{,}666\)</span> readings in Fahrenheit. Convert them to Celsius using <span class="math inline">\(y_i=(f_i-32)\times 5/9\)</span>. Given <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>, model the <span class="math inline">\(y_i\)</span> as independent normal observations with mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span>.</p>
+<p>Give <span class="math inline">\(\mu\)</span> a normal prior with mean 666 and standard deviation 5, and <span class="math inline">\(\sigma\)</span> an independent exponential prior with mean 1.</p>
+<p>The licence permits readings of at most 666°C.</p>
+<p><strong>Questions</strong></p>
+<ol type="1">
+<li>A Wren model converts the entire log to Celsius and loops over the observations. How would you measure the cost of one log density and gradient evaluation?</li>
+<li>Which work can Julia do at compile time? Which work can you do once per data set? Where does <code>@iid</code> help?</li>
+<li>Reduce the data to three numbers. Write the likelihood of the summaries with <code>~</code> statements. Prove that the posterior for both parameters stays the same.</li>
+<li>Should the two models give the same log density? The same gradient? How would you check?</li>
+<li>Include the cost of preparing the data. How does the speedup depend on the number of evaluations?</li>
+<li>From the three numbers alone, can you tell whether the furnace breached its licence? Give a proof or a counterexample.</li>
+</ol>
+</details>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
+<strong>Worked solutions</strong>
+</summary>
+<p><strong>1. Measure the operation</strong></p>
+<p>Load ForwardDiff and run <code>@bmodel model AutoForwardDiff()</code>. Use the <code>lp_and_grad_bench</code> sample for the combined cost. Use the same backend and parameter values throughout.</p>
+<p><strong>2. Remove repeated work</strong></p>
+<p>Julia folds the literal <code>5 / 9</code> into a constant. Convert the fixed input array once before constructing the model. Use <code>@observe @iid y ~ Normal(μ, σ)</code> so Wren can share the normalising term across observations.</p>
+<p><strong>3. Sufficient statistics</strong></p>
+<p>Keep <span class="math inline">\(n\)</span>, the sample mean <span class="math inline">\(m\)</span> and the centred sum of squares <span class="math inline">\(S=\sum_i(y_i-m)^2\)</span>. Since <span class="math inline">\(\sum_i(y_i-m)=0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\sum_i(y_i-\mu)^2\\
+&amp;\quad=S+n(m-\mu)^2.
+\end{aligned}
+\]</span></p>
+<p>The parameter-dependent part of the log likelihood is</p>
+<p><span class="math display">\[
+-n\log\sigma-\frac{S+n(m-\mu)^2}{2\sigma^2}.
+\]</span></p>
+<p>Under the model, <span class="math inline">\(m\)</span> and <span class="math inline">\(S\)</span> are conditionally independent given <span class="math inline">\(\mu,\sigma\)</span>. Their joint likelihood can be written as</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@observe</span> m <span class="op">~</span> <span class="fu">Normal</span>(μ, σ <span class="op">/</span> <span class="fu">sqrt</span>(n))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">@observe</span> S <span class="op">~</span> <span class="fu">Gamma</span>((n <span class="op">-</span> <span class="fl">1</span>) <span class="op">/</span> <span class="fl">2</span>, <span class="fl">2</span>σ<span class="op">^</span><span class="fl">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The normal contributes <span class="math inline">\(-\log\sigma\)</span> and the gamma contributes <span class="math inline">\(-(n-1)\log\sigma\)</span>. Their exponential terms give the quadratic penalty above. The priors are unchanged, so both models yield the same posterior.</p>
+<p><strong>4. Check the target</strong></p>
+<p>The observations differ, so the log densities can differ by a constant independent of the parameters. Compare changes in log density from a common reference point and compare gradients directly. Use the same parameterisation for both models.</p>
+<p><strong>5. Count the work</strong></p>
+<p>Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be the times per evaluation for the loop and the summary model. Let <span class="math inline">\(c\)</span> be the one-off cost of conversion and summarisation. The speedup for <span class="math inline">\(k\)</span> evaluations is <span class="math inline">\(ka/(c+kb)\)</span>. It tends to <span class="math inline">\(a/b\)</span>.</p>
+<p><strong>6. Breaches</strong></p>
+<p>Each triple has mean 665°C and <span class="math inline">\(S=6\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Readings in °C</th>
+<th style="text-align: right;">Breaches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">664, 664, 667</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">663, 666, 666</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Repeat either triple 222,222,222 times. Both logs have the same <span class="math inline">\(n\)</span>, <span class="math inline">\(m\)</span> and <span class="math inline">\(S\)</span>. One records <strong>222,222,222 breaches</strong> and the other records <strong>none</strong>.</p>
+</details>
+<section id="the-usual-sort-of-performance-review" class="level2">
+<h2 class="anchored" data-anchor-id="the-usual-sort-of-performance-review">The usual sort of performance review</h2>
+<p>The Infernal Health and Safety Executive has received a complaint about the temperature of Furnace 6.</p>
+<p>“Who from?”</p>
+<p>“One of the occupants.”</p>
+<p>“Is he still there?”</p>
+<p>Lucifer gives you a moment to think about that one.</p>
+<p>The furnace is licensed to run at up to 666°C. There’s a very good thermometer in it and, as luck would have it, somebody’s kept a log.</p>
+<p>“How many readings have you got?”</p>
+<p>“Six hundred and sixty-six million, six hundred and sixty-six thousand, six hundred and sixty-six.”</p>
+<p>“Could you send me the file?”</p>
+<p>“I have done.”</p>
+<p>“Ah. Is that why Outlook’s stopped working?”</p>
+<p>Lucifer would like estimates of the mean and standard deviation of the temperature. He’s already got somebody to write a model. Unfortunately, at the present rate of progress, a number of people will be eligible for parole before the first chain finishes.</p>
+<p>This is quite an achievement given the terms of their sentences.</p>
+</section>
+<section id="exhibit-a" class="level2">
+<h2 class="anchored" data-anchor-id="exhibit-a">Exhibit A</h2>
+<p>We’ll make our own copy of the log. I’m going to generate the readings in Celsius and convert them to Fahrenheit so that we can convert them back again.</p>
+<p>I have worked on rather more expensive projects which achieved considerably less.</p>
+<p>I’m using Julia 1.13.3 and Wren 0.3.1. There’s a <code>Project.toml</code> and a <code>Manifest.toml</code> alongside this post. Run <code>julia --project=. -e 'using Pkg; Pkg.instantiate()'</code> in that directory.</p>
+<p><strong>A small courtesy to your laptop.</strong> One vector of these readings takes 5.33 GB. We’ll have several of them knocking about at the same time. Feel free to set <code>n = 666_666</code>.</p>
+<div id="2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren</span>, <span class="bu">Wren.Dists</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">ForwardDiff</span>, <span class="bu">InteractiveUtils</span>, <span class="bu">Printf</span>, <span class="bu">Random</span>, <span class="bu">Statistics</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">readings</span>(n)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> <span class="fu">randn</span>(<span class="fu">Xoshiro</span>(<span class="fl">666</span>), n)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    @. f <span class="op">=</span> <span class="fl">32</span> <span class="op">+</span> <span class="fl">1.8</span> <span class="op">*</span> (<span class="fl">665</span> <span class="op">+</span> f)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> f</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">666_666_666</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="fu">readings</span>(n);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Here’s the model I’ve been given.</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">to_celsius</span>(f) <span class="op">=</span> (f <span class="op">-</span> <span class="fl">32</span>) <span class="op">*</span> (<span class="fl">5</span> <span class="op">/</span> <span class="fl">9</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">furnace</span>(f)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    μ <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">666.0</span>, <span class="fl">5.0</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    σ <span class="op">~</span> <span class="fu">Exponential</span>(<span class="fl">1.0</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="fu">to_celsius</span>.(f)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fu">eachindex</span>(y)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="pp">@observe</span> y[i] <span class="op">~</span> <span class="fu">Normal</span>(μ, σ)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We’re treating the readings in Celsius as independent draws from a normal distribution given <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>. If you’ve ever watched a thermostat switch on and off, you may have some reservations about the independence assumption.</p>
+<p>You can raise those with the gentleman who specified the model. He’s in Furnace 6.</p>
+<p>For now I’d like to make this particular model faster.</p>
+</section>
+<section id="how-slow-is-it" class="level2">
+<h2 class="anchored" data-anchor-id="how-slow-is-it">How slow is it?</h2>
+<p>“Well, we started it on the third of June.”</p>
+<p>“Which year?”</p>
+<p>I’d prefer to hear the results of this benchmark in my lifetime. Let’s time something the sampler does an awful lot of.</p>
+<p>For NUTS that’s evaluating the log density and its gradient. One draw can involve quite a few such evaluations.</p>
+<p>Wren has <a href="https://juliabayes.org/Wren.jl/stable/howtos/benchmarking/"><code>@bmodel</code></a> for this. Give it a model and it’ll time the log density. Give it an automatic differentiation backend as well and it’ll also time the two together.</p>
+<p>We’ve got two scalar parameters. I’ll use <code>AutoForwardDiff()</code> throughout.</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">measure</span>(model)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="pp">@bmodel</span> model <span class="fu">AutoForwardDiff</span>()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    sample <span class="op">=</span> result.lp_and_grad_bench</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@printf</span>(<span class="st">"Log density              %10.4g s</span><span class="sc">\n</span><span class="st">"</span>, result.lp_bench.time)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@printf</span>(<span class="st">"Log density and gradient %10.4g s</span><span class="sc">\n</span><span class="st">"</span>, sample.time)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@printf</span>(<span class="st">"Bytes allocated          %10.0f</span><span class="sc">\n</span><span class="st">"</span>, sample.bytes)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sample.time</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>t_loop <span class="op">=</span> <span class="fu">measure</span>(<span class="fu">furnace</span>(f));</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Log density                   2.348 s
+Log density and gradient      2.914 s
+Bytes allocated          5333336480</code></pre>
+</div>
+</div>
+<p>I’ve pulled three numbers out of the result so we can compare them as we go. The last line is the number of bytes allocated <strong>per evaluation of the log density and gradient</strong>.</p>
+<p>Wren warms the code up first and reports the fastest sample. All four models have the same priors and use <code>@bmodel</code>’s default seed, so we’re timing them at the same parameter values. These are timings on my M4 Pro. If you’d like to see the whole report, just run <code>@bmodel furnace(f) AutoForwardDiff()</code>.</p>
+<p>“Have we got a faster computer?”</p>
+<p>Yes. I’d like to know what we’re doing with this one first.</p>
+</section>
+<section id="a-very-long-product" class="level2">
+<h2 class="anchored" data-anchor-id="a-very-long-product">A very long product</h2>
+<p>Every time round that loop we have a normal distribution with exactly the same mean and standard deviation.</p>
+<p>For instance, the contribution of the normalising constant to the log likelihood is</p>
+<p><span class="math display">\[
+\sum_{i=1}^n -\log(\sigma\sqrt{2\pi}).
+\]</span></p>
+<p>How many times would you like to work out that logarithm?</p>
+<p>“Once.”</p>
+<p>Good. How would you like to tell Wren that all the observations have the same distribution?</p>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">batched_furnace</span>(f)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    μ <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">666.0</span>, <span class="fl">5.0</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    σ <span class="op">~</span> <span class="fu">Exponential</span>(<span class="fl">1.0</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="fu">to_celsius</span>.(f)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@observe</span> <span class="pp">@iid</span> y <span class="op">~</span> <span class="fu">Normal</span>(μ, σ)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>t_iid <span class="op">=</span> <span class="fu">measure</span>(<span class="fu">batched_furnace</span>(f));</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Log density                  0.4341 s
+Log density and gradient     0.5716 s
+Bytes allocated          5333336240</code></pre>
+</div>
+</div>
+<p>That’s all <code>@iid</code> means here. The readings are independent and identically distributed given the parameters. <code>@observe</code> tells Wren we’ve got the values of <code>y</code>.</p>
+<p>Wren has a specialised implementation for an array of independent normal observations. It can calculate the log normalising constant once, multiply it by <code>length(y)</code> and sum the squared standardised residuals.</p>
+<p>It’s still got to visit every reading.</p>
+<p>And have a look at the allocation figure.</p>
+<p>“Isn’t that about the size of the attachment I sent you?”</p>
+<p>It is.</p>
+</section>
+<section id="a-change-of-scale" class="level2">
+<h2 class="anchored" data-anchor-id="a-change-of-scale">A change of scale</h2>
+<p>A helpful chap from IT suggests replacing <code>5 / 9</code> with <code>0.5555555555555556</code>.</p>
+<p>Before we do that, let’s have a look at what Julia’s made of our conversion function.</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@code_typed</span> <span class="fu">to_celsius</span>(<span class="fl">1230.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div class="ansi-escaped-output">
+<pre>CodeInfo(
+<span class="ansi-bright-black-fg">1 ─</span> %1 = <span class="ansi-bright-black-fg">intrinsic </span>Base.sub_float(f, 32.0)<span class="ansi-cyan-fg">::Float64</span>
+<span class="ansi-bright-black-fg">│  </span> %2 = <span class="ansi-bright-black-fg">intrinsic </span>Base.mul_float(%1, 0.5555555555555556)<span class="ansi-cyan-fg">::Float64</span>
+<span class="ansi-bright-black-fg">└──</span>      return %2
+) =&gt; Float64</pre>
+</div>
+</div>
+</div>
+<p>There’s a subtraction and a multiplication. Where’s the division?</p>
+<p>Julia’s already done it. Both operands are known at compile time. This is <strong>constant folding</strong>.</p>
+<p>“Well, the temperatures are constants too. We sent you the file on Tuesday.”</p>
+<p>There’s a small but rather important distinction here. You and I know that nobody’s going to change the contents of that array between evaluations.</p>
+<p>Julia knows it’s a <code>Vector{Float64}</code>.</p>
+<p>The expression <code>to_celsius.(f)</code> is inside the model. Each evaluation reads all 666,666,666 numbers, converts them and writes another 5.33 GB of perfectly good Celsius.</p>
+<p>Let’s do that once. We’ll keep the time it took for later.</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">furnace_celsius</span>(y)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    μ <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">666.0</span>, <span class="fl">5.0</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    σ <span class="op">~</span> <span class="fu">Exponential</span>(<span class="fl">1.0</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@observe</span> <span class="pp">@iid</span> y <span class="op">~</span> <span class="fu">Normal</span>(μ, σ)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">convert_log</span>(f) <span class="op">=</span> <span class="fu">to_celsius</span>.(f)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">convert_log</span>(f[<span class="fl">1</span><span class="op">:</span><span class="fl">10</span>])</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>conversion <span class="op">=</span> <span class="pp">@timed</span> <span class="fu">convert_log</span>(f);</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> conversion.value;</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Conversion, once         %10.4g s</span><span class="sc">\n</span><span class="st">"</span>, conversion.time)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>t_celsius <span class="op">=</span> <span class="fu">measure</span>(<span class="fu">furnace_celsius</span>(y));</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Conversion, once             0.2925 s
+Log density                 0.07612 s
+Log density and gradient     0.2121 s
+Bytes allocated                 112</code></pre>
+</div>
+</div>
+<p>The large allocation has gone. We’re down from over five billion bytes to 112. We’ve also saved ourselves a trip through the entire file on every evaluation.</p>
+<p>I warmed the conversion function up on ten readings before timing it. The conversion itself uses all of them.</p>
+<p>There’s a useful test for whether you can move a calculation out of a model.</p>
+<p><strong>If I change the parameters, does the answer change?</strong></p>
+<p>Converting Fahrenheit to Celsius is fine. Correcting for an <em>unknown</em> calibration error that we’re trying to infer would be a rather different matter.</p>
+<p>“Could we move the log normalising constant out as well?”</p>
+<p>It’s constant across the readings. It changes every time we change <span class="math inline">\(\sigma\)</span>.</p>
+<p>Somebody’s going to have to be a bit more specific about what they mean by <em>constant</em>.</p>
+</section>
+<section id="a-request-from-records" class="level2">
+<h2 class="anchored" data-anchor-id="a-request-from-records">A request from Records</h2>
+<p>“Do you actually need to read them all?”</p>
+<p>That is a very good question to ask <em>after</em> you’ve sent me the file.</p>
+<p>Let’s write down the log likelihood, leaving out the bits that depend on neither <span class="math inline">\(\mu\)</span> nor <span class="math inline">\(\sigma\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\ell(\mu,\sigma)
+&amp;=-n\log\sigma\\
+&amp;\quad-\frac{1}{2\sigma^2}\sum_i(y_i-\mu)^2.
+\end{aligned}
+\]</span></p>
+<p>The only thing sending us back to the file is that sum. We can’t work it out in advance because we don’t know <span class="math inline">\(\mu\)</span>.</p>
+<p>We do, however, know the sample mean. Call it <span class="math inline">\(m\)</span>.</p>
+<p>What happens if we go via <span class="math inline">\(m\)</span> on the way from <span class="math inline">\(y_i\)</span> to <span class="math inline">\(\mu\)</span>?</p>
+<p><span class="math display">\[
+y_i-\mu=(y_i-m)+(m-\mu).
+\]</span></p>
+<p>Square that and sum over all the readings. The cross term vanishes because <span class="math inline">\(\sum_i(y_i-m)=0\)</span>.</p>
+<p><span class="math display">\[
+\sum_i(y_i-\mu)^2=S+n(m-\mu)^2,
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+S=\sum_i(y_i-m)^2.
+\]</span></p>
+<p>And there’s our answer. We need the number of readings, their mean and the sum of squared deviations from that mean.</p>
+<div id="14" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">summarise</span>(y)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> <span class="fu">mean</span>(y)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> <span class="fu">sum</span>(x <span class="op">-&gt;</span> <span class="fu">abs2</span>(x <span class="op">-</span> m), y)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="fu">length</span>(y), m, S)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summarise</span>(y[<span class="fl">1</span><span class="op">:</span><span class="fl">10</span>])</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>summary_run <span class="op">=</span> <span class="pp">@timed</span> <span class="fu">summarise</span>(y);</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>stats <span class="op">=</span> summary_run.value</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Summary, once            %10.4g s</span><span class="sc">\n</span><span class="st">"</span>, summary_run.time)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(stats)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Summary, once                0.1683 s
+(666666666, 665.0000591229734, 6.666823307218709e8)</code></pre>
+</div>
+</div>
+<p>We read the file twice to do that. Once to find the mean and once to calculate <code>S</code>.</p>
+<p>I know there’s a formula involving the sum of the squares and the square of the sum. I’d quite like to keep the significant figures I’ve paid for.</p>
+<p>“How much space do the three numbers take?”</p>
+<p>On this machine, 24 bytes.</p>
+<p>“Would you mind sending those to me by email?”</p>
+<p>I would, actually. Outlook’s still trying to open the first one.</p>
+</section>
+<section id="rewriting-the-model" class="level2">
+<h2 class="anchored" data-anchor-id="rewriting-the-model">Rewriting the model</h2>
+<p>It’s tempting to write down the log likelihood we’ve just derived and stick it straight into the model.</p>
+<p>We can do this with two ordinary <code>~</code> statements, though. We know the sampling distributions of both statistics.</p>
+<p>The sample mean has distribution</p>
+<p><span class="math display">\[
+m\sim\mathcal N\left(\mu,\frac{\sigma^2}n\right),
+\]</span></p>
+<p>where the second argument here is the <strong>variance</strong>. Wren’s <code>Normal</code> takes the <strong>standard deviation</strong>.</p>
+<p>The other one you may remember from a statistics course.</p>
+<p><span class="math display">\[
+\frac{S}{\sigma^2}\sim\chi^2_{n-1}.
+\]</span></p>
+<p>“Why have we lost a degree of freedom?”</p>
+<p>We’re in Hell. You’ve done quite well to hang on to the other 666,666,665.</p>
+<details>
+<summary class="text-body mb-2">
+<strong>Where did it go? And why can we multiply the two densities?</strong>
+</summary>
+<p>Take the vector of readings and subtract <span class="math inline">\(\mu\)</span> from each entry, then divide by <span class="math inline">\(\sigma\)</span>. We’ve got <span class="math inline">\(n\)</span> independent standard normal variables.</p>
+<p>Rotate the axes so the first one points along the vector of ones. The new coordinates are still independent standard normals, since the joint density depends only on squared distance from the origin.</p>
+<p>The first coordinate is the projection onto that unit vector,</p>
+<p><span class="math display">\[
+\frac{\sqrt n(m-\mu)}\sigma.
+\]</span></p>
+<p>That gives us the distribution of the mean.</p>
+<p>Subtracting off that projection leaves the vector with entries <span class="math inline">\((y_i-m)/\sigma\)</span>. Its squared length is <span class="math inline">\(S/\sigma^2\)</span>. In our rotated coordinates that’s the sum of the squares of the other <span class="math inline">\(n-1\)</span> standard normals.</p>
+<p>There’s your chi-squared distribution. And the first coordinate has absolutely nothing to do with the remaining ones, given the parameters.</p>
+</details>
+<p>Now, be a little careful here. We’ve observed <code>S</code>. We haven’t observed <code>S / σ^2</code>, what with us trying to find out what <code>σ</code> is.</p>
+<p>If you simply evaluate the chi-squared density at <code>S / σ^2</code> you’ll miss a factor of <span class="math inline">\(1/\sigma^2\)</span> in the density of <code>S</code>. That would be a particularly unfortunate thing to mistake for a constant.</p>
+<p>A chi-squared variable with <span class="math inline">\(\nu\)</span> degrees of freedom is a gamma variable with shape <span class="math inline">\(\nu/2\)</span> and scale 2. Multiplying it by <span class="math inline">\(\sigma^2\)</span> multiplies the scale by <span class="math inline">\(\sigma^2\)</span>.</p>
+<div id="16" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">ledger</span>(n, m, S)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    μ <span class="op">~</span> <span class="fu">Normal</span>(<span class="fl">666.0</span>, <span class="fl">5.0</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    σ <span class="op">~</span> <span class="fu">Exponential</span>(<span class="fl">1.0</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@observe</span> m <span class="op">~</span> <span class="fu">Normal</span>(μ, σ <span class="op">/</span> <span class="fu">sqrt</span>(n))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@observe</span> S <span class="op">~</span> <span class="fu">Gamma</span>((n <span class="op">-</span> <span class="fl">1</span>) <span class="op">/</span> <span class="fl">2</span>, <span class="fl">2</span>σ<span class="op">^</span><span class="fl">2</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>t_ledger <span class="op">=</span> <span class="fu">measure</span>(<span class="fu">ledger</span>(stats<span class="op">...</span>));</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Log density               2.471e-08 s
+Log density and gradient   6.25e-08 s
+Bytes allocated                 112</code></pre>
+</div>
+</div>
+<p>Have another look at that timing. The first model took seconds to evaluate the log density and its gradient. We’re now counting nanoseconds.</p>
+<p>“Is that in seconds?”</p>
+<p>Yes.</p>
+<p>“Can I have it in something a bit more flattering?”</p>
+</section>
+<section id="before-we-tell-anybody" class="level2">
+<h2 class="anchored" data-anchor-id="before-we-tell-anybody">Before we tell anybody</h2>
+<p>I can give you a much faster version of that model if you’re prepared to be fairly relaxed about which posterior you get.</p>
+<p>I’d like to check ours.</p>
+<p>Let’s take the four models and try the same three points in each. <code>VecModel</code> gives us the vector interface Wren uses for inference. The coordinates in this example are <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\log\sigma\)</span>.</p>
+<p><code>lp_and_grad</code> returns the log density in those coordinates, including the Jacobian of the transformation, and its gradient.</p>
+<p>Should all four log densities agree?</p>
+<details>
+<summary class="text-body mb-2">
+<strong>Compare the two likelihoods</strong>
+</summary>
+<p>The first three models give the density of the whole log. The fourth gives the joint density of two summaries. They’re densities on different spaces.</p>
+<p>What matters for our posterior is how the likelihood changes as we move from one parameter value to another.</p>
+<p>In the density of the mean, the bits involving the parameters are</p>
+<p><span class="math display">\[
+\frac1\sigma
+\exp\left(-\frac{n(m-\mu)^2}{2\sigma^2}\right).
+\]</span></p>
+<p>In the gamma density they’re</p>
+<p><span class="math display">\[
+\frac1{\sigma^{n-1}}
+\exp\left(-\frac S{2\sigma^2}\right).
+\]</span></p>
+<p>Multiply them together and we’ve recovered every term involving <span class="math inline">\(\mu\)</span> or <span class="math inline">\(\sigma\)</span> in the original likelihood.</p>
+<p>There’s a factor left over that depends only on the data. It cancels when we normalise the posterior. It would be a mistake to compare the raw log densities as a measure of which model fits better.</p>
+</details>
+<p>So we expect a <strong>constant difference</strong> in log density and the <strong>same gradient</strong>.</p>
+<p>At each point we’ll subtract <code>ledger</code>’s log density from each of the other three. How far does that difference drift from its value at the first point? And what’s the largest absolute difference in any component of the gradient?</p>
+<div id="18" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">probe</span>(model)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    vm <span class="op">=</span> <span class="fu">VecModel</span>(model, <span class="fu">AutoForwardDiff</span>())</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    points <span class="op">=</span> ([<span class="fl">665.0</span>, <span class="fl">0.0</span>], [<span class="fl">664.9</span>, <span class="fu">log</span>(<span class="fl">1.3</span>)], [<span class="fl">665.3</span>, <span class="fu">log</span>(<span class="fl">0.7</span>)])</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> <span class="fu">map</span>(x <span class="op">-&gt;</span> <span class="fu">lp_and_grad</span>(vm, x), points)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">first</span>.(results), <span class="fu">hcat</span>(<span class="fu">last</span>.(results)<span class="op">...</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">check</span>(models, reference)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    ref, grad <span class="op">=</span> <span class="fu">probe</span>(reference)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (name, model) <span class="kw">in</span> <span class="fu">pairs</span>(models)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>        lp, g <span class="op">=</span> <span class="fu">probe</span>(model)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>        gap <span class="op">=</span> lp <span class="op">.-</span> ref</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>        drift <span class="op">=</span> <span class="fu">maximum</span>(abs, gap <span class="op">.-</span> <span class="fu">first</span>(gap))</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>        error <span class="op">=</span> <span class="fu">maximum</span>(abs, g <span class="op">.-</span> grad)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>        <span class="pp">@printf</span>(<span class="st">"%-10s %13.6g %10.3g %10.3g</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>                name, gap[<span class="fl">1</span>], drift, error)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> (loop<span class="op">=</span><span class="fu">furnace</span>(f), iid<span class="op">=</span><span class="fu">batched_furnace</span>(f),</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>          once<span class="op">=</span><span class="fu">furnace_celsius</span>(y));</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"                 Offset      Drift   Gradient"</span>)</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="fu">check</span>(models, <span class="fu">ledger</span>(stats<span class="op">...</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 Offset      Drift   Gradient
+loop        -9.45967e+08   0.000907   0.000273
+iid         -9.45967e+08   7.99e-06   2.59e-05
+once        -9.45967e+08   7.99e-06   2.59e-05</code></pre>
+</div>
+</div>
+<p>That’s quite an offset.</p>
+<p>We’ve added up hundreds of millions of floating-point numbers in different orders, so a little numerical disagreement is to be expected. The algebra tells us why the posteriors agree. The numerical check is there in case I’ve written down some other model entirely.</p>
+<p>“I’ve put in the report that we’ve improved the log density by nearly a billion.”</p>
+<p>Could you take that out, please?</p>
+</section>
+<section id="a-small-matter-of-expenses" class="level2">
+<h2 class="anchored" data-anchor-id="a-small-matter-of-expenses">A small matter of expenses</h2>
+<p>You can get a quite spectacular figure for the speedup by dividing the first timing by the last one.</p>
+<p>I’ve been asked to do precisely that for the executive summary.</p>
+<p>Before we do, let’s put the conversion and the two passes through the data back on the bill.</p>
+<p>Suppose we want <span class="math inline">\(k\)</span> evaluations of the log density and gradient. For the original loop the cost is <span class="math inline">\(k\)</span> lots of the first timing. For <code>ledger</code> it’s</p>
+<p><span class="math display">\[
+t_\text{convert}+t_\text{summarise}+k\,t_\text{ledger}.
+\]</span></p>
+<div id="20" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">costs</span>(k)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    c, s <span class="op">=</span> conversion.time, summary_run.time</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (k <span class="op">*</span> t_loop, k <span class="op">*</span> t_iid,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>            c <span class="op">+</span> k <span class="op">*</span> t_celsius, c <span class="op">+</span> s <span class="op">+</span> k <span class="op">*</span> t_ledger)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Excluding preparation   %10.0f×</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>        t_loop <span class="op">/</span> t_ledger)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Including preparation"</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> (<span class="fl">1</span>, <span class="fl">10</span>, <span class="fl">100</span>, <span class="fl">1_000</span>, <span class="fl">10_000</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    loop, _, _, short <span class="op">=</span> <span class="fu">costs</span>(k)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@printf</span>(<span class="st">"    k = %6d            %10.1f×</span><span class="sc">\n</span><span class="st">"</span>, k, loop <span class="op">/</span> short)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Excluding preparation     46630753×
+Including preparation
+    k =      1                   6.3×
+    k =     10                  63.2×
+    k =    100                 632.5×
+    k =   1000                6323.9×
+    k =  10000               63161.6×</code></pre>
+</div>
+</div>
+<div id="22" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-12-output-1.svg" class="img-fluid figure-img" alt="Projected time including data preparation. The loop, IID and Celsius models get more expensive as the number of evaluations grows. The summary model stays close to the cost of preparing the readings over this range."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Here I’ve used the measured times to <strong>estimate</strong> the total cost. I haven’t sat here and run the original loop ten thousand times.</p>
+<p>The first two models do the conversion on every evaluation. The third does it once. The fourth does it once, calculates the summaries and is then remarkably difficult to distinguish from a horizontal line.</p>
+<p>None of these figures includes generating the data, compiling the models or running a sampler. They won’t tell you how many evaluations NUTS will need to give you a decent estimate of anything.</p>
+<p>They will tell you why I’d quite like to be using the fourth model when it does.</p>
+<p>“Which figure do you want for the executive summary?”</p>
+<p>“Whichever one needs the most commas.”</p>
+</section>
+<section id="sufficient-for-what" class="level2">
+<h2 class="anchored" data-anchor-id="sufficient-for-what">Sufficient for what?</h2>
+<p>The inspector has arrived.</p>
+<p>“Did the temperature ever exceed 666°C?”</p>
+<p>“We can give you a very good estimate of the mean.”</p>
+<p>“How lovely. Did the temperature ever exceed 666°C?”</p>
+<p>Lucifer slides a small piece of paper across the table.</p>
+<p>“What’s this?”</p>
+<p>“The sufficient statistics.”</p>
+<p>Suppose the first three readings in the log were 664, 664 and 667°C. Or perhaps they were 663, 666 and 666°C.</p>
+<p>Both triples have mean 665°C. Both have a sum of squared deviations of 6.</p>
+<p>As luck would have it, 666,666,666 is divisible by three.</p>
+<div id="24" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>copies <span class="op">=</span> <span class="fl">666_666_666</span> <span class="op">÷</span> <span class="fl">3</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> logbook <span class="kw">in</span> ([<span class="fl">664</span>, <span class="fl">664</span>, <span class="fl">667</span>], [<span class="fl">663</span>, <span class="fl">666</span>, <span class="fl">666</span>])</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    n₀, m, S <span class="op">=</span> <span class="fu">summarise</span>(logbook)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    breaches <span class="op">=</span> copies <span class="op">*</span> <span class="fu">count</span>(<span class="fu">&gt;</span>(<span class="fl">666</span>), logbook)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">println</span>((n<span class="op">=</span>copies<span class="op">*</span>n₀, mean<span class="op">=</span>m, S<span class="op">=</span>copies<span class="op">*</span>S, breaches))</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(n = 666666666, mean = 665.0, S = 1.333333332e9, breaches = 222222222)
+(n = 666666666, mean = 665.0, S = 1.333333332e9, breaches = 0)</code></pre>
+</div>
+</div>
+<p>The two possible logs give us <strong>exactly the same posterior</strong> for <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>. One records 222,222,222 breaches of the licence. The other records none.</p>
+<p>We can even give the inspector the same posterior predictive probability that the <em>next</em> reading exceeds 666°C in both cases. She’s got a perfectly good reason for wanting to know about the previous ones.</p>
+<p>If that’s a question you’re going to be asked, keep the maximum as well. If she wants the dates, for God’s sake keep the file.</p>
+<p>“Where are the original readings?”</p>
+<p>“We were advised we could dispose of them.”</p>
+<p>“By your statistician?”</p>
+<p>“Certainly not. She was quite emphatic on that point.”</p>
+<p>“Who advised you, then?”</p>
+<p>For the first time this morning the solicitor looks up from his notes.</p>
+<p>“I think that’s sufficient.”</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  (() => {
+    // Quarto puts the before-body include after the header.
+    const skip = document.querySelector(".skip-link");
+    const main = document.getElementById("quarto-document-content");
+    if (skip && main) {
+      document.body.prepend(skip);
+      main.tabIndex = -1;
+    }
+
+    const header = document.getElementById("quarto-header");
+    const menu = header?.querySelector(".navbar-toggler");
+    if (menu) {
+      menu.removeAttribute("role");
+      const menuOpen = () => menu.getClientRects().length && menu.getAttribute("aria-expanded") === "true";
+      header.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !menuOpen()) return;
+        // Bootstrap also prevents Escape on a closed dropdown toggle.
+        if (event.defaultPrevented && !event.target.closest('.rss-feed-toggle[aria-expanded="false"]')) return;
+        event.preventDefault();
+        menu.click();
+        menu.focus();
+      });
+      header.addEventListener("focusout", (event) => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget) && menuOpen()) menu.click();
+      });
+    }
+
+    for (const toggle of document.querySelectorAll("a.quarto-color-scheme-toggle")) {
+      toggle.setAttribute("role", "button");
+      toggle.addEventListener("keydown", (event) => {
+        if (event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) toggle.click();
+      });
+    }
+
+    // The desktop loupe is decoration over the input. Enter in the input
+    // activates the selected result, so the loupe needs no separate Tab stop.
+    const search = document.getElementById("quarto-search");
+    if (search) {
+      const skipLoupe = () => {
+        const loupe = search.querySelector(".aa-SubmitButton");
+        if (loupe) loupe.tabIndex = -1;
+      };
+      new MutationObserver(skipLoupe).observe(search, { childList: true, subtree: true });
+      skipLoupe();
+    }
+
+    // Quarto's detached search is full-screen. Keep Tab in the search until
+    // it closes, then return focus to the search button or shortcut origin.
+    let overlay;
+    let opener = document.activeElement;
+    document.addEventListener("focusin", (event) => {
+      if (!event.target.closest(".aa-DetachedOverlay")) opener = event.target;
+    });
+    new MutationObserver(() => {
+      const next = document.querySelector(".aa-DetachedOverlay");
+      if (next === overlay) return;
+      if (next) {
+        next.setAttribute("role", "dialog");
+        next.setAttribute("aria-modal", "true");
+        next.setAttribute("aria-label", "Search");
+      } else if (overlay && document.activeElement === document.body) {
+        opener?.focus();
+      }
+      overlay = next;
+    }).observe(document.body, { childList: true });
+
+    document.addEventListener("keydown", (event) => {
+      if (!overlay?.isConnected || event.defaultPrevented) return;
+      if (event.key === "Escape") {
+        overlay.querySelector(".aa-DetachedCancelButton")?.click();
+        event.preventDefault();
+      } else if (event.key === "Tab") {
+        const controls = [...overlay.querySelectorAll("a[href], button, input, [tabindex]")]
+          .filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") &&
+            element.getClientRects().length && getComputedStyle(element).visibility === "visible");
+        const first = controls[0];
+        const last = controls.at(-1);
+        const active = document.activeElement;
+        if (!overlay.contains(active) || active === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
+      }
+    });
+  })();
+</script>
+<!-- Quarto swaps the theme stylesheets at once, but elements with a CSS
+     transition, such as the buttons, then fade to the new colours and lag
+     behind the page. Transitions stay off until the new stylesheet applies,
+     which can take a frame or more, so the script waits for the page
+     background to change. The frame limit ends the wait if it never does. -->
+<style>
+  .theme-switching * {
+    transition: none !important;
+  }
+</style>
+<script>
+  (() => {
+    const toggle = window.quartoToggleColorScheme;
+    const maxFrames = 30;
+    window.quartoToggleColorScheme = () => {
+      const root = document.documentElement;
+      const background = () => getComputedStyle(document.body).backgroundColor;
+      const before = background();
+      root.classList.add("theme-switching");
+      toggle();
+      let frames = 0;
+      const settle = () => {
+        if (background() === before && ++frames < maxFrames) {
+          requestAnimationFrame(settle);
+        } else {
+          requestAnimationFrame(() => root.classList.remove("theme-switching"));
+        }
+      };
+      requestAnimationFrame(settle);
+    };
+  })();
+</script>
+<!-- Quarto opens the search on the keyup of "/". Firefox opens its Quick Find
+     bar on the keydown, and the find bar then keeps the key. The page takes the
+     keydown first, so "/" opens the search box and no "/" lands in it. -->
+<script>
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target;
+    if (target.isContentEditable || target.closest("input, select, textarea")) {
+      return;
+    }
+    event.preventDefault();
+    window.quartoOpenSearch?.();
+  });
+</script>
+<!-- Quarto links the categories under a post title to the listing nearest the
+     post. Its search compares paths with and without a leading slash, so it
+     never matches, and the links fall back to the first listing: the home page,
+     which has no category filter. Send links to the right section instead. -->
+<script>
+  (() => {
+    const categories = document.querySelectorAll(
+      "header.quarto-title-block .quarto-categories",
+    );
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content;
+    if (categories.length === 0 || offset === undefined) {
+      return;
+    }
+    const section = document.body.classList.contains("snippet-page") ? "snippets" : "news";
+    const listing = new URL(`${offset}${section}/`, window.location).pathname;
+    // Quarto adds the links after it fetches listings.json.
+    const retarget = () => {
+      for (const link of document.querySelectorAll(
+        "header.quarto-title-block .quarto-category a",
+      )) {
+        link.setAttribute("href", listing + new URL(link.href).hash);
+      }
+    };
+    const observer = new MutationObserver(retarget);
+    for (const element of categories) {
+      observer.observe(element, { childList: true, subtree: true });
+    }
+  })();
+</script>
+<script>
+(() => {
+  const selector = ".accent-card, body.news-post #title-block-header";
+  const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+  if (!CSS.supports("color", "color-mix(in srgb, red, blue)") || !document.querySelector(selector)) return;
+  let card, frame = 0, point;
+  const clear = () => {
+    card?.removeAttribute("data-card-pointer");
+    card = null;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+  document.addEventListener("pointermove", (event) => {
+    if (!enabled.matches || event.pointerType === "touch") return;
+    const next = event.target.closest(selector);
+    if (next !== card) {
+      clear();
+      card = next;
+    }
+    if (!card) return;
+    point = event;
+    frame ||= requestAnimationFrame(() => {
+      frame = 0;
+      const { left, top } = card.getBoundingClientRect();
+      card.style.setProperty("--card-point", `${point.clientX - left}px ${point.clientY - top}px`);
+      card.toggleAttribute("data-card-pointer", true);
+    });
+  }, { passive: true });
+  document.addEventListener("pointerleave", clear);
+  document.addEventListener("scroll", clear, { capture: true, passive: true });
+  window.addEventListener("blur", clear);
+  enabled.addEventListener("change", clear);
+})();
+</script>
+<script>
+  (() => {
+    const root = document.querySelector(".quarto-navbar-tools .bi-rss")?.closest(".dropdown");
+    if (!root) return;
+    const toggle = root.querySelector(".dropdown-toggle");
+    const menu = root.querySelector(".dropdown-menu");
+    menu.id = "rss-feed-menu";
+    menu.classList.add("rss-feed-menu", "dropdown-menu-end");
+    toggle.classList.add("rss-feed-toggle");
+    // Without a download name, the browser shows the OPML file as text.
+    menu.querySelector('a[href$=".opml"]')?.setAttribute("download", "juliabayes-feeds.opml");
+    toggle.setAttribute("role", "button");
+    toggle.setAttribute("aria-controls", menu.id);
+    toggle.addEventListener("keydown", (event) => {
+      if (event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) toggle.click();
+    });
+  })();
+</script>
+<script>
+  (() => {
+    const changes = document.querySelectorAll("main pre.sourceCode.diff > code > span > :is(.st, .va)");
+    for (const change of changes) {
+      const prefix = change.firstChild;
+      const sign = change.classList.contains("va") ? "+" : "-";
+      if (prefix?.nodeType !== Node.TEXT_NODE || !prefix.data.startsWith(sign)) continue;
+
+      // Wrap the source character so copying still yields the original diff.
+      prefix.splitText(1);
+      const marker = document.createElement("span");
+      marker.className = "diff-marker";
+      prefix.before(marker);
+      marker.append(prefix);
+    }
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/juliabayes\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="../../../contact.html">Contact us</a> · © JuliaBayes contributors. Text and images: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/JuliaBayes/juliabayes.github.io/blob/main/LICENSE">MIT</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

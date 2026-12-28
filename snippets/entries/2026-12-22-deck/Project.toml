@@ -1,0 +1,11 @@
+[deps]
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
+
+[compat]
+CairoMakie = "0.15"
+Distributions = "0.25"
+Wren = "0.2"
+julia = "1.13"

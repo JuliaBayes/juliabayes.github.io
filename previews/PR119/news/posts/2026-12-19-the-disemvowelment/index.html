@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jessica Cox">
+<meta name="dcterms.date" content="2026-12-19">
+<meta name="description" content="A final-round interview at abddn">
+
+<title>The Disemvowelment – JuliaBayes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-08c0b8aadf3288d8d5f37094db5b6368.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-3d8c040eb76d41c31bff6250d1a31d21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-08c0b8aadf3288d8d5f37094db5b6368.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="alternate" type="application/rss+xml" title="JuliaBayes package releases" href="../../../releases.xml">
+<link rel="alternate" type="application/rss+xml" title="JuliaBayes blog and news" href="../../../news/index.xml">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="The Disemvowelment – JuliaBayes">
+<meta property="og:description" content="A final-round interview at abddn">
+<meta property="og:image" content="https://juliabayes.org/news/posts/2026-12-19-the-disemvowelment/index_files/figure-html/cell-5-output-1.svg">
+<meta property="og:site_name" content="JuliaBayes">
+<meta property="og:image:alt" content="The six orderings give the same distribution for the year of default. The first downgrade has three possible distributions, with first year probabilities of a sixth, a third and a half.">
+</head>
+
+<body class="nav-fixed news-post quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../favicon.svg" alt="JuliaBayes home" class="navbar-logo light-content">
+    <img src="../../../favicon.svg" alt="JuliaBayes home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">JuliaBayes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about/index.html"> 
+<span class="menu-text">About us</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../ecosystem/index.html"> 
+<span class="menu-text">Ecosystem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../news/index.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../snippets/index.html"> 
+<span class="menu-text">Snippets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/JuliaBayes" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="webcal://juliabayes.org/events.ics" title="Community calendar" class="quarto-navigation-tool px-1" aria-label="Community calendar"><i class="bi bi-calendar3"></i></a>
+    <div class="dropdown">
+      <a href="" title="RSS feeds" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="RSS feeds"><i class="bi bi-rss"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../releases.xml">
+            Package releases
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../news/index.xml">
+            Blog and news
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../../../feeds.opml">
+            All feeds (OPML)
+            </a>
+          </li>
+      </ul>
+    </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#a-brief-history-of-abddn" id="toc-a-brief-history-of-abddn" class="nav-link active" data-scroll-target="#a-brief-history-of-abddn">A brief history of abddn</a></li>
+  <li><a href="#fixed-income" id="toc-fixed-income" class="nav-link" data-scroll-target="#fixed-income">Fixed income</a></li>
+  <li><a href="#the-long-end" id="toc-the-long-end" class="nav-link" data-scroll-target="#the-long-end">The long end</a></li>
+  <li><a href="#a-difference-of-one-letter" id="toc-a-difference-of-one-letter" class="nav-link" data-scroll-target="#a-difference-of-one-letter">A difference of one letter</a></li>
+  <li><a href="#the-third-box" id="toc-the-third-box" class="nav-link" data-scroll-target="#the-third-box">The third box</a></li>
+  <li><a href="#a-small-consultancy-fee" id="toc-a-small-consultancy-fee" class="nav-link" data-scroll-target="#a-small-consultancy-fee">A small consultancy fee</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<a class="skip-link visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Disemvowelment</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Wren</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A final-round interview at abddn
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jessica Cox </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 19, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>“You’ve redacted the entire credit history.”</p>
+<p>“No, that’s the house style.”</p>
+<p>If you fancy a go, open <strong>Problem and questions</strong> and stop there. The worked solutions and the interview below contain spoilers.</p>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
+<strong>Problem and questions</strong>
+</summary>
+<p><strong>Setup</strong></p>
+<p>Every bond starts at AAA. At each year end it stays at its current rating or moves one step along</p>
+<p><span class="math display">\[
+\mathrm{AAA}\to\mathrm{AA}\to\mathrm{A}\to\mathrm{D}.
+\]</span></p>
+<p>D means default and ends the record. The annual probabilities of moving on are <span class="math inline">\(a,b,c\)</span> respectively, all strictly between zero and one. The three rates are common to all bonds. Given the rates, each decision uses fresh independent randomness.</p>
+<p>The archive records the rating after each year, with all vowels removed. You know the following exact probabilities for the year of default <span class="math inline">\(T\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P(T=t)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(1/36\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(1/18\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\(97/1296\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Value a payment of £1 in year <span class="math inline">\(t\)</span> at <span class="math inline">\((2/3)^t\)</span> pounds today. Use expected discounted payments throughout.</p>
+<p><strong>Questions</strong></p>
+<ol type="1">
+<li>Recover the three rates. Could the entire distribution of <span class="math inline">\(T\)</span> tell you which rate belongs to which rating?</li>
+<li>Two contracts on a fresh bond each pay £666 once. One pays on default, the other at the first downgrade. Find all possible values of each contract. For your own quotes give equal prior weight to every assignment consistent with the table.</li>
+<li>An archivist picks a bond using only the fact that it defaulted in year 666. The original form has three boxes, one per possible A, filled from the left. You recover the third box for year 663. It contains an A. Update your first-downgrade quote on the fresh bond.</li>
+<li>Go back to just before the box was opened. A dealer commits to buying one first-downgrade contract from you at your original quote. After seeing the box you may sell or decline. How much would you pay to see the box?</li>
+</ol>
+<p>Show your working throughout. Use Wren to check the effect of restoring the letter.</p>
+</details>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
+<strong>Worked solutions</strong>
+</summary>
+<p><strong>1. Recovering the rates</strong></p>
+<p>Let <span class="math inline">\(u,v,w\)</span> be the respective probabilities of staying put and write <span class="math inline">\(f_t=P(T=t)\)</span>. Default in year three requires three immediate moves, so <span class="math inline">\(abc=f_3\)</span>. For years four and five, distribute one or two stays across the three ratings.</p>
+<p><span class="math display">\[
+\begin{aligned}
+u+v+w&amp;=f_4/f_3=2,\\
+uv+uw+vw&amp;=2^2-f_5/f_3\\
+&amp;=47/36.
+\end{aligned}
+\]</span></p>
+<p>Expanding <span class="math inline">\((1-u)(1-v)(1-w)=f_3\)</span> gives <span class="math inline">\(uvw=10/36\)</span>. Hence <span class="math inline">\(u,v,w\)</span> are the roots of</p>
+<p><span class="math display">\[
+36x^3-72x^2+47x-10=0.
+\]</span></p>
+<p>They are <span class="math inline">\(1/2,2/3,5/6\)</span>. The move probabilities are <strong><span class="math inline">\(1/6,1/3,1/2\)</span></strong> in some order. Default time is a sum of three independent geometric waiting times. All six assignments give the same distribution for this sum.</p>
+<p><strong>2. Quotes</strong></p>
+<p>For a stage with move probability <span class="math inline">\(p\)</span>, the expected discount factor <span class="math inline">\(g\)</span> satisfies</p>
+<p><span class="math display">\[
+g=\tfrac23\big(p+(1-p)g\big).
+\]</span></p>
+<p>Thus <span class="math inline">\(g(p)=2p/(1+2p)\)</span>. At the three rates this gives <span class="math inline">\(1/4,2/5,1/2\)</span>.</p>
+<p>On default the factors multiply by independence. The value is <strong>£33.30</strong> under every assignment. On the first downgrade only the first factor matters. The possible values are <strong>£166.50, £266.40 and £333</strong>. Each occurs twice, giving a mean of <strong>£255.30</strong>.</p>
+<p><strong>3. The recovered A</strong></p>
+<p>The bond stayed at AAA for 663 years, then moved in each of the next three. The joint probability of this record is <span class="math inline">\((1-a)^{663}abc\)</span>. Conditioning on <span class="math inline">\(T=666\)</span> divides this by the same number for every assignment.</p>
+<p>For <span class="math inline">\(a=1/6,1/3,1/2\)</span> the relative posterior weights are therefore</p>
+<p><span class="math display">\[
+1,\quad(4/5)^{663},\quad(3/5)^{663}.
+\]</span></p>
+<p>The weighted first-downgrade quote is <strong>£166.50</strong> to the penny.</p>
+<p><strong>4. Buying the information</strong></p>
+<p>Given the known default year, the probability of an A in the box is</p>
+<p><span class="math display">\[
+\frac{abc}{3f_{666}}\sum_r(1-r)^{663},
+\]</span></p>
+<p>where <span class="math inline">\(r\)</span> runs over the three rates. Compute <span class="math inline">\(f_{666}\)</span> by summing <span class="math inline">\(abc\,u^xv^yw^z\)</span> over non-negative <span class="math inline">\(x+y+z=663\)</span>. This gives about <strong>2.6667%</strong> for the conditional probability of an A.</p>
+<p>The new quote averages to the original bid before the box is opened. It falls on an A, so it must rise on a blank. Sell only on an A. The expected gain is about <span class="math inline">\(0.026667\times\)</span> £88.80, or <strong>£2.37</strong>. The Wren calculations are under <strong>Restore one vowel</strong> and <strong>Pay the archivist</strong> below.</p>
+</details>
+<section id="a-brief-history-of-abddn" class="level2">
+<h2 class="anchored" data-anchor-id="a-brief-history-of-abddn">A brief history of abddn</h2>
+<p>Until fairly recently the firm traded as Standard Afterlife Abaddon.</p>
+<p>A consultancy was engaged to establish what, precisely, the public associated with the name Abaddon.</p>
+<p>“The bottomless pit,” says your interviewer.</p>
+<p>“That must have been rather disappointing.”</p>
+<p>“Quite. We’d spent a fortune sponsoring the rugby.”</p>
+<p>The consultants recommended removing the vowels.</p>
+<p>“You’ve kept the first a.”</p>
+<p>“It does quite a lot of work for us in the league tables.”</p>
+<p>“Which league tables?”</p>
+<p>“The alphabetical ones.”</p>
+</section>
+<section id="fixed-income" class="level2">
+<h2 class="anchored" data-anchor-id="fixed-income">Fixed income</h2>
+<p>Abaddon himself will be conducting the technical interview. He’s brought along a printout from the credit desk.</p>
+<pre class="text"><code>Year    Rating
+   1
+   2
+   3
+   4
+   5
+   6    D</code></pre>
+<p>“There’s been a slight issue with the rollout.”</p>
+<p>Every bond starts at AAA. At the end of each year it can stay where it is or drop one rating. From AAA we go to AA, then to A, then to D, at which point we stop.</p>
+<p>The annual probabilities of dropping a rating are <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> respectively. They’re all strictly between zero and one. Every bond uses the same three numbers. Given the numbers, each decision is independent of all the others.</p>
+<p>The new house style applies to every rating in the archive. We still know exactly when each bond defaulted.</p>
+<p>“Has anybody queried the lack of upgrades?”</p>
+<p>“Look where we are.”</p>
+<p>The research department has had an eternity to collect data. Abaddon gives you three probabilities. You may take them as exact.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Default in year</th>
+<th style="text-align: right;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(1/36\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(1/18\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\(97/1296\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What were the three downgrade probabilities?</strong></p>
+<details>
+<summary class="text-body mb-2">
+A hint from Fixed Income
+</summary>
+<p>What’s the quickest way to default?</p>
+<p>If you take a year longer, where can you spend the extra year?</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Account for the delay</strong>
+</summary>
+<p>To default in year three you have to be downgraded every year. So <span class="math inline">\(abc=1/36\)</span>.</p>
+<p>For year four, we have to spend one extra year somewhere.</p>
+<p>Call the probabilities of staying put <span class="math inline">\(u=1-a\)</span>, <span class="math inline">\(v=1-b\)</span> and <span class="math inline">\(w=1-c\)</span>. Here are all the options, with the vowels reinstated at my own expense.</p>
+<pre class="text"><code>AAA    AA    A    D
+ AA    AA    A    D
+ AA     A    A    D</code></pre>
+<p>Each path has the same three downgrades. The extra year costs us a factor of <span class="math inline">\(u\)</span>, <span class="math inline">\(v\)</span> or <span class="math inline">\(w\)</span>. Divide the year four probability by the year three probability and we’re left with</p>
+<p><span class="math display">\[
+u+v+w=2.
+\]</span></p>
+<p>For year five we can spend both extra years at the same rating, or one each at two different ratings.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;u^2+v^2+w^2\\
+&amp;\quad+uv+uw+vw=\frac{97}{36}.
+\end{aligned}
+\]</span></p>
+<p>There’s only one way to spend an extra year at AAA and an extra year at AA. You can’t do the AA one first.</p>
+<p>Squaring <span class="math inline">\(u+v+w\)</span> counts each of those cross terms twice. Subtract <span class="math inline">\(97/36\)</span> from that square and we get</p>
+<p><span class="math display">\[
+uv+uw+vw=\frac{47}{36}.
+\]</span></p>
+<p>We’ve also got</p>
+<p><span class="math display">\[
+\begin{aligned}
+\tfrac1{36}&amp;=(1-u)(1-v)(1-w)\\
+&amp;=1-2+\tfrac{47}{36}-uvw.
+\end{aligned}
+\]</span></p>
+<p>So <span class="math inline">\(uvw=10/36\)</span>.</p>
+<p>We know the sum, the sum of the pairwise products and the product. Those are precisely the things you get when you multiply out <span class="math inline">\((x-u)(x-v)(x-w)\)</span>.</p>
+<p>Clear the denominators and factor the cubic.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;36x^3-72x^2+47x-10\\
+&amp;\quad=(2x-1)(3x-2)(6x-5).
+\end{aligned}
+\]</span></p>
+<p>Those roots are the probabilities of staying put. Subtract each from one and we have the probabilities of moving on.</p>
+<p><strong>A sixth, a third and a half.</strong></p>
+<p>“Which one’s which?”</p>
+</details>
+</section>
+<section id="the-long-end" class="level2">
+<h2 class="anchored" data-anchor-id="the-long-end">The long end</h2>
+<p>There’s a second printout.</p>
+<p>“This goes all the way up to year 666,” says Abaddon. “I can get you the rest after lunch.”</p>
+<p><strong>How many more default probabilities do you need to put the rates in the right order?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Save a tree</strong>
+</summary>
+<p>Imagine drawing three waiting times. One for the first downgrade, one for the second and one for the third.</p>
+<p>Put them in three envelopes and write the ratings on the front.</p>
+<p>To get the default year we open the envelopes and add up the numbers.</p>
+<p>“Would you like me to shuffle them?”</p>
+<p>By all means.</p>
+<p>We could have the exact probability of default in every year from now until the end of time. We’d still have six perfectly good answers.</p>
+<p>“Isn’t it obvious that the better the rating, the less likely the downgrade?”</p>
+<p>You can certainly put that in the model. You might have some very good reasons for doing so. Just don’t tell me you learnt it from this printout.</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Give Wren all six answers</strong>
+</summary>
+<p>Let’s give each ordering equal prior probability.</p>
+<p>For <a href="https://juliabayes.org/Wren.jl/">Wren</a> we’ll count how many times a bond <em>stays</em> at each rating. That’s convenient because <code>Geometric(p)</code> in Distributions.jl counts failures before the first success. Here a success is a downgrade.</p>
+<p>It’s nice that somebody’s pleased.</p>
+<div id="2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Wren</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Distributions</span>: DiscreteUniform, Geometric</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Printf</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>rates <span class="op">=</span> (<span class="fl">1</span><span class="op">/</span><span class="fl">6</span>, <span class="fl">1</span><span class="op">/</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">/</span><span class="fl">2</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>orders <span class="op">=</span> [(a, b, c) for a <span class="kw">in</span> rates for b <span class="kw">in</span> rates for c <span class="kw">in</span> rates</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>          if a <span class="op">!=</span> b <span class="op">&amp;&amp;</span> b <span class="op">!=</span> c <span class="op">&amp;&amp;</span> c <span class="op">!=</span> a]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="pp">@wren</span> <span class="kw">function</span> <span class="fu">history</span>(orders)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    row <span class="op">~</span> <span class="fu">DiscreteUniform</span>(<span class="fl">1</span>, <span class="fu">length</span>(orders))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    a, b, c <span class="op">=</span> orders[row]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    x <span class="op">~</span> <span class="fu">Geometric</span>(a)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    y <span class="op">~</span> <span class="fu">Geometric</span>(b)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    z <span class="op">~</span> <span class="fu">Geometric</span>(c)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">3</span> <span class="op">+</span> x <span class="op">+</span> y <span class="op">+</span> z</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>book <span class="op">=</span> <span class="fu">history</span>(orders);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>row</code> tells us which of the six orderings we’re using. With <code>x</code>, <code>y</code> and <code>z</code> extra years at the three ratings, the default year is <span class="math inline">\(3+x+y+z\)</span>.</p>
+<p>Suppose we observe a default in year <span class="math inline">\(t\)</span>. We’re missing the three individual waiting times, but we know how many extra years we’ve got to distribute.</p>
+<p>Try every way of doing it. For each one, ask Wren for the log joint probability of the ordering and the three counts. Add the probabilities within each row.</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">annual</span>(t)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> t <span class="op">-</span> <span class="fl">3</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">function</span> <span class="fu">mass</span>(row)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fu">sum</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            <span class="fu">exp</span>(<span class="fu">logjoint</span>(book, <span class="fu">VarNamedTuple</span>(; row, x, y, z<span class="op">=</span>m<span class="op">-</span>x<span class="op">-</span>y)))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> x <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>m <span class="cf">for</span> y <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>(m<span class="op">-</span>x)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> <span class="fu">mass</span>.(<span class="fu">eachindex</span>(orders))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">sum</span>(w), w <span class="op">./</span> <span class="fu">sum</span>(w)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="fl">3</span><span class="op">:</span><span class="fl">5</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    prob, posterior <span class="op">=</span> <span class="fu">annual</span>(t)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@printf</span>(<span class="st">"Year %d    %.8f</span><span class="sc">\n</span><span class="st">"</span>, t, prob)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>_, weights <span class="op">=</span> <span class="fu">annual</span>(<span class="fl">12</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>.(weights; digits<span class="op">=</span><span class="fl">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Year 3    0.02777778
+Year 4    0.05555556
+Year 5    0.07484568</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>6-element Vector{Float64}:
+ 0.166667
+ 0.166667
+ 0.166667
+ 0.166667
+ 0.166667
+ 0.166667</code></pre>
+</div>
+</div>
+<p>The sum over all six rows gives the probability of default in that year. Dividing by that sum gives the posterior over the rows.</p>
+<p>There’s the result for a bond that lasted twelve years. A sixth apiece.</p>
+<p>“Would you like to try another bond?”</p>
+<p>“I’ve got a fairly good idea how that’s going to go.”</p>
+</details>
+</section>
+<section id="a-difference-of-one-letter" class="level2">
+<h2 class="anchored" data-anchor-id="a-difference-of-one-letter">A difference of one letter</h2>
+<p>Abaddon offers you a choice of two contracts on a new AAA bond.</p>
+<ul>
+<li>The first pays £666 when the bond defaults.</li>
+<li>The second pays £666 the first time the bond drops from AAA to AA.</li>
+</ul>
+<p>You get paid at the end of the year in which the event occurs. A pound due next year is worth two thirds of a pound today. Apply the same discount each year and take the expectation.</p>
+<p>“Fifty per cent interest?”</p>
+<p>“We do a lot of business with students.”</p>
+<p><strong>What would you pay for each? How much does your answer depend on the ordering?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Make two markets</strong>
+</summary>
+<p>Start with a pound payable at the next downgrade. Call its value <span class="math inline">\(g(p)\)</span> when the annual probability of a downgrade is <span class="math inline">\(p\)</span>.</p>
+<p>In a year’s time either we’ll have our pound or we’ll be in exactly the same position as we are now. Discount back one year.</p>
+<p><span class="math display">\[
+\begin{aligned}
+g(p)&amp;=\tfrac23\big(p+(1-p)g(p)\big),\\
+g(p)&amp;=\frac{2p}{1+2p}.
+\end{aligned}
+\]</span></p>
+<p>For the three possible rates we get a quarter, two fifths and a half.</p>
+<p>The discount factor to default is the product of the three individual discount factors. The waiting times are independent given the ordering, so we can multiply their expectations.</p>
+<p>Every single ordering gives</p>
+<p><span class="math display">\[
+£666\times\tfrac14\times\tfrac25\times\tfrac12
+=£33.30.
+\]</span></p>
+<p>For the first downgrade, we only get the first factor.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Annual chance of leaving AAA</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(1/6\)</span></td>
+<td style="text-align: right;">£166.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;">£266.40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: right;">£333.00</td>
+</tr>
+</tbody>
+</table>
+<p>Each occurs twice in our six rows. Use the weights we got from Wren.</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">discount</span>(p) <span class="op">=</span> <span class="fl">2</span>p <span class="op">/</span> (<span class="fl">1</span> <span class="op">+</span> <span class="fl">2</span>p)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>first_price <span class="op">=</span> [<span class="fl">666</span> <span class="op">*</span> <span class="fu">discount</span>(a) for (a, b, c) <span class="kw">in</span> orders]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>last_price <span class="op">=</span> [<span class="fl">666</span> <span class="op">*</span> <span class="fu">prod</span>(discount, row) for row <span class="kw">in</span> orders]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Default     £%.2f</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">sum</span>(weights <span class="op">.*</span> last_price))</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Downgrade  £%.2f"</span>, <span class="fu">sum</span>(weights <span class="op">.*</span> first_price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Default     £33.30
+Downgrade  £255.30</code></pre>
+</div>
+</div>
+<div id="8" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-1.svg" class="img-fluid figure-img" alt="The six orderings give the same distribution for the year of default. The first downgrade has three possible distributions, with first year probabilities of a sixth, a third and a half."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>“How much of that second price came from the data?”</p>
+<p>The three possible prices. We supplied the bit about how much weight to give them.</p>
+</details>
+</section>
+<section id="the-third-box" class="level2">
+<h2 class="anchored" data-anchor-id="the-third-box">The third box</h2>
+<p>Somebody from Records comes in with an old form.</p>
+<p>Before the rebrand there were three boxes for the annual rating. You filled them in from the left, one letter per box.</p>
+<pre class="text"><code>AAA    [A][A][A]
+ AA    [A][A][ ]
+  A    [A][ ][ ]</code></pre>
+<p>Records picked a bond solely because it defaulted in year 666. They’ve managed to recover the third box for year 663.</p>
+<p>“Do you want to see it?”</p>
+<p>Very much so.</p>
+<p>It’s an A.</p>
+<p><strong>What would you pay now for that first downgrade on the new bond?</strong></p>
+<details>
+<summary class="text-body mb-2">
+A hint from Records
+</summary>
+<p>What’s the latest year in which the old bond could still have been AAA?</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Restore one vowel</strong>
+</summary>
+<p>That A tells us the bond was still AAA at the end of year 663.</p>
+<p>There were three years left and three downgrades to fit into them. We’ve just recovered the entire credit history.</p>
+<pre class="text"><code>Years 1–663    AAA
+Year 664        AA
+Year 665         A
+Year 666         D</code></pre>
+<p>So there were 663 extra years in the first envelope and none in either of the others.</p>
+<p>We can condition our original model on precisely that. Only <code>row</code> is left to fill in.</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>restored <span class="op">=</span> book <span class="op">|</span> (; x<span class="op">=</span><span class="fl">663</span>, y<span class="op">=</span><span class="fl">0</span>, z<span class="op">=</span><span class="fl">0</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>logw <span class="op">=</span> [<span class="fu">logjoint</span>(restored, <span class="fu">VarNamedTuple</span>(; row))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        for row <span class="kw">in</span> <span class="fu">eachindex</span>(orders)]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> <span class="fu">exp</span>.(logw <span class="op">.-</span> <span class="fu">maximum</span>(logw))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>w <span class="op">./=</span> <span class="fu">sum</span>(w)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>other <span class="op">=</span> <span class="fu">sum</span>(w[i] <span class="cf">for</span> i <span class="kw">in</span> <span class="fu">eachindex</span>(w)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="fu">first</span>(orders[i]) <span class="op">!=</span> <span class="fl">1</span><span class="op">/</span><span class="fl">6</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Other two rates   %.4g</span><span class="sc">\n</span><span class="st">"</span>, other)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Downgrade       £%.2f"</span>, <span class="fu">sum</span>(w <span class="op">.*</span> first_price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Other two rates   5.606e-65
+Downgrade       £166.50</code></pre>
+</div>
+</div>
+<p>Every row gets a factor of <span class="math inline">\(abc\)</span> for the three downgrades. That’s the same for everybody. The interesting bit is the chance of hanging on to all three As for 663 years.</p>
+<p>Divide through by the largest likelihood. For the three possible first rates, in ascending order, the relative weights are</p>
+<p><span class="math display">\[
+1,\quad\left(\tfrac45\right)^{663},
+\quad\left(\tfrac35\right)^{663}.
+\]</span></p>
+<p>That leaves about <span class="math inline">\(5.6\times10^{-65}\)</span> on the first rate being anything other than a sixth. We added up those tiny probabilities directly. Subtracting the probability of a sixth from one on my laptop would give zero.</p>
+<p>We still haven’t the foggiest which way round the other two rates go.</p>
+<p>“Didn’t you select the bond because it defaulted in year 666?”</p>
+<p>Yes. To get the likelihood of the letter <strong>given</strong> the default year we’d divide by the probability of default in year 666. That number is the same in every row. It cancels when we normalise.</p>
+<p>“You can leave that number on the board,” says Abaddon.</p>
+</details>
+</section>
+<section id="a-small-consultancy-fee" class="level2">
+<h2 class="anchored" data-anchor-id="a-small-consultancy-fee">A small consultancy fee</h2>
+<p>“How much was that A worth?”</p>
+<p>“The difference between my two quotes,” you say.</p>
+<p>“Fine. The archivist downstairs can restore a letter for a fiver.”</p>
+<p>Let’s go back to just before Records showed us the box. We already know which year the old bond defaulted in.</p>
+<p>Abaddon will buy one first-downgrade contract on the new bond from us at our original quote. He’ll keep the bid open whilst we go downstairs. We can sell to him or walk away.</p>
+<p><strong>Do you pay the fiver?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Pay the archivist</strong>
+</summary>
+<p>If we see an A, we’ll sell him a contract worth £166.50 for £255.30. That’s £88.80 in expectation, to the nearest penny.</p>
+<p>What if it’s blank?</p>
+<p>Before we look, the average of our two possible new quotes, weighted by their probabilities, must be £255.30. We know one quote’s lower. The other one has to be higher.</p>
+<p>So on a blank we walk away.</p>
+<p>We only need to work out how often we’ll get that A. And now we really do need the number Abaddon asked us to leave on the board.</p>
+<p>The six log probabilities in <code>logw</code> came from the full model. Exponentiate and add them and we’ve got the joint probability of the A <strong>and</strong> default in year 666.</p>
+<p>Divide by the probability of default in year 666.</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>prob666, _ <span class="op">=</span> <span class="fu">annual</span>(<span class="fl">666</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>letter <span class="op">=</span> <span class="fu">sum</span>(exp, logw) <span class="op">/</span> prob666</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>bid <span class="op">=</span> <span class="fl">255.30</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>gain <span class="op">=</span> bid <span class="op">-</span> <span class="fu">sum</span>(w <span class="op">.*</span> first_price)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Chance of an A  %.6f</span><span class="sc">\n</span><span class="st">"</span>, letter)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Value of a look   £%.2f"</span>, letter <span class="op">*</span> gain)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chance of an A  0.026667
+Value of a look   £2.37</code></pre>
+</div>
+</div>
+<p>Just under one chance in 37 of getting an A. The most we’d pay to look is <strong>£2.37</strong>, to the nearest penny.</p>
+<p>“She’s very good, though.”</p>
+<p>I’m sure she is. I’d happily pay her a fiver if she’d tell me in advance which boxes she was going to find an A in.</p>
+</details>
+<p>On the way out you pass two men putting the vowels back up above the door.</p>
+<p>“Have you changed your mind about the name?”</p>
+<p>“We’ve had some feedback from the regulator.”</p>
+<p>“What did they say?”</p>
+<p>“Apparently we have to spell out the risks.”</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  (() => {
+    // Quarto puts the before-body include after the header.
+    const skip = document.querySelector(".skip-link");
+    const main = document.getElementById("quarto-document-content");
+    if (skip && main) {
+      document.body.prepend(skip);
+      main.tabIndex = -1;
+    }
+
+    const header = document.getElementById("quarto-header");
+    const menu = header?.querySelector(".navbar-toggler");
+    if (menu) {
+      menu.removeAttribute("role");
+      const menuOpen = () => menu.getClientRects().length && menu.getAttribute("aria-expanded") === "true";
+      header.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !menuOpen()) return;
+        // Bootstrap also prevents Escape on a closed dropdown toggle.
+        if (event.defaultPrevented && !event.target.closest('.rss-feed-toggle[aria-expanded="false"]')) return;
+        event.preventDefault();
+        menu.click();
+        menu.focus();
+      });
+      header.addEventListener("focusout", (event) => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget) && menuOpen()) menu.click();
+      });
+    }
+
+    for (const toggle of document.querySelectorAll("a.quarto-color-scheme-toggle")) {
+      toggle.setAttribute("role", "button");
+      toggle.addEventListener("keydown", (event) => {
+        if (event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) toggle.click();
+      });
+    }
+
+    // The desktop loupe is decoration over the input. Enter in the input
+    // activates the selected result, so the loupe needs no separate Tab stop.
+    const search = document.getElementById("quarto-search");
+    if (search) {
+      const skipLoupe = () => {
+        const loupe = search.querySelector(".aa-SubmitButton");
+        if (loupe) loupe.tabIndex = -1;
+      };
+      new MutationObserver(skipLoupe).observe(search, { childList: true, subtree: true });
+      skipLoupe();
+    }
+
+    // Quarto's detached search is full-screen. Keep Tab in the search until
+    // it closes, then return focus to the search button or shortcut origin.
+    let overlay;
+    let opener = document.activeElement;
+    document.addEventListener("focusin", (event) => {
+      if (!event.target.closest(".aa-DetachedOverlay")) opener = event.target;
+    });
+    new MutationObserver(() => {
+      const next = document.querySelector(".aa-DetachedOverlay");
+      if (next === overlay) return;
+      if (next) {
+        next.setAttribute("role", "dialog");
+        next.setAttribute("aria-modal", "true");
+        next.setAttribute("aria-label", "Search");
+      } else if (overlay && document.activeElement === document.body) {
+        opener?.focus();
+      }
+      overlay = next;
+    }).observe(document.body, { childList: true });
+
+    document.addEventListener("keydown", (event) => {
+      if (!overlay?.isConnected || event.defaultPrevented) return;
+      if (event.key === "Escape") {
+        overlay.querySelector(".aa-DetachedCancelButton")?.click();
+        event.preventDefault();
+      } else if (event.key === "Tab") {
+        const controls = [...overlay.querySelectorAll("a[href], button, input, [tabindex]")]
+          .filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") &&
+            element.getClientRects().length && getComputedStyle(element).visibility === "visible");
+        const first = controls[0];
+        const last = controls.at(-1);
+        const active = document.activeElement;
+        if (!overlay.contains(active) || active === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
+      }
+    });
+  })();
+</script>
+<!-- Quarto swaps the theme stylesheets at once, but elements with a CSS
+     transition, such as the buttons, then fade to the new colours and lag
+     behind the page. Transitions stay off until the new stylesheet applies,
+     which can take a frame or more, so the script waits for the page
+     background to change. The frame limit ends the wait if it never does. -->
+<style>
+  .theme-switching * {
+    transition: none !important;
+  }
+</style>
+<script>
+  (() => {
+    const toggle = window.quartoToggleColorScheme;
+    const maxFrames = 30;
+    window.quartoToggleColorScheme = () => {
+      const root = document.documentElement;
+      const background = () => getComputedStyle(document.body).backgroundColor;
+      const before = background();
+      root.classList.add("theme-switching");
+      toggle();
+      let frames = 0;
+      const settle = () => {
+        if (background() === before && ++frames < maxFrames) {
+          requestAnimationFrame(settle);
+        } else {
+          requestAnimationFrame(() => root.classList.remove("theme-switching"));
+        }
+      };
+      requestAnimationFrame(settle);
+    };
+  })();
+</script>
+<!-- Quarto opens the search on the keyup of "/". Firefox opens its Quick Find
+     bar on the keydown, and the find bar then keeps the key. The page takes the
+     keydown first, so "/" opens the search box and no "/" lands in it. -->
+<script>
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target;
+    if (target.isContentEditable || target.closest("input, select, textarea")) {
+      return;
+    }
+    event.preventDefault();
+    window.quartoOpenSearch?.();
+  });
+</script>
+<!-- Quarto links the categories under a post title to the listing nearest the
+     post. Its search compares paths with and without a leading slash, so it
+     never matches, and the links fall back to the first listing: the home page,
+     which has no category filter. Send links to the right section instead. -->
+<script>
+  (() => {
+    const categories = document.querySelectorAll(
+      "header.quarto-title-block .quarto-categories",
+    );
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content;
+    if (categories.length === 0 || offset === undefined) {
+      return;
+    }
+    const section = document.body.classList.contains("snippet-page") ? "snippets" : "news";
+    const listing = new URL(`${offset}${section}/`, window.location).pathname;
+    // Quarto adds the links after it fetches listings.json.
+    const retarget = () => {
+      for (const link of document.querySelectorAll(
+        "header.quarto-title-block .quarto-category a",
+      )) {
+        link.setAttribute("href", listing + new URL(link.href).hash);
+      }
+    };
+    const observer = new MutationObserver(retarget);
+    for (const element of categories) {
+      observer.observe(element, { childList: true, subtree: true });
+    }
+  })();
+</script>
+<script>
+(() => {
+  const selector = ".accent-card, body.news-post #title-block-header";
+  const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+  if (!CSS.supports("color", "color-mix(in srgb, red, blue)") || !document.querySelector(selector)) return;
+  let card, frame = 0, point;
+  const clear = () => {
+    card?.removeAttribute("data-card-pointer");
+    card = null;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+  document.addEventListener("pointermove", (event) => {
+    if (!enabled.matches || event.pointerType === "touch") return;
+    const next = event.target.closest(selector);
+    if (next !== card) {
+      clear();
+      card = next;
+    }
+    if (!card) return;
+    point = event;
+    frame ||= requestAnimationFrame(() => {
+      frame = 0;
+      const { left, top } = card.getBoundingClientRect();
+      card.style.setProperty("--card-point", `${point.clientX - left}px ${point.clientY - top}px`);
+      card.toggleAttribute("data-card-pointer", true);
+    });
+  }, { passive: true });
+  document.addEventListener("pointerleave", clear);
+  document.addEventListener("scroll", clear, { capture: true, passive: true });
+  window.addEventListener("blur", clear);
+  enabled.addEventListener("change", clear);
+})();
+</script>
+<script>
+  (() => {
+    const root = document.querySelector(".quarto-navbar-tools .bi-rss")?.closest(".dropdown");
+    if (!root) return;
+    const toggle = root.querySelector(".dropdown-toggle");
+    const menu = root.querySelector(".dropdown-menu");
+    menu.id = "rss-feed-menu";
+    menu.classList.add("rss-feed-menu", "dropdown-menu-end");
+    toggle.classList.add("rss-feed-toggle");
+    // Without a download name, the browser shows the OPML file as text.
+    menu.querySelector('a[href$=".opml"]')?.setAttribute("download", "juliabayes-feeds.opml");
+    toggle.setAttribute("role", "button");
+    toggle.setAttribute("aria-controls", menu.id);
+    toggle.addEventListener("keydown", (event) => {
+      if (event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) toggle.click();
+    });
+  })();
+</script>
+<script>
+  (() => {
+    const changes = document.querySelectorAll("main pre.sourceCode.diff > code > span > :is(.st, .va)");
+    for (const change of changes) {
+      const prefix = change.firstChild;
+      const sign = change.classList.contains("va") ? "+" : "-";
+      if (prefix?.nodeType !== Node.TEXT_NODE || !prefix.data.startsWith(sign)) continue;
+
+      // Wrap the source character so copying still yields the original diff.
+      prefix.splitText(1);
+      const marker = document.createElement("span");
+      marker.className = "diff-marker";
+      prefix.before(marker);
+      marker.append(prefix);
+    }
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/juliabayes\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="../../../contact.html">Contact us</a> · © JuliaBayes contributors. Text and images: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/JuliaBayes/juliabayes.github.io/blob/main/LICENSE">MIT</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

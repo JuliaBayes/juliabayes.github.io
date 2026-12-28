@@ -1,0 +1,2433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>JuliaBayes Blog &amp; News</title>
+<link>https://juliabayes.org/news/</link>
+<atom:link href="https://juliabayes.org/news/index.xml" rel="self" type="application/rss+xml"/>
+<description>Articles, announcements, and community news from JuliaBayes.</description>
+<language>en</language>
+<image>
+<url>https://juliabayes.org/rss-icon.png</url>
+<title>JuliaBayes Blog &amp; News</title>
+<link>https://juliabayes.org/news/</link>
+<height>32</height>
+<width>32</width>
+</image>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Terminal Value</title>
+  <dc:creator>Jessica Cox</dc:creator>
+  <link>https://juliabayes.org/news/posts/2026-12-19-terminal-value/</link>
+  <description><![CDATA[ 
+
+Skip to main content
+
+
+
+
+<p>“How often have your passengers had to intervene?”</p>
+<p>“Never.”</p>
+<p>“You make autonomous hearses.”</p>
+<p>If you fancy a go, open <strong>Problem and questions</strong> and stop there. The worked solutions and the interview below contain spoilers.</p>
+<p>If you’ve already done the telephone screen, skip to the final round.</p>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
+<strong>Problem and questions</strong>
+</summary>
+<p><strong>Setup</strong></p>
+<p>A share will be worth $0 if a project fails and $666 if it succeeds. The simulator uses a failure probability of exactly <img src="https://latex.codecogs.com/png.latex?p=1/4">.</p>
+<p>The target is the mean. The bear case is the <strong>smallest</strong> value at which the cumulative probability reaches at least 25%.</p>
+<p>Each analyst draws <img src="https://latex.codecogs.com/png.latex?n=4m"> independent outcomes and reports the sample mean and the <img src="https://latex.codecogs.com/png.latex?m">th smallest value. The analysts work independently.</p>
+<p><strong>The telephone screen</strong></p>
+<ol type="1">
+<li>Find the population target and bear case. For <img src="https://latex.codecogs.com/png.latex?n=1%7B,%7D000%7B,%7D000">, give two samples whose targets agree to the cent but whose bear cases differ.</li>
+<li>Find the probability that two analysts disagree on the bear case. Evaluate it at a million draws, check it in Wren and find its limit.</li>
+<li>Risk sees only the failure count from one run. It treats <img src="https://latex.codecogs.com/png.latex?p"> as unknown, with a uniform prior. It publishes a population bear case if its posterior probability reaches 99%. Otherwise it withholds the report. Which counts trigger each quote at a million draws?</li>
+<li>Each review starts afresh. With the simulator still fixed at <img src="https://latex.codecogs.com/png.latex?p=1/4">, what fraction of reviews lead to publication? What fraction of published quotes are wrong? Find both limits. Would the same error rate apply if each review used a fresh <img src="https://latex.codecogs.com/png.latex?p"> drawn from Risk’s prior?</li>
+<li>Risk now puts 1% prior probability on <img src="https://latex.codecogs.com/png.latex?p"> being exactly <img src="https://latex.codecogs.com/png.latex?1/4"> and spreads the rest uniformly. Reassess a run with 248,990 failures in a million draws. Prove what happens to the posterior probability of the correct bear case as <img src="https://latex.codecogs.com/png.latex?n"> grows.</li>
+</ol>
+<p><strong>The final round</strong></p>
+<p>The spreadsheet cell B7 now holds an unknown failure probability <img src="https://latex.codecogs.com/png.latex?p%5Cin%5B0,1%5D">. It stays fixed throughout the valuation. Each call to the simulator returns an independent failure with probability <img src="https://latex.codecogs.com/png.latex?p"> or a success otherwise.</p>
+<p>Use your own randomness to choose a finite number of calls <img src="https://latex.codecogs.com/png.latex?N"> before seeing any outcomes. Zero is allowed. Use the results and any private randomness to report a number <img src="https://latex.codecogs.com/png.latex?Y"> in dollars. The same procedure must give an unbiased estimate of the <strong>population bear case</strong> for every <img src="https://latex.codecogs.com/png.latex?p">, including exactly <img src="https://latex.codecogs.com/png.latex?1/4">.</p>
+<ol start="6" type="1">
+<li>Can you do it if <img src="https://latex.codecogs.com/png.latex?Y"> must be non-negative?</li>
+<li>Allow either sign. Can you do it with <img src="https://latex.codecogs.com/png.latex?E%5BN%5D=1">? Give a construction and prove unbiasedness.</li>
+<li>Can both <img src="https://latex.codecogs.com/png.latex?N"> and <img src="https://latex.codecogs.com/png.latex?%7CY%7C"> have finite moments of every positive integer order for each fixed <img src="https://latex.codecogs.com/png.latex?p">, on the same budget?</li>
+<li>IT replaces the estimate by zero whenever <img src="https://latex.codecogs.com/png.latex?N"> exceeds a million. Can this affect fewer than one job in four trillion yet reduce the mean below a dollar at <img src="https://latex.codecogs.com/png.latex?p=0.24">? Give an example satisfying 7 and 8 before the cap.</li>
+<li>Remove the cap. The first call costs one cent. Each subsequent call on that job costs 0.01% more than the previous one. Can <strong>any</strong> unbiased procedure with finite variance at <img src="https://latex.codecogs.com/png.latex?p=1/4"> have a finite expected bill? What if you negotiate a smaller positive increase?</li>
+</ol>
+<p>Show your working throughout.</p>
+</details>
+<details class="border rounded-3 mb-3 px-2 px-sm-3">
+<summary class="text-body py-2">
+<strong>Worked solutions</strong>
+</summary>
+<p><strong>1. The two figures</strong></p>
+<p>The target is <strong>$499.50</strong>. The distribution puts exactly a quarter of its mass at zero, so the bear case is <strong>$0</strong>.</p>
+<p>With 249,999 failures, observation 250,000 in the sorted sample is $666. With 250,000 failures it’s $0. The two means differ by $0.000666 and both round to $499.50.</p>
+<p><strong>2. Disagreement</strong></p>
+<p>Let <img src="https://latex.codecogs.com/png.latex?K"> count failures and let <img src="https://latex.codecogs.com/png.latex?F_n"> be the CDF of a <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7BBinomial%7D(n,1/4)"> variable. The probability of reporting $666 is <img src="https://latex.codecogs.com/png.latex?a=F_n(m-1)">. Exactly one analyst must do so. The probability is <strong><img src="https://latex.codecogs.com/png.latex?2a(1-a)"></strong>, or <strong>0.499999705</strong> at a million draws.</p>
+<p>The last count that gives $666 is one below the mean, whilst the standard deviation grows as <img src="https://latex.codecogs.com/png.latex?%5Csqrt%20n">. The central limit theorem gives <img src="https://latex.codecogs.com/png.latex?a%5Cto1/2"> and hence disagreement probability <strong><img src="https://latex.codecogs.com/png.latex?1/2"></strong>.</p>
+<p><strong>3. Publication</strong></p>
+<p>Given <img src="https://latex.codecogs.com/png.latex?K=k">, Risk’s posterior is <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7BBeta%7D(k+1,n-k+1)">. Its probability of a zero bear case is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0Au_k&amp;=P(p%5Cge1/4%5Cmid%20K=k)%5C%5C%0A&amp;=F_%7Bn+1%7D(k).%0A%5Cend%7Baligned%7D%0A"></p>
+<p>To see why, take the <img src="https://latex.codecogs.com/png.latex?(k+1)">st smallest of <img src="https://latex.codecogs.com/png.latex?n+1"> independent uniform draws. It has the posterior distribution. It exceeds a quarter exactly when at most <img src="https://latex.codecogs.com/png.latex?k"> draws fall below a quarter, up to ties of probability zero.</p>
+<p>Publish $666 for <img src="https://latex.codecogs.com/png.latex?u_k%5Cle0.01"> and $0 for <img src="https://latex.codecogs.com/png.latex?u_k%5Cge0.99">. The respective counts are <strong>at most 248,992</strong> and <strong>at least 251,008</strong>.</p>
+<p><strong>4. Repeated reviews</strong></p>
+<p>The two tail probabilities under <img src="https://latex.codecogs.com/png.latex?F_n"> are about 0.0099674 and 0.0100126. Add them for the publication rate, <strong>1.9980%</strong>. Divide the first by the sum for the error rate among published quotes, <strong>49.8868%</strong>.</p>
+<p>Write <img src="https://latex.codecogs.com/png.latex?b_k=P(K=k)"> at the fixed rate. Split the unit interval into pieces of length <img src="https://latex.codecogs.com/png.latex?b_k"> in order of <img src="https://latex.codecogs.com/png.latex?k">. Conditioning on the extra trial gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Au_k=F_n(k-1)+%5Ctfrac34%20b_k.%0A"></p>
+<p>Thus <img src="https://latex.codecogs.com/png.latex?u_k"> lies inside piece <img src="https://latex.codecogs.com/png.latex?k">. A uniform point selects the same pieces with the same probabilities as <img src="https://latex.codecogs.com/png.latex?K">. Moving it to <img src="https://latex.codecogs.com/png.latex?u_k"> changes it by at most the largest binomial mass, which tends to zero. Hence <img src="https://latex.codecogs.com/png.latex?u_K"> converges in distribution to a uniform variable.</p>
+<p>The two tails each get 1% in the limit. The publication rate tends to <strong>2%</strong> and the conditional error rate to <strong>50%</strong>.</p>
+<p>Under Risk’s own prior predictive distribution each published decision has conditional error probability at most 1%. Averaging over the published counts preserves that bound.</p>
+<p><strong>5. A point mass</strong></p>
+<p>The uniform component gives each count probability <img src="https://latex.codecogs.com/png.latex?1/(n+1)">. The posterior weight on the fixed rate is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aw_k=%5Cfrac%7Bb_k%7D%7Bb_k+99/(n+1)%7D.%0A"></p>
+<p>The probability of a zero bear case becomes <img src="https://latex.codecogs.com/png.latex?w_k+(1-w_k)u_k">. At 248,990 failures it rises from <strong>0.9830% to 38.5831%</strong>. Withhold the quote.</p>
+<p>Under the fixed rate, <img src="https://latex.codecogs.com/png.latex?K"> lies within <img src="https://latex.codecogs.com/png.latex?n%5E%7B2/3%7D"> of <img src="https://latex.codecogs.com/png.latex?n/4"> with probability tending to one by Chebyshev’s inequality. The uniform component puts vanishing probability on that window. Inside it, <img src="https://latex.codecogs.com/png.latex?1-w_k"> is at most <img src="https://latex.codecogs.com/png.latex?99/((n+1)b_k)">. Multiply by <img src="https://latex.codecogs.com/png.latex?b_k"> and sum over the window. The expected posterior weight on the uniform component tends to zero. Markov’s inequality then gives <img src="https://latex.codecogs.com/png.latex?w_K%5Cto1"> in probability. The posterior probability of the correct bear case must do the same.</p>
+<p><strong>6. Non-negative estimates</strong></p>
+<p>The bear case is $666 for <img src="https://latex.codecogs.com/png.latex?p%3C1/4"> and zero otherwise. At <img src="https://latex.codecogs.com/png.latex?p=1/4"> a non-negative unbiased estimate must vanish almost surely. Every finite string of outcomes has positive probability there. The law of the private randomness is the same for every <img src="https://latex.codecogs.com/png.latex?p">. Thus the estimate vanishes almost surely for every <img src="https://latex.codecogs.com/png.latex?p">, a contradiction.</p>
+<p><strong>7. A signed estimate</strong></p>
+<p>Put <img src="https://latex.codecogs.com/png.latex?n_j=4j%5E4"> for <img src="https://latex.codecogs.com/png.latex?j%5Cge0">. Imagine an infinite stream of independent outcomes. Let <img src="https://latex.codecogs.com/png.latex?K_j"> count failures in the first <img src="https://latex.codecogs.com/png.latex?n_j"> calls. Define <img src="https://latex.codecogs.com/png.latex?A_0=0"> and, for <img src="https://latex.codecogs.com/png.latex?j%5Cge1">,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AA_j=%5Cmathbf%7B1%7D%5C%7BK_j%5Cle%20j%5E4-j%5E3%5C%7D.%0A"></p>
+<p>Choose <img src="https://latex.codecogs.com/png.latex?N=n_j"> with probability <img src="https://latex.codecogs.com/png.latex?q_j=2%5E%7B-j%7D/n_j"> for each <img src="https://latex.codecogs.com/png.latex?j%5Cge1">. Otherwise take <img src="https://latex.codecogs.com/png.latex?N=0"> and return zero. Then <img src="https://latex.codecogs.com/png.latex?E%5BN%5D=%5Csum_%7Bj%5Cge1%7D2%5E%7B-j%7D=1">.</p>
+<p>On choosing level <img src="https://latex.codecogs.com/png.latex?j">, return</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AY=666%5C,%5Cfrac%7BA_j-A_%7Bj-1%7D%7D%7Bq_j%7D.%0A"></p>
+<p>Both indicators use the same run. The expected contribution from levels 1 through <img src="https://latex.codecogs.com/png.latex?J"> telescopes to <img src="https://latex.codecogs.com/png.latex?666%5C,E_p%5BA_J%5D">. Part 8 proves absolute convergence and that <img src="https://latex.codecogs.com/png.latex?A_J"> converges in probability to the indicator of <img src="https://latex.codecogs.com/png.latex?p%3C1/4">. This gives the required mean.</p>
+<p><strong>8. All moments</strong></p>
+<p>The failure fraction cutoff is <img src="https://latex.codecogs.com/png.latex?1/4-1/(4j)">. For every fixed <img src="https://latex.codecogs.com/png.latex?p">, eventually it lies at least <img src="https://latex.codecogs.com/png.latex?1/(4j)"> from <img src="https://latex.codecogs.com/png.latex?p"> on the correct side. This includes <img src="https://latex.codecogs.com/png.latex?p=1/4">. Hoeffding’s inequality bounds the probability of a wrong decision by</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cexp%5Cleft(-%5Cfrac%7B2n_j%7D%7B(4j)%5E2%7D%5Cright)%0A=e%5E%7B-j%5E2/2%7D.%0A"></p>
+<p>If the indicators differ, at least one is wrong. For any integer <img src="https://latex.codecogs.com/png.latex?r%5Cge1">, level <img src="https://latex.codecogs.com/png.latex?j"> contributes</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A666%5Er%20q_j%5E%7B1-r%7DP_p(A_j%5Cne%20A_%7Bj-1%7D)%0A"></p>
+<p>to <img src="https://latex.codecogs.com/png.latex?E_p%5B%7CY%7C%5Er%5D">. The probability is eventually at most <img src="https://latex.codecogs.com/png.latex?2e%5E%7B-(j-1)%5E2/2%7D">, which beats the exponential and polynomial factors. The terms for <img src="https://latex.codecogs.com/png.latex?E%5BN%5Er%5D"> are <img src="https://latex.codecogs.com/png.latex?2%5E%7B-j%7Dn_j%5E%7Br-1%7D">, also summable.</p>
+<p><strong>9. The cap</strong></p>
+<p>The last level allowed is 22. The probability of rejecting a job is at most <img src="https://latex.codecogs.com/png.latex?2%5E%7B-22%7D/n_%7B23%7D">, less than one in four trillion. By part 7 the new mean is <img src="https://latex.codecogs.com/png.latex?666%5C,E_p%5BA_%7B22%7D%5D">. At <img src="https://latex.codecogs.com/png.latex?p=0.24"> this is 666 times the probability of at most 223,608 failures in 937,024 calls, or <strong>$0.663564</strong> to six decimal places.</p>
+<p><strong>10. The bill</strong></p>
+<p>Write <img src="https://latex.codecogs.com/png.latex?r%3E1"> for the price multiplier and <img src="https://latex.codecogs.com/png.latex?a=1/4">. A finite expected bill implies <img src="https://latex.codecogs.com/png.latex?E%5Br%5EN%5D%3C%5Cinfty">. For <img src="https://latex.codecogs.com/png.latex?p"> approaching <img src="https://latex.codecogs.com/png.latex?a"> from below, a failure is less likely than at <img src="https://latex.codecogs.com/png.latex?a">. The likelihood ratio <img src="https://latex.codecogs.com/png.latex?L_p"> of the whole run relative to <img src="https://latex.codecogs.com/png.latex?a"> therefore satisfies</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AL_p%5Cle%5Cleft(%5Cfrac%7B1-p%7D%7B1-a%7D%5Cright)%5EN%0A%5Cle%20r%5E%7BN/2%7D%0A"></p>
+<p>for all <img src="https://latex.codecogs.com/png.latex?p"> sufficiently close to <img src="https://latex.codecogs.com/png.latex?a">. By Cauchy–Schwarz, <img src="https://latex.codecogs.com/png.latex?%7CY%7Cr%5E%7BN/2%7D"> is integrable under <img src="https://latex.codecogs.com/png.latex?a">. Since <img src="https://latex.codecogs.com/png.latex?L_p%5Cto1"> on every finite run, dominated convergence gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE_p%5BY%5D=E_a%5BYL_p%5D%5Cto%20E_a%5BY%5D.%0A"></p>
+<p>Unbiasedness would require $666 to converge to zero. Thus the expected bill is <strong>infinite</strong> for every positive rate increase.</p>
+</details>
+<section id="the-last-mile" class="level2">
+<h2 class="anchored" data-anchor-id="the-last-mile">The last mile</h2>
+<p>DARK Investments has bought the naming rights to the gates of Hell.</p>
+<p>They’ve left <em>Abandon all hope, ye who enter here</em> where it was. Underneath, in rather smaller type, they’ve added</p>
+<blockquote class="blockquote">
+<p>We recommend a minimum holding period of five years.</p>
+</blockquote>
+<p>The firm runs a range of exchange-traded funds specialising in disruptive innovation.</p>
+<p>“Could you give me an example of something you’ve disrupted?”</p>
+<p>“A number of retirement plans.”</p>
+<p>Your interviewer is Mammon. On the way to his office you stop to admire a chart of the firm’s flagship fund.</p>
+<blockquote class="blockquote">
+<p><strong>DARKK · Performance since inception</strong></p>
+</blockquote>
+<p>“I thought you’d been going rather longer than that.”</p>
+<p>“We have.”</p>
+<p>“Whose inception?”</p>
+<p>“The chart’s.”</p>
+<p>Mammon’s office has a thick glass partition down the middle, a telephone on either side and a little tray for passing documents through. You pick up the receiver.</p>
+<p>“Was all this necessary for the interviews?”</p>
+<p>“Oh, no. We used to see clients in here.”</p>
+<p>Mammon’s particularly keen to talk about Last Mile, the largest holding in DARKK. Last Mile is developing a fully autonomous hearse.</p>
+<p>“We’ve halved our exposure to Last Mile.”</p>
+<p>“How many shares did you sell?”</p>
+<p>“None.”</p>
+<p>Last Mile also turns up in the Autonomous Technology fund, which seems fair enough.</p>
+<p>Then you spot it in the Genomic Revolution fund. You’d understood the object of that particular exercise was to extend human life.</p>
+<p>“What’s it doing in there?”</p>
+<p>“It’s a hedge.”</p>
+</section>
+<section id="big-ideas" class="level2">
+<h2 class="anchored" data-anchor-id="big-ideas">Big ideas</h2>
+<p>By the time you get to the bit about the vehicle, you’re forty pages into DARK’s annual research report.</p>
+<p>The slide headed <em>Total addressable market</em> gives a figure suspiciously close to the entire population of the planet.</p>
+<p>“Yes,” says Mammon. “Everybody dies.”</p>
+<p>“I was going to ask about the word <em>annual</em>.”</p>
+<p>There’s a footnote to the estimate of repeat business.</p>
+<blockquote class="blockquote">
+<p>Based on a pilot study in Bethany.</p>
+</blockquote>
+<p>“How many people were in the study?”</p>
+<p>“Just Lazarus.”</p>
+<p>You turn the page.</p>
+<p>Apparently, every time cumulative production doubles, the unit cost of a Last Mile hearse falls by 20%.</p>
+<p>“When do you expect the next doubling?”</p>
+<p>“They’re building the other one now.”</p>
+<p>The following page deals with safety.</p>
+<p>“Who’s doing the independent safety assessment?”</p>
+<p>“The coroner.”</p>
+<p>“The technology has been there for some time,” he says. “The difficulty’s been getting people to trust it.”</p>
+<p>“How did you get round that?”</p>
+<p>“We changed the target demographic.”</p>
+<p>Most of the value, in any case, is in the autonomous ride-hailing network.</p>
+<p>“How do I hail one?”</p>
+<p>“Generally a relative does that for you.”</p>
+<p>In the interests of full disclosure, I have no position in Last Mile. I am, I suppose, a prospective customer.</p>
+</section>
+<section id="the-research-department" class="level2">
+<h2 class="anchored" data-anchor-id="the-research-department">The research department</h2>
+<p>Last Mile has applied for permission to operate on public roads in Hell. If it gets the licence, a share will be worth $666. Otherwise it’ll be worth precisely bugger all.</p>
+<p>The firm’s model gives the application a one in four chance of being turned down.</p>
+<p>“How did you arrive at a quarter?”</p>
+<p>“We’ve got forty-five inputs in the spreadsheet.”</p>
+<p>“Which one determines the probability of getting the licence?”</p>
+<p>“B7.”</p>
+<p>“And the other forty-four?”</p>
+<p>Mammon invites you to have a play.</p>
+<p>You increase the long-run risk-free rate from 4% to 400%. Column D gets a bit wider.</p>
+<p>For the purposes of the interview you’re welcome to take the quarter as given.</p>
+<p>The research department produces two figures. The <strong>price target</strong> is the mean of the simulated share prices. The <strong>bear case</strong> is the smallest price at which we’ve accounted for at least a quarter of the outcomes, starting at the bottom.</p>
+<p>For a million simulations we sort the prices and take the 250,000th.</p>
+<p>DARK makes the model freely available so that anybody can reproduce its results.</p>
+<p>“Has anybody managed it?”</p>
+<p>Mammon slides the two reports through the hatch.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Research</th>
+<th style="text-align: right;">Independent review</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Target</td>
+<td style="text-align: right;">$499.50</td>
+<td style="text-align: right;">$499.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bear case</td>
+<td style="text-align: right;">$666</td>
+<td style="text-align: right;">$0</td>
+</tr>
+</tbody>
+</table>
+<p>“Incidentally, Marketing have been on the phone about the bear case being rather better than the price target.”</p>
+<p>“Would they like you to check the figures?”</p>
+<p>“They’d like to lead with the 33% upside.”</p>
+<p><strong>What are the two population figures? Could both analysts have followed the instructions to the letter?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Inspect B7</strong>
+</summary>
+<p>The population mean is three quarters of $666, or <strong>$499.50</strong>.</p>
+<p>The population bear case is <strong>zero</strong>. A quarter of the probability is sitting right there at zero. We’ve been told to stop as soon as we’ve got a quarter.</p>
+<p>Now consider two very slightly different runs.</p>
+<pre class="text"><code>Failures       249,999      250,000
+Successes      750,001      750,000</code></pre>
+<p>In the first run the 250,000th entry is the first $666. In the second it’s the last zero.</p>
+<p>Changing one outcome moves the mean by about a fifteenth of a cent. It moves the bear case by the entire value of the company.</p>
+<p>Here’s the model in <a href="https://juliabayes.org/Wren.jl/">Wren</a>. We need the number of failed applications. We can save ourselves the bother of sorting a million zeroes and sixes.</p>
+<div id="2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Wren</span></span>
+<span id="cb2-2"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Distributions</span>: Binomial</span>
+<span id="cb2-3"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Random</span>: Xoshiro</span>
+<span id="cb2-4"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Printf</span></span>
+<span id="cb2-5"></span>
+<span id="cb2-6"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@wren</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fleet</span>(n, p)</span>
+<span id="cb2-7">    failures <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(n, p)</span>
+<span id="cb2-8">    target <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">666</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> failures) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> n</span>
+<span id="cb2-9">    bear <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> failures <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> n ? <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">666</span></span>
+<span id="cb2-10">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> (; target, bear)</span>
+<span id="cb2-11"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb2-12"></span>
+<span id="cb2-13">n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1_000_000</span></span>
+<span id="cb2-14">model <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fleet</span>(n, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>)</span>
+<span id="cb2-15"></span>
+<span id="cb2-16"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> k <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">249_999</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">250_000</span>)</span>
+<span id="cb2-17">    r <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return_value</span>(model, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">VarNamedTuple</span>(failures<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>k))</span>
+<span id="cb2-18">    <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%d   \$%.2f   \$%d</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, k, r.target, r.bear)</span>
+<span id="cb2-19"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>249999   $499.50   $666
+250000   $499.50   $0</code></pre>
+</div>
+</div>
+<p>I supplied the two counts to <code>return_value</code> so you could see exactly what each analyst did.</p>
+<p>“Right,” says Mammon. “And how often are two independent analysts going to be exactly one application apart?”</p>
+<p>Very seldom, I’d imagine.</p>
+<p>That wasn’t the question I was going to ask.</p>
+</details>
+</section>
+<section id="a-larger-computer" class="level2">
+<h2 class="anchored" data-anchor-id="a-larger-computer">A larger computer</h2>
+<p>Research has put in a purchase order for ten thousand graphics cards.</p>
+<p>“Are you confident that’ll have a material impact on earnings?”</p>
+<p>“Very.”</p>
+<p>“Last Mile’s?”</p>
+<p>Mammon turns the factsheet over. DARKK’s second largest holding has just received an order for ten thousand graphics cards.</p>
+<p>Both analysts use the same model with independent draws. They each run <img src="https://latex.codecogs.com/png.latex?n"> simulations, where <img src="https://latex.codecogs.com/png.latex?n"> is a multiple of four.</p>
+<p><strong>How often will they disagree on the bear case? Will a large enough simulation budget keep that probability below 1%?</strong></p>
+<details>
+<summary class="text-body mb-2">
+A hint from Research
+</summary>
+<p>What’s the probability that a fair coin comes up heads <em>more</em> than half the time in a very long run?</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Cancel the purchase order</strong>
+</summary>
+<p>Write <img src="https://latex.codecogs.com/png.latex?K"> for the number of failures.</p>
+<p>We report $666 if <img src="https://latex.codecogs.com/png.latex?K"> is strictly less than <img src="https://latex.codecogs.com/png.latex?n/4">. Call the probability of that happening <img src="https://latex.codecogs.com/png.latex?a">. For the two analysts to disagree, either the first reports $666 and the second zero, or vice versa.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AP(%5Ctext%7Bdisagree%7D)=2a(1-a).%0A"></p>
+<p>Let’s give Wren a random number generator this time and do a hundred thousand pairs of valuations.</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Distributions</span>: cdf, ccdf</span>
+<span id="cb4-2"></span>
+<span id="cb4-3"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">disagree</span>(n)</span>
+<span id="cb4-4">    a <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cdf</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(n, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>), n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">÷</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb4-5">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>a <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> a)</span>
+<span id="cb4-6"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb4-7"></span>
+<span id="cb4-8"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">check</span>(model, pairs)</span>
+<span id="cb4-9">    rng <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Xoshiro</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">666</span>)</span>
+<span id="cb4-10">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bear</span>() <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return_value</span>(model, rng).bear</span>
+<span id="cb4-11">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">count</span>(_ <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bear</span>() <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bear</span>(), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>pairs) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> pairs</span>
+<span id="cb4-12"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb4-13"></span>
+<span id="cb4-14"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Wren     %.6f</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">check</span>(model, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100_000</span>))</span>
+<span id="cb4-15"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Exact    %.9f"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">disagree</span>(n))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Wren     0.500410
+Exact    0.499999705</code></pre>
+</div>
+</div>
+<p>At a million simulations apiece we’re within a millionth of a coin toss.</p>
+<p>“Fine. Give them a billion.”</p>
+<p>The mean number of failures is <img src="https://latex.codecogs.com/png.latex?n/4">. The standard deviation is <img src="https://latex.codecogs.com/png.latex?%5Csqrt%7B3n%7D/4">. Standardise the count and the central limit theorem gives us</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7BK-n/4%7D%7B%5Csqrt%7B3n%7D/4%7D%0A%5Cxrightarrow%7Bd%7D%20N(0,1).%0A"></p>
+<p>We’ve put the bloody cutoff at zero on that scale. Half the limiting mass is on either side. So <img src="https://latex.codecogs.com/png.latex?a"> tends to a half, and <img src="https://latex.codecogs.com/png.latex?2a(1-a)"> tends to a half.</p>
+<p>“But the fraction of failures converges to a quarter.”</p>
+<p>It does. That’s why you’ve got such a good estimate of the mean.</p>
+<p>I can get the fraction of failures as close as you like to a quarter. Which side would you like it on?</p>
+</details>
+</section>
+<section id="independent-research" class="level2">
+<h2 class="anchored" data-anchor-id="independent-research">Independent research</h2>
+<p>Risk has been denied access to the spreadsheet.</p>
+<p>“Commercially sensitive?”</p>
+<p>“Somebody’s got it open.”</p>
+<p>“Can’t they download the copy on the website?”</p>
+<p>“That’s last year’s.”</p>
+<p>Risk knows how the simulator works, apart from the value in B7. Call that failure probability <img src="https://latex.codecogs.com/png.latex?p">. They put a uniform prior on it.</p>
+<p>Each review gets a single fresh run. Risk sees the number of failures and has to say what the <strong>population</strong> bear case is.</p>
+<p>There’s a new rule. Risk signs off on a figure if it has at least 99% posterior probability. If neither figure qualifies, the report goes in the bin.</p>
+<p>There’s a chap sitting next to the bin with a Bloomberg terminal.</p>
+<p>“Who’s he?”</p>
+<p>“He runs the inverse fund.”</p>
+<p><strong>Which counts get published?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Write the research note</strong>
+</summary>
+<p>After <img src="https://latex.codecogs.com/png.latex?k"> failures in <img src="https://latex.codecogs.com/png.latex?n"> simulations the posterior for <img src="https://latex.codecogs.com/png.latex?p"> is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cmathrm%7BBeta%7D(k+1,n-k+1).%0A"></p>
+<p>If <img src="https://latex.codecogs.com/png.latex?p"> is at least a quarter, the population bear case is zero. Otherwise it’s $666.</p>
+<p>So the posterior probability of zero is the area under that beta density to the <strong>right</strong> of a quarter.</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Distributions</span>: Beta</span>
+<span id="cb6-2"></span>
+<span id="cb6-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">support</span>(n, k) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ccdf</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Beta</span>(k <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> k <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>)</span>
+<span id="cb6-4"></span>
+<span id="cb6-5"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> k <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">248_990</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">249_999</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">250_000</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">251_010</span>)</span>
+<span id="cb6-6">    <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%d    %8.4f%%</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, k, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">support</span>(n, k))</span>
+<span id="cb6-7"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>248990      0.9830%
+249999     49.9386%
+250000     50.0307%
+251010     99.0155%</code></pre>
+</div>
+</div>
+<p>At 248,990 failures Risk is quite happy to put its name to a bear case of $666.</p>
+<p>We could search for the two cutoffs by trying different failure counts. There’s a nice trick here which we’ll want again in a minute.</p>
+<p>Take <img src="https://latex.codecogs.com/png.latex?n+1"> uniform random numbers and sort them. Look at number <img src="https://latex.codecogs.com/png.latex?k+1">.</p>
+<p>It has <img src="https://latex.codecogs.com/png.latex?k"> numbers below it and <img src="https://latex.codecogs.com/png.latex?n-k"> above. For it to land in a tiny interval about <img src="https://latex.codecogs.com/png.latex?p">, its density must therefore be proportional to</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap%5Ek(1-p)%5E%7Bn-k%7D.%0A"></p>
+<p>That’s precisely our posterior density, up to a constant.</p>
+<p>When is that number above a quarter? When <strong>at most <img src="https://latex.codecogs.com/png.latex?k"></strong> of the <img src="https://latex.codecogs.com/png.latex?n+1"> uniforms fall below a quarter.</p>
+<p>So to get Risk’s posterior probability of zero, we can ask for a binomial CDF with <strong>one extra trial</strong>.</p>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Distributions</span>: quantile</span>
+<span id="cb8-2"></span>
+<span id="cb8-3"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reports</span>(n)</span>
+<span id="cb8-4">    actual <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(n, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>)</span>
+<span id="cb8-5">    extra <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>)</span>
+<span id="cb8-6">    last_666 <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(extra, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.01</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb8-7">    first_zero <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(extra, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.99</span>)</span>
+<span id="cb8-8">    wrong <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cdf</span>(actual, last_666)</span>
+<span id="cb8-9">    right <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ccdf</span>(actual, first_zero <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb8-10">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> (; last_666, first_zero, wrong, right)</span>
+<span id="cb8-11"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb8-12"></span>
+<span id="cb8-13">r <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reports</span>(n)</span>
+<span id="cb8-14"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"\$666 up to     %d</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, r.last_666)</span>
+<span id="cb8-15"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"\$0 from        %d</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, r.first_zero)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$666 up to     248992
+$0 from        251008</code></pre>
+</div>
+</div>
+<p>The binomial quantile gives the first count where the CDF reaches the requested level. At the bottom end we want the last count still below 1%, so we step back one. There’s no tie here. With a quarter as the failure probability the CDF is a fraction with a power of two in the denominator. It can’t equal 1% exactly.</p>
+</details>
+</section>
+<section id="a-high-degree-of-conviction" class="level2">
+<h2 class="anchored" data-anchor-id="a-high-degree-of-conviction">A high degree of conviction</h2>
+<p>There’s a column in DARK’s stock list headed <em>Conviction</em>. It’s the price target divided by the current share price.</p>
+<p>As a researcher I find this rather appealing. You can nip out for lunch, do absolutely no work and come back twice as convinced.</p>
+<p>Risk uses the word in a slightly different sense.</p>
+<p>They start each review from scratch. Every run uses the same value of <img src="https://latex.codecogs.com/png.latex?p">, exactly a quarter. You know this. Risk doesn’t.</p>
+<p><strong>Of the reports Risk approves, how many are wrong? What happens as we give each analyst more simulations?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Read the small print</strong>
+</summary>
+<p>We know the right answer is zero. Every time Risk approves $666, it’s wrong.</p>
+<p>We can work out exactly how often the count falls in each of the two publication regions.</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1">issued <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> r.wrong <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> r.right</span>
+<span id="cb10-2"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Issued     %8.4f%%</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> issued)</span>
+<span id="cb10-3"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Wrong      %8.4f%%"</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> r.wrong <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> issued)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Issued       1.9980%
+Wrong       49.8868%</code></pre>
+</div>
+</div>
+<p><strong>Just under half the published reports are wrong.</strong></p>
+<p>Marketing have circled the first figure.</p>
+<p>“Can we say the research we publish is in the top 2%?”</p>
+<p>“Of what?”</p>
+<p>They’ll get back to you.</p>
+<p>Mammon would like to know what happens to the second figure if we give Research a bigger computer.</p>
+<p>You ask to borrow a ruler.</p>
+<p>He lends you the one they used for the chart in reception.</p>
+<p>“Have you got one that starts at zero?”</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Borrow a ruler</strong>
+</summary>
+<p>Draw a line of length one.</p>
+<p>Starting from the left, mark off a piece for each possible number of failures in a run. The length of piece <img src="https://latex.codecogs.com/png.latex?k"> is the probability of getting exactly <img src="https://latex.codecogs.com/png.latex?k"> failures when B7 is a quarter.</p>
+<p>Drop a point uniformly on the line and tell me which piece you landed in. You’ve just simulated <img src="https://latex.codecogs.com/png.latex?K">.</p>
+<p>Now leave your finger there.</p>
+<p>Risk’s posterior probability of a zero bear case is the probability of getting at most <img src="https://latex.codecogs.com/png.latex?k"> failures with <strong>one extra trial</strong>.</p>
+<p>Suppose we had fewer than <img src="https://latex.codecogs.com/png.latex?k"> failures before the extra trial. We’re fine whatever happens on that last go.</p>
+<p>If we had exactly <img src="https://latex.codecogs.com/png.latex?k">, we need the last application to succeed. That’s a three in four chance.</p>
+<p>So Risk’s answer is the length of all the pieces before yours, plus three quarters of your piece.</p>
+<p><strong>Move your finger three quarters of the way along your piece.</strong></p>
+<p>The number you’re pointing at is now Risk’s posterior probability of a zero bear case.</p>
+<p>How far did you have to move?</p>
+<p>At most the length of the biggest piece. For <img src="https://latex.codecogs.com/png.latex?n"> a multiple of four that’s the piece at <img src="https://latex.codecogs.com/png.latex?n/4">. Stirling’s formula gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AP(K=n/4)%5Csim%5Csqrt%7B%5Cfrac%7B8%7D%7B3%5Cpi%20n%7D%7D.%0A"></p>
+<p>It shrinks to zero. You started at a uniform point and I’ve barely moved you. Risk’s posterior probability converges in distribution to <strong>a uniform random variable</strong>.</p>
+<p>The leftmost 1% of the ruler approves $666. The rightmost 1% approves zero. The rest goes in the bin.</p>
+<p>In the limit we publish <strong>2%</strong> of reports and get <strong>half</strong> of them wrong.</p>
+<p>“What if we required 99.9%?”</p>
+<p>You’d save a fair bit on paper.</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Hear Risk’s objection</strong>
+</summary>
+<p>“I’d quite like to try drawing a fresh value for B7 from our prior for each review.”</p>
+<p>By all means.</p>
+<p>For each failure count that makes it into print, Risk now has at most a 1% chance of being wrong, conditional on that count. Take a weighted average over the counts that get published. You’re still at or below 1%.</p>
+<p>So what did we do to them?</p>
+<p>We ran the entire experiment at a single value of <img src="https://latex.codecogs.com/png.latex?p">. It’s the one value where an arbitrarily small reduction in the failure probability adds $666 to the bear case.</p>
+<p>Risk’s prior gives that exact value probability zero.</p>
+<p>“Well, it gives every exact value probability zero.”</p>
+<p>Quite. I wouldn’t normally lose any sleep over that.</p>
+<p>I would, however, be interested to hear how the investment team fills in a spreadsheet.</p>
+</details>
+</section>
+<section id="a-word-with-the-analyst" class="level2">
+<h2 class="anchored" data-anchor-id="a-word-with-the-analyst">A word with the analyst</h2>
+<p>“Do you reckon there’s even a one in a hundred chance somebody just typed <code>25%</code> into B7?”</p>
+<p>Risk is prepared to concede that there is.</p>
+<p>They put 1% of their prior probability on exactly a quarter and spread the other 99% uniformly between zero and one.</p>
+<p>Research resubmits the run with <strong>248,990 failures</strong>.</p>
+<p><strong>Does Risk still approve it? Given enough simulations, will Risk now settle on the right answer?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Allow for a human being</strong>
+</summary>
+<p>We’ve got two models for how B7 got there.</p>
+<p>If somebody typed in a quarter, the failure count is binomial. If we drew <img src="https://latex.codecogs.com/png.latex?p"> uniformly, the count is beta-binomial with both shape parameters equal to one.</p>
+<p>Under the first model we know the bear case is zero. Under the second we’ve already written <code>support</code> to tell us how likely that is.</p>
+<p>Give Wren both explanations. Condition on the count and evaluate the model once for each value of <code>fixed</code>.</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Distributions</span>: Bernoulli, BetaBinomial</span>
+<span id="cb12-2"></span>
+<span id="cb12-3"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@wren</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">review</span>(n, prior)</span>
+<span id="cb12-4">    fixed <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Bernoulli</span>(prior)</span>
+<span id="cb12-5">    failures <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> (fixed ? <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(n, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">BetaBinomial</span>(n, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb12-6">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> fixed ? <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">support</span>(n, failures)</span>
+<span id="cb12-7"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb12-8"></span>
+<span id="cb12-9"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">revise</span>(n, k)</span>
+<span id="cb12-10">    file <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">review</span>(n, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.01</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|</span> (; failures<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>k)</span>
+<span id="cb12-11">    runs <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">simulate</span>(file, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">VarNamedTuple</span>(; fixed))</span>
+<span id="cb12-12">            for fixed <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (<span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">true</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">false</span>)]</span>
+<span id="cb12-13">    w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exp</span>.(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">logjoint</span>.(runs))</span>
+<span id="cb12-14">    w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">./=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(w)</span>
+<span id="cb12-15">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return_value</span>.(runs))</span>
+<span id="cb12-16"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb12-17"></span>
+<span id="cb12-18"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> k <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">248_990</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">250_000</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">251_010</span>)</span>
+<span id="cb12-19">    <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%d    %8.4f%%    %8.4f%%</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, k,</span>
+<span id="cb12-20">            <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">support</span>(n, k), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">revise</span>(n, k))</span>
+<span id="cb12-21"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>248990      0.9830%     38.5831%
+250000     50.0307%     95.1516%
+251010     99.0155%     99.3899%</code></pre>
+</div>
+</div>
+<p>Each call to <code>simulate</code> gives us two useful things. <code>logjoint</code> includes the prior probability of the explanation and the likelihood of the count. <code>return_value</code> gives us the probability of a zero bear case <em>within</em> that explanation.</p>
+<p>Normalise the weights and take the weighted average.</p>
+<p>At 248,990 failures the probability of zero has gone from <strong>0.98% to 38.58%</strong>. There goes the research note.</p>
+<p>The chap by the bin catches it before it hits the bottom.</p>
+<div id="14" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="https://juliabayes.org/news/posts/2026-12-19-terminal-value/index_files/figure-html/cell-8-output-1.svg" class="img-fluid figure-img" alt="Posterior probability of a zero bear case against the excess failure count. At 1,010 fewer failures than expected, allowing a one per cent prior chance of a hard-coded quarter raises the probability from about one per cent to 39 per cent."></p>
+</figure>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Give Research the bigger computer</strong>
+</summary>
+<p>Under the uniform prior every failure count from zero to <img src="https://latex.codecogs.com/png.latex?n"> is equally likely.</p>
+<p>Remember the <img src="https://latex.codecogs.com/png.latex?n+1"> uniform random numbers we sorted earlier? Pick one to be <img src="https://latex.codecogs.com/png.latex?p"> and count how many of the others fall below it. That’s our failure count. The one we picked is equally likely to occupy any of the <img src="https://latex.codecogs.com/png.latex?n+1"> places.</p>
+<p>At a fixed quarter, most of the probability sits in a much narrower range around <img src="https://latex.codecogs.com/png.latex?n/4">.</p>
+<p>Suppose the analysts offer to give us a thousand times as many draws. This time I’d take them up on it.</p>
+<p>Let’s put a number on that.</p>
+<p>Put a window of radius <img src="https://latex.codecogs.com/png.latex?n%5E%7B2/3%7D"> around <img src="https://latex.codecogs.com/png.latex?n/4">. That’s wide compared with <img src="https://latex.codecogs.com/png.latex?%5Csqrt%20n"> and narrow compared with <img src="https://latex.codecogs.com/png.latex?n">.</p>
+<p>At a fixed quarter the variance of the count is <img src="https://latex.codecogs.com/png.latex?3n/16">. By Chebyshev’s inequality, the probability of missing the window is at most</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B3n/16%7D%7Bn%5E%7B4/3%7D%7D=%5Cfrac3%7B16n%5E%7B1/3%7D%7D.%0A"></p>
+<p>Under the uniform prior the probability of landing inside the window is at most</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B2n%5E%7B2/3%7D+1%7D%7Bn+1%7D.%0A"></p>
+<p>Both numbers tend to zero.</p>
+<p>Now take a particular count <img src="https://latex.codecogs.com/png.latex?k"> inside the window. Write <img src="https://latex.codecogs.com/png.latex?b_k"> for its probability at a fixed quarter. The posterior odds in favour of the uniform explanation are</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A99%5C,%5Cfrac%7B1/(n+1)%7D%7Bb_k%7D.%0A"></p>
+<p>The posterior probability of that explanation is at most those odds.</p>
+<p>When we average over runs at a fixed quarter, we multiply by <img src="https://latex.codecogs.com/png.latex?b_k">. Rather nicely, that cancels the denominator.</p>
+<p>So inside the window the total contribution to the average is at most 99 times our second bound. Outside, even if we gave the uniform explanation the whole posterior, we’d get at most our first bound.</p>
+<p>The expected posterior weight on the uniform explanation goes to zero. By Markov’s inequality, so does the chance it retains more than any fixed positive amount.</p>
+<p>Risk will put arbitrarily close to all its probability on <strong>zero</strong>, with probability tending to one.</p>
+<p>“Could we have done this any more cheaply?”</p>
+<p>“Yes. Click on B7 and have a look at the formula bar.”</p>
+<p>Somebody’s finally closed the spreadsheet.</p>
+<p>B7 contains <code>25%</code>.</p>
+<p>There’s a little red triangle in the corner of the cell. You hover over it.</p>
+<blockquote class="blockquote">
+<p>Management guidance.</p>
+</blockquote>
+<p>“Last Mile’s?”</p>
+<p>“Ours.”</p>
+</details>
+</section>
+<section id="a-modest-research-budget" class="level2">
+<h2 class="anchored" data-anchor-id="a-modest-research-budget">A modest research budget</h2>
+<p>“Congratulations,” says Mammon. “You’ve passed the telephone interview.”</p>
+<p>He puts the receiver down and slides the glass up about six inches.</p>
+<p>“Now for the final round.”</p>
+<p>The investment committee has been through the accounts.</p>
+<p>“Last year we gave Research a million simulations per valuation and you couldn’t even tell us whether the bear case was zero or $666.”</p>
+<p>“How many have you budgeted for this year?”</p>
+<p>“One.”</p>
+<p>“Per analyst?”</p>
+<p>“On average.”</p>
+<p>This time Research can put any failure probability <img src="https://latex.codecogs.com/png.latex?p"> in B7. You don’t get to see it. All you’ve got is a button which runs the simulator once. Each press gives you a failure with probability <img src="https://latex.codecogs.com/png.latex?p"> and a success otherwise, independently.</p>
+<p>You can toss as many of your own coins as you like for free. Decide how many times you’re going to press the button before you see any results. You’re quite welcome to go home without pressing it.</p>
+<p>Mammon wants an <strong>unbiased estimate</strong> of the population bear case. Call your estimate <img src="https://latex.codecogs.com/png.latex?Y">, in dollars. Averaged over your coins and the simulator, it has to give</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE_p%5BY%5D=%0A%5Cbegin%7Bcases%7D%0A666%20&amp;%20p%3C1/4,%5C%5C%0A0%20&amp;%20p%5Cge1/4.%0A%5Cend%7Bcases%7D%0A"></p>
+<p>The same bit of code has to work for <strong>every</strong> <img src="https://latex.codecogs.com/png.latex?p">.</p>
+<p>“Any restrictions on what I can put in the report?”</p>
+<p>“Well, obviously the share price can’t be negative.”</p>
+<p><strong>Can you do it?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Give the obvious answer</strong>
+</summary>
+<p>No.</p>
+<p>Set B7 to a quarter. Your estimate has to average to zero. If it’s non-negative, it has to be zero almost surely.</p>
+<p>Now change B7 to a fifth.</p>
+<p>What sequence of successes and failures could you possibly see that you couldn’t have seen at a quarter?</p>
+<p>Every finite sequence had positive probability at a quarter. And we haven’t done anything to your coins.</p>
+<p>So you’re still going to report zero almost surely. You’re $666 short.</p>
+<p>You can have the million simulations back if you like. It won’t help.</p>
+</details>
+</section>
+<section id="the-short-book" class="level2">
+<h2 class="anchored" data-anchor-id="the-short-book">The short book</h2>
+<p>“Can I give you a negative number?”</p>
+<p>Mammon consults the prospectus.</p>
+<p>“The fund’s long only.”</p>
+<p>“I know. I’m asking about the research department.”</p>
+<p>He runs his finger down the page.</p>
+<p>“Apparently you can.”</p>
+<p><strong>One call on average. Can you do it now?</strong></p>
+<details>
+<summary class="text-body mb-2">
+A hint from the research department
+</summary>
+<p>If I owe you the sum of ten amounts, I can pick one of them uniformly at random and pay you ten times that amount.</p>
+<p>What if I owe you the sum of all the <em>revisions</em> to a price target?</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Issue a correction</strong>
+</summary>
+<p>Imagine we start with a bear case of zero. We run a few simulations and issue a new figure. We run some more and issue another one.</p>
+<p>Each time, write down how much we changed our minds by.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Report</th>
+<th style="text-align: right;">Bear case</th>
+<th style="text-align: right;">Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Initial</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">First</td>
+<td style="text-align: right;">$666</td>
+<td style="text-align: right;">+$666</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Second</td>
+<td style="text-align: right;">$666</td>
+<td style="text-align: right;">$0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Third</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">−$666</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fourth</td>
+<td style="text-align: right;">$666</td>
+<td style="text-align: right;">+$666</td>
+</tr>
+</tbody>
+</table>
+<p>Add the revisions and you get the latest figure.</p>
+<p>I want to pick <strong>one</strong> row at random, calculate just that revision and divide it by the probability of picking the row.</p>
+<p>There are two slight issues.</p>
+<ol type="1">
+<li>I’d like to have infinitely many rows.</li>
+<li>We spent most of the telephone interview establishing that the bear case doesn’t settle down.</li>
+</ol>
+<p>Let’s deal with the second one first.</p>
+<p>At revision <img src="https://latex.codecogs.com/png.latex?j"> we’ll have <img src="https://latex.codecogs.com/png.latex?n_j=4j%5E4"> simulations in total. We’ll only quote $666 if the fraction of failures is at most</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac14-%5Cfrac1%7B4j%7D.%0A"></p>
+<p>“Why have you moved the goalposts?”</p>
+<p>I have a reasonably good idea what happens if I leave them where they are.</p>
+<p>The gap shrinks to zero. If the true failure rate is below a quarter, the cutoff will eventually be above it.</p>
+<p>At exactly a quarter, though, the gap is <img src="https://latex.codecogs.com/png.latex?j%5E3"> failures. The standard deviation of the count is only <img src="https://latex.codecogs.com/png.latex?%5Csqrt%7B3%7D%5C,j%5E2/2">. We’re getting further and further away in standard deviations.</p>
+<p>Write <img src="https://latex.codecogs.com/png.latex?A_j=1"> if we quote $666 and zero otherwise. In terms of the failure count <img src="https://latex.codecogs.com/png.latex?K_j">,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AA_j=%5Cmathbf%7B1%7D%5C%7BK_j%5Cle%20j%5E4-j%5E3%5C%7D.%0A"></p>
+<p>Set <img src="https://latex.codecogs.com/png.latex?A_0=0">.</p>
+<p>Now for the budget.</p>
+<p>Toss a fair coin until you get a head. If it takes <img src="https://latex.codecogs.com/png.latex?j"> tosses, draw uniformly from a hat of tickets numbered 1 to <img src="https://latex.codecogs.com/png.latex?n_j">.</p>
+<p>Unless you get ticket number one, report zero and go home.</p>
+<p>“How often do I get to go home?”</p>
+<p>About 87.06% of the time.</p>
+<p>On ticket number one, run all <img src="https://latex.codecogs.com/png.latex?n_j"> simulations. Use the first <img src="https://latex.codecogs.com/png.latex?n_%7Bj-1%7D"> of them for the previous report. You’ve got both figures for the price of the later one.</p>
+<p>The chance of doing this particular job is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aq_j=%5Cfrac%7B2%5E%7B-j%7D%7D%7Bn_j%7D.%0A"></p>
+<p>So the expected number of calls is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Csum_%7Bj%5Cge1%7Dq_j%20n_j=%5Csum_%7Bj%5Cge1%7D2%5E%7B-j%7D=1.%0A"></p>
+<p>Send Mammon the following number.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AY=666%5C,%5Cfrac%7BA_j-A_%7Bj-1%7D%7D%7Bq_j%7D.%0A"></p>
+<p>For the moment, suppose we pay zero on every job above level <img src="https://latex.codecogs.com/png.latex?J">. Call the result <img src="https://latex.codecogs.com/png.latex?Y_J">.</p>
+<p>When we average over jobs, the <img src="https://latex.codecogs.com/png.latex?q_j"> in the denominator cancels the chance of getting the job. All the intermediate reports cancel in pairs.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE_p%5BY_J%5D=666%5C,P_p(A_J=1).%0A"></p>
+<p>“Take <img src="https://latex.codecogs.com/png.latex?J"> to infinity and we’re done?”</p>
+<p>I’d quite like to check that I’m allowed to add up the payments in that order. I’ve worked here long enough to have a healthy suspicion of the difference between two infinite sums.</p>
+</details>
+</section>
+<section id="a-call-from-risk" class="level2">
+<h2 class="anchored" data-anchor-id="a-call-from-risk">A call from Risk</h2>
+<p>“You joined us this morning,” says Mammon.</p>
+<p>“It feels longer.”</p>
+<p>Risk would like to know whether the variance is finite.</p>
+<p>“Of the estimate or the amount of work?”</p>
+<p>“Both. And whilst you’re at it, all the higher moments as well.”</p>
+<p><strong>Can you give them the lot?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Sign the declaration</strong>
+</summary>
+<p>Fix <img src="https://latex.codecogs.com/png.latex?p">.</p>
+<p>If it’s at least a quarter, the cutoff is at least <img src="https://latex.codecogs.com/png.latex?1/(4j)"> below it.</p>
+<p>If it’s less than a quarter, wait until the gap between <img src="https://latex.codecogs.com/png.latex?p"> and a quarter is at least <img src="https://latex.codecogs.com/png.latex?2/(4j)">. From then on the cutoff is at least <img src="https://latex.codecogs.com/png.latex?1/(4j)"> above <img src="https://latex.codecogs.com/png.latex?p">.</p>
+<p>Either way, for all sufficiently large <img src="https://latex.codecogs.com/png.latex?j">, Hoeffding’s inequality bounds the probability of getting the bear case wrong by</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5Cexp%5Cleft(-2n_j%5Cleft(%5Cfrac1%7B4j%7D%5Cright)%5E2%5Cright)%0A&amp;=e%5E%7B-j%5E2/2%7D.%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Now here’s the nice bit. For us to send Mammon a non-zero estimate, <strong>two successive reports have to disagree</strong>.</p>
+<p>At least one of them must be wrong. So for large enough <img src="https://latex.codecogs.com/png.latex?j">,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AP_p(A_j%5Cne%20A_%7Bj-1%7D)%5Cle2e%5E%7B-(j-1)%5E2/2%7D.%0A"></p>
+<p>We don’t need independence. Every simulation in the earlier report appears in the later one.</p>
+<p>Take any positive integer <img src="https://latex.codecogs.com/png.latex?r">. On a change of mind the absolute payment is <img src="https://latex.codecogs.com/png.latex?666/q_j">. Multiply its <img src="https://latex.codecogs.com/png.latex?r">th power by the chance of selecting the job and the chance of changing our minds.</p>
+<p>The contribution to the <img src="https://latex.codecogs.com/png.latex?r">th absolute moment is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A666%5Er%20q_j%5E%7B1-r%7DP_p(A_j%5Cne%20A_%7Bj-1%7D).%0A"></p>
+<p>The reciprocal of <img src="https://latex.codecogs.com/png.latex?q_j"> grows like a power of <img src="https://latex.codecogs.com/png.latex?j"> times <img src="https://latex.codecogs.com/png.latex?2%5Ej">. For any fixed <img src="https://latex.codecogs.com/png.latex?r">, that exponential in <strong>minus <img src="https://latex.codecogs.com/png.latex?j"> squared</strong> beats the lot.</p>
+<p>So the sum is finite. In particular, taking <img src="https://latex.codecogs.com/png.latex?r=1"> settles the question about adding up the payments. The chance of a wrong report tends to zero, so the limit gives exactly the bear case, even at a quarter.</p>
+<p>As for the number of calls, its <img src="https://latex.codecogs.com/png.latex?r">th moment is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Csum_%7Bj%5Cge1%7D2%5E%7B-j%7D(4j%5E4)%5E%7Br-1%7D,%0A"></p>
+<p>which is finite as well.</p>
+<p>“Lovely. How much can we lose?”</p>
+<p>That was a very good question to ask <em>before</em> signing the declaration.</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Give Risk a number</strong>
+</summary>
+<p>Let’s give Wren the whole procedure.</p>
+<p><code>Geometric(0.5)</code> counts the tails before the first head. We draw the failure counts in two independent blocks so that we can reconstruct both reports. Only the simulator gets to use <code>p</code>.</p>
+<p>The proof allows arbitrarily large jobs. In Julia we use big integers for the payment and check that the requested number of calls fits in an <code>Int</code>.</p>
+<div id="16" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Wren</span>, <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Printf</span></span>
+<span id="cb14-2"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Distributions</span>: Binomial, DiscreteUniform, Geometric, cdf</span>
+<span id="cb14-3"></span>
+<span id="cb14-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">budget</span>(j) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Int</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">big</span>(j)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)</span>
+<span id="cb14-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bullish</span>(j, k) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> j <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&amp;&amp;</span> k <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> j<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> j<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span></span>
+<span id="cb14-6"></span>
+<span id="cb14-7"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@wren</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">research</span>(p)</span>
+<span id="cb14-8">    tails <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Geometric</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>)</span>
+<span id="cb14-9">    j <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> tails <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb14-10">    n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">budget</span>(j)</span>
+<span id="cb14-11">    ticket <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">DiscreteUniform</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, n)</span>
+<span id="cb14-12">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> ticket <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb14-13">        m <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">budget</span>(j <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb14-14">        early <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(m, p)</span>
+<span id="cb14-15">        late <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> m, p)</span>
+<span id="cb14-16">        change <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bullish</span>(j, early <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> late) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bullish</span>(j <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, early)</span>
+<span id="cb14-17">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> (; calls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>n, estimate<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">big</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span>j <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">666</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> change)</span>
+<span id="cb14-18">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb14-19">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> (; calls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, estimate<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">big</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>))</span>
+<span id="cb14-20"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb14-21"></span>
+<span id="cb14-22">desk <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">research</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>)</span>
+<span id="cb14-23"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> early <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">55</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">54</span>)</span>
+<span id="cb14-24">    draws <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">VarNamedTuple</span>(; tails<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, ticket<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, early, late<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">193</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>early)</span>
+<span id="cb14-25">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">println</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return_value</span>(desk, draws))</span>
+<span id="cb14-26"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(calls = 1024, estimate = 0)
+(calls = 1024, estimate = -10911744)</code></pre>
+</div>
+</div>
+<p>I’ve supplied two particular runs. Both analysts got their first head on toss four and drew ticket one. Both had <strong>193 failures in 1,024 simulations</strong>.</p>
+<p>The third report uses the first 324 simulations. It allows 54 failures. The fourth allows 192.</p>
+<p>Move a single failure from the first block to the second. The third report goes from zero to $666. The fourth stays at zero.</p>
+<p>That gives us a downward revision of $666 on a job we pick once in 16,384 attempts.</p>
+<p><strong>Minus $10,911,744.</strong></p>
+<p>“Shall I put that down as the maximum loss?”</p>
+<p>“I just picked four because the answer fitted on the screen.”</p>
+</details>
+</section>
+<section id="a-hard-limit" class="level2">
+<h2 class="anchored" data-anchor-id="a-hard-limit">A hard limit</h2>
+<p>IT has quite reasonably asked why somebody who was given a budget of one simulation has just requisitioned 1,024.</p>
+<p>You explain.</p>
+<p>They’ve put a limit of a million calls on each valuation. If the requested number exceeds the limit, the job is rejected and the system records a zero.</p>
+<p>B7 is now <strong>24%</strong>.</p>
+<p><strong>How often does the limit bite? What’s the new expected estimate?</strong></p>
+<details>
+<summary class="text-body mb-2">
+<strong>Open a support ticket</strong>
+</summary>
+<p>The last job they’ll let us run is number 22. It needs 937,024 calls. Number 23 needs 1,119,364.</p>
+<p>Even if every subsequent hat were as small as hat 23, the chance of rejecting a job would be at most</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac1%7Bn_%7B23%7D%7D%5Csum_%7Bj%3E22%7D2%5E%7B-j%7D%0A=%5Cfrac%7B2%5E%7B-22%7D%7D%7Bn_%7B23%7D%7D.%0A"></p>
+<p>Fewer than <strong>one in four trillion</strong>.</p>
+<p>“Can we call that negligible?”</p>
+<p>Let’s see.</p>
+<p>We already worked out what happens when we only pay for the first <img src="https://latex.codecogs.com/png.latex?J"> possible revisions. Their contributions add up to the expected value of report <img src="https://latex.codecogs.com/png.latex?J">.</p>
+<p>So all we need is the chance that report 22 comes out at $666. No need to sit here and wait for a job to get rejected.</p>
+<div id="18" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">capped</span>(j, p)</span>
+<span id="cb16-2">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">666</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cdf</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Binomial</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">budget</span>(j), p), j<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> j<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb16-3"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb16-4"></span>
+<span id="cb16-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">job</span>(j) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span>j <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">budget</span>(j)</span>
+<span id="cb16-6"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"No calls      %.2f%%</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(job, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>)))</span>
+<span id="cb16-7"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Rejected      %.5g</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(job, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">23</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>))</span>
+<span id="cb16-8"></span>
+<span id="cb16-9"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> j <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">24</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">25</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">26</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>)</span>
+<span id="cb16-10">    <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@printf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%9d calls   \$%10.6f</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">budget</span>(j), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">capped</span>(j, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.24</span>))</span>
+<span id="cb16-11"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>No calls      87.06%
+Rejected      1.8483e-13
+
+   640000 calls   $  0.000924
+   937024 calls   $  0.663564
+  1327104 calls   $ 87.068196
+  1562500 calls   $333.291980
+  1827904 calls   $591.711312
+  3240000 calls   $666.000000</code></pre>
+</div>
+</div>
+<p>I stopped the two probability sums at 60. The chance of even needing a 61st coin toss is <img src="https://latex.codecogs.com/png.latex?2%5E%7B-60%7D">.</p>
+<p>With B7 at 24% the population bear case is <strong>$666</strong>. With the limit in place the expected estimate rounds to <strong>66 cents</strong>.</p>
+<div id="20" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="https://juliabayes.org/news/posts/2026-12-19-terminal-value/index_files/figure-html/cell-11-output-1.svg" class="img-fluid figure-img" alt="The capped mean rises in steps from zero to 666 dollars. As the failure rate increases from 23% to 24.5%, the steps move to much larger budgets. A million calls gives about 66 cents at 24%."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The grey line marks IT’s limit. The mean changes only when the limit lets another job through. The closer B7 gets to a quarter from below, the longer we have to wait for the cutoff to get past it.</p>
+<p>IT closes the ticket.</p>
+<blockquote class="blockquote">
+<p>Fewer than one job in a trillion affected.</p>
+</blockquote>
+</details>
+</section>
+<section id="procurement" class="level2">
+<h2 class="anchored" data-anchor-id="procurement">Procurement</h2>
+<p>IT has agreed to lift the limit. Procurement has renegotiated the contract.</p>
+<p>Previously a simulation cost a dollar. The first one will now cost a cent. Each subsequent call on the same job will cost 0.01% more than the previous one. The price resets for each valuation.</p>
+<p>“You can start again from scratch,” says Mammon. “Pick any distribution you like for the number of calls.”</p>
+<p>He’ll even waive the budget of one. All he wants is an unbiased estimate for every B7 and finite variance when B7 is a quarter.</p>
+<p><strong>Can you get the expected bill below a dollar? What if you negotiate a smaller increase?</strong></p>
+<details>
+<summary class="text-body mb-2">
+A hint from Procurement
+</summary>
+<p>If I turn B7 down a tiny bit, how much more likely can any particular sequence of a million results become?</p>
+<p>What about a sequence of <img src="https://latex.codecogs.com/png.latex?N"> results?</p>
+</details>
+<details>
+<summary class="text-body mb-2">
+<strong>Read the contract</strong>
+</summary>
+<p>Write <img src="https://latex.codecogs.com/png.latex?r"> for the multiplier. We’ve agreed to <img src="https://latex.codecogs.com/png.latex?r=1.0001">, but anything strictly bigger than one will do.</p>
+<p>The bill for <img src="https://latex.codecogs.com/png.latex?N"> calls, in cents, is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7Br%5EN-1%7D%7Br-1%7D.%0A"></p>
+<p>Suppose the expected bill is finite. Then <img src="https://latex.codecogs.com/png.latex?E%5Br%5EN%5D"> is finite.</p>
+<p>Set B7 to a quarter and run your new procedure. Keep the entire record, including your private coin tosses, the number of calls and the result of each one.</p>
+<p>Now turn B7 down to <img src="https://latex.codecogs.com/png.latex?p">, just below a quarter.</p>
+<p>What’s the likelihood ratio for that record?</p>
+<ul>
+<li>The coins and the choice of <img src="https://latex.codecogs.com/png.latex?N"> cost us a factor of one.</li>
+<li>Each failure costs us a factor of <img src="https://latex.codecogs.com/png.latex?4p">, less than one.</li>
+<li>Each success gives us a factor of <img src="https://latex.codecogs.com/png.latex?(1-p)/(3/4)">, just above one.</li>
+</ul>
+<p>Call the product <img src="https://latex.codecogs.com/png.latex?L_p">. The most favourable record would be <img src="https://latex.codecogs.com/png.latex?N"> successes.</p>
+<p>Choose <img src="https://latex.codecogs.com/png.latex?p"> close enough to a quarter that even a success gives us at most <img src="https://latex.codecogs.com/png.latex?%5Csqrt%20r">. Then for <strong>every</strong> record,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AL_p%5Cle%20r%5E%7BN/2%7D.%0A"></p>
+<p>We want the expectation of the estimate at the new setting. We can take it at the old setting and weight each record by <img src="https://latex.codecogs.com/png.latex?L_p">.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE_p%5BY%5D=E_%7B1/4%7D%5BYL_p%5D.%0A"></p>
+<p>For any particular finite record, <img src="https://latex.codecogs.com/png.latex?L_p"> goes to one as <img src="https://latex.codecogs.com/png.latex?p"> approaches a quarter. Can we take that limit inside the expectation?</p>
+<p>Well, <img src="https://latex.codecogs.com/png.latex?%7CYL_p%7C"> is bounded by <img src="https://latex.codecogs.com/png.latex?%7CY%7Cr%5E%7BN/2%7D">. By Cauchy–Schwarz the expectation of that bound is at most</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Csqrt%7BE_%7B1/4%7D%5BY%5E2%5D%7D%5C,%5Csqrt%7BE%5Br%5EN%5D%7D.%0A"></p>
+<p>Risk asked for the first factor to be finite. Procurement asked for the second.</p>
+<p>So yes, by dominated convergence,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bp%5Cuparrow1/4%7D%20E_p%5BY%5D=E_%7B1/4%7D%5BY%5D.%0A"></p>
+<p>The left-hand side is $666. The right-hand side is zero.</p>
+<p><strong>The expected bill is infinite.</strong></p>
+<p>We didn’t use a single detail of the estimator we built. We didn’t even use the figure of 0.01%.</p>
+<p>“How much were we spending per valuation under the old contract?”</p>
+<p>“A dollar.”</p>
+<p>“And what have we told the board?”</p>
+<p>“That we’ve cut the cost of the first simulation by 99%.”</p>
+</details>
+<p>On the way out you spot a framed copy of DARKK’s very first research note.</p>
+<p>“Isn’t that the five-year price target you gave me five years ago?”</p>
+<p>“We’ve updated it.”</p>
+<p>“What’s changed?”</p>
+<p>“The five years.”</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Wren</category>
+  <guid>https://juliabayes.org/news/posts/2026-12-19-terminal-value/</guid>
+  <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Announcing Wren.jl</title>
+  <dc:creator>Penelope Yong</dc:creator>
+  <link>https://juliabayes.org/news/posts/2026-12-01-announcing-wren/</link>
+  <description><![CDATA[ 
+
+Skip to main content
+
+
+
+
+<p>We are very excited to announce <a href="https://juliabayes.org/Wren.jl">Wren.jl</a>, a new library for probabilistic programming in Julia.</p>
+<p>If you’re not familiar with probabilistic programming in general, the Wren docs contain <a href="https://juliabayes.org/Wren.jl/stable/tutorials/beginner/">a thorough introduction to the underlying concepts</a>, which you can read before coming back to this!</p>
+<p>On the surface, Wren’s syntax looks and feels similar to typical PPLs. Much of the underlying machinery has come directly from ideas which my colleagues and I came up with for the <a href="https://turinglang.org">Turing.jl ecosystem</a>. However, many of its components have been (re)built with the aim of improving performance, including AD via <a href="https://github.com/EnzymeAD/Enzyme.jl">Enzyme.jl</a>, and potential acceleration on GPUs via <a href="https://github.com/EnzymeAD/Reactant.jl">Reactant.jl</a>. Wren also utilises a two-stage compilation process, heavily inspired by <a href="https://github.com/cscherrer/Tilde.jl">Tilde.jl</a>, that enables some level of introspection and static analysis of models.</p>
+<p>Some of this might understandably feel a little opaque. So, let’s walk through a fairly simple model, expanding on it as we go along in order to introduce some of the new functionality that Wren provides.</p>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<p>We’re going to write a Bayesian multinomial regression model for classifying the MNIST digits dataset.</p>
+<p>Let’s set up our data first:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A note about the MLDatasets version
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>As of the time of writing of this post, due to <a href="https://github.com/quinnj/JSON3.jl/issues/330">various compatibility conflicts involving JSON3.jl</a>, the newest versions of MLDatasets and Reactant cannot be loaded together. This should hopefully be fixed soon, and we will update the blog post when this happens. However, in the meantime, this post uses <a href="https://github.com/penelopeysm/MLDatasets.jl">a temporary fork of MLDatasets</a> to circumvent this. If you are trying to run this code you should also use this fork.</p>
+</div>
+</div>
+</div>
+<div id="2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">MLDatasets</span>: MNIST</span>
+<span id="cb1-2"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">LinearAlgebra</span>: svd</span>
+<span id="cb1-3"></span>
+<span id="cb1-4">X, y <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">let</span></span>
+<span id="cb1-5">  data <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">MNIST</span>(split<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=:</span>train)</span>
+<span id="cb1-6"></span>
+<span id="cb1-7">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># N x 784 matrix of pixel values in [0, 1], one row per image</span></span>
+<span id="cb1-8">  X_full <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Matrix</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Float64</span>.(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reshape</span>(data.features, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">28</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">28</span>, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>))<span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">')</span></span>
+<span id="cb1-9">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Reduce each image to its first 40 principal components</span></span>
+<span id="cb1-10">  D <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span></span>
+<span id="cb1-11">  Xc <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> X_full <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(X_full; dims<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">./</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">size</span>(X_full, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb1-12">  X <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> Xc <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">svd</span>(Xc).V[<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>D]</span>
+<span id="cb1-13"></span>
+<span id="cb1-14">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Convert labels from 0-9 to 1-10 for 1-based indexing in Julia</span></span>
+<span id="cb1-15">  y <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> data.targets <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb1-16"></span>
+<span id="cb1-17">  X, y</span>
+<span id="cb1-18"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb1-19"></span>
+<span id="cb1-20"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">size</span>(X), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">size</span>(y)</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>((60000, 40), (60000,))</code></pre>
+</div>
+</div>
+<p>We can define our model in Wren with a function wrapped in the <code>@wren</code> macro. Random variables are written with <code>~</code>, like most other PPLs. In multinomial regression, we need to have a ‘reference’ category against which the other categories are compared, whose logits (i.e.&nbsp;unnormalised log-probabilities) are set to zero. For this example, we use the digit ‘0’ as the reference category.</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Wren</span>, <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Wren.Dists</span></span>
+<span id="cb3-2"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">using</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">LogExpFunctions</span>: softmax</span>
+<span id="cb3-3"></span>
+<span id="cb3-4"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@wren</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mnist_naive</span>(X, y, C)</span>
+<span id="cb3-5">    N, D <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">size</span>(X)</span>
+<span id="cb3-6">    <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@iid</span> W <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Normal</span>() size<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>(C<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, D)  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Weights</span></span>
+<span id="cb3-7">    <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@iid</span> b <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Normal</span>() size<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>(C<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Biases</span></span>
+<span id="cb3-8">    nonref_logits <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> W <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> X<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">'</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.+</span> b                      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># (C-1) x N</span></span>
+<span id="cb3-9">    ref_logits <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">zeros</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">eltype</span>(nonref_logits), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, N)  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#     1 x N</span></span>
+<span id="cb3-10">    logits <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">vcat</span>(ref_logits, nonref_logits)         <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#     C x N</span></span>
+<span id="cb3-11">    probabilities <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">softmax</span>(logits; dims<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb3-12">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> i <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>N</span>
+<span id="cb3-13">        y[i] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Categorical</span>(probabilities[<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>, i])</span>
+<span id="cb3-14">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span>
+<span id="cb3-15"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span></span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>mnist_naive (generic function with 1 method)</code></pre>
+</div>
+</div>
+<p>We can now instantiate the model with our data. Note that (unlike in Turing.jl) passing <code>y</code> as an argument to <code>mnist_naive</code> alone does not make it an observation; it merely makes the values available to the model. So, we need to additionally condition the model on <code>y</code> using the <code>|</code> operator. Conditioning means that any <code>y... ~ dist</code> is treated as an observation in the model.</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1">model_naive <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mnist_naive</span>(X, y, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|</span> (; y <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> y)</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-bold">Model mnist_naive</span>
+├─ <span class="ansi-bold">arguments</span>
+│  ├─ <span class="ansi-red-fg">X</span> =&gt; [0.48601 1.22617 … 0.618277 -1.41076; 3.96752 1.1563 … 0.288904 0.165568; … ; 0.512181 0.0219292 … -0.333475 0.148651; -0.680141 0.0969365 … 0.094099 0.577697]
+│  └─ <span class="ansi-red-fg">C</span> =&gt; 10
+├─ <span class="ansi-bold">conditioned</span>
+│  └─ <span class="ansi-red-fg">y</span> =&gt; [6, 1, 5, 2, 10, 3, 2, 4, 2, 5  …  10, 3, 10, 6, 2, 9, 4, 6, 7, 9]
+└─ <span class="ansi-bold">expressions</span>
+     (N, D) = size(X)
+     @iid(W ~ Normal(), size = (C - 1, D))
+     @iid(b ~ Normal(), size = C - 1)
+     nonref_logits = W * X' .+ b
+     ref_logits = zeros(eltype(nonref_logits), 1, N)
+     logits = vcat(ref_logits, nonref_logits)
+     probabilities = softmax(logits; dims = 1)
+     for i = 1:N
+         y[i] ~ Categorical(probabilities[:, i])
+     end</pre>
+</div>
+</div>
+</div>
+<p>We can draw from the prior of the model using <code>simulate</code>:</p>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">simulate</span>(model_naive)</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div class="ansi-escaped-output">
+<pre>ModelResult
+├─ <span class="ansi-cyan-fg">parameters</span> =&gt; VarNamedTuple
+│  ├─ <span class="ansi-cyan-fg">W</span> =&gt; [0.322396188231663 -0.17122426362045284 … 0.4947131228152451 0.47420266003066586; -1.415292638705442 1.1828537042678584 … 0.41828589228492563 0.9408735482326076; … ; 0.936053055547913 -1.732099907191693 … 1.5972149591393512 0.7206673838590103; 0.2129282008890546 -0.9700959985632815 … -1.2985398384090556 1.0137857646100297]
+│  └─ <span class="ansi-cyan-fg">b</span> =&gt; [-0.7168731435493843, 0.2467968790960781, -0.12730450771116406, 0.3935435158763312, 0.0414615210320207, -0.1822746712022515, -1.0613553507822477, 0.27147751205358267, 2.5582662532790144]
+├─ <span class="ansi-cyan-fg">tracked_quantities</span> =&gt; VarNamedTuple()
+├─ <span class="ansi-cyan-fg">return_value</span> =&gt; nothing
+├─ <span class="ansi-cyan-fg">logprior</span> =&gt; -513.2477920793878
+└─ <span class="ansi-cyan-fg">loglikelihood</span> =&gt; -559134.218519227</pre>
+</div>
+</div>
+</div>
+<p>This returns a set of the parameters <code>W</code> and <code>b</code>, together with their associated log-probabilities; precisely the information we need to start performing inference. For example, we can feed this model to NUTS, using Enzyme.jl to calculate the necessary gradients of the log-density with respect to the parameters:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Enzyme</span></span>
+<span id="cb7-2"></span>
+<span id="cb7-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nuts</span>(model_naive, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)</span></code></pre></div></div>
+<p>Wren returns <a href="https://github.com/JuliaBayes/FlexiChains.jl">a <code>FlexiChain</code></a> from its sampling routines, which has many useful tools for analysis and visualisation of the resulting data. Unfortunately, running this will almost certainly take a long time, if only because the model is very large! (We’ve omitted this output from the post because of this.) Of course, the question is then how can we make this faster!</p>
+<p>To illustrate the changes in performance, we’ll use Wren’s benchmarking tools to help us measure the performance of our model.</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Enzyme</span></span>
+<span id="cb8-2">bench_naive <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@bmodel</span> model_naive DEFAULT_AD</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>BenchmarkResult
+  ├ model       : mnist_naive
+  ├ backend     : ADTypes.AutoEnzyme(mode=EnzymeCore.ReverseMode{false, false, false, EnzymeCore.FFIABI, false, false}())
+  ├ n_params    : 369
+  ├ lp          : 4.102 ms (60020 allocs: 24.753 MiB)
+  ├ lp_and_grad : 12.989 ms (120051 allocs: 52.257 MiB)
+  └ grad / lp   : 3.166</code></pre>
+</div>
+</div>
+<p>Wren’s <code>DEFAULT_AD</code> is reverse-mode Enzyme, but you can also specify any AD backend you like as Wren uses <a href="https://github.com/JuliaDiff/DifferentiationInterface.jl">DifferentiationInterface.jl</a> under the hood. For example, to use <a href="https://github.com/chalk-lab/Mooncake.jl">Mooncake.jl</a>:</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Mooncake</span></span>
+<span id="cb10-2"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@bmodel</span> model_naive <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">AutoMooncake</span>()</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>BenchmarkResult
+  ├ model       : mnist_naive
+  ├ backend     : ADTypes.AutoMooncake()
+  ├ n_params    : 369
+  ├ lp          : 4.106 ms (60020 allocs: 24.753 MiB)
+  ├ lp_and_grad : 49.652 ms (240155 allocs: 57.298 MiB)
+  └ grad / lp   : 12.09</code></pre>
+</div>
+</div>
+<p>Anyway, for NUTS we are most interested in the <code>lp_and_grad</code> field, which tells us the minimum time taken to evaluate the log-density and its gradient. One can profile this further, but it shouldn’t be a huge spoiler if I tell you that the bulk of the time is spent on the likelihood evaluation, because of the large dataset!</p>
+</section>
+<section id="handwritten-likelihood" class="level2">
+<h2 class="anchored" data-anchor-id="handwritten-likelihood">Handwritten likelihood</h2>
+<p>Traditionally, when faced with performance issues, one of the biggest tools that people reach for is to directly write out a mathematical expression for the likelihood, in the hope of stripping away the overhead of the PPL machinery. In particular, we might want to write a vectorised version of the likelihood so that we don’t loop over slices of <code>probabilities</code> one at a time.</p>
+<p>In Wren, we can do that with the <code>@addloglikelihood</code> macro:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode diff code-with-copy"><code class="sourceCode diff"><span id="cb12-1"> @wren function mnist_manual(X, y, C)</span>
+<span id="cb12-2">     # The rest of the model is unchanged from `mnist_naive`.</span>
+<span id="cb12-3"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">-    for i in 1:N</span></span>
+<span id="cb12-4"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">-        y[i] ~ Categorical(probabilities[:, i])</span></span>
+<span id="cb12-5"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">-    end</span></span>
+<span id="cb12-6"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">+    @addloglikelihood sum(log, probabilities[y .+ C .* (0:(N-1))])</span></span>
+<span id="cb12-7"> end</span></code></pre></div></div>
+<div id="14" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>BenchmarkResult
+  ├ model       : mnist_manual
+  ├ backend     : ADTypes.AutoEnzyme(mode=EnzymeCore.ReverseMode{false, false, false, EnzymeCore.FFIABI, false, false}())
+  ├ n_params    : 369
+  ├ lp          : 3.799 ms (26 allocs: 19.282 MiB)
+  ├ lp_and_grad : 11.063 ms (58 allocs: 39.930 MiB)
+  └ grad / lp   : 2.912</code></pre>
+</div>
+</div>
+<p>We can see here that there is a small decrease in the time required for the gradient. Furthermore, the number of allocations has also decreased substantially. This in turn means that the garbage collector has less work to do, and reduces the spikiness in the time taken to evaluate the log-density and its gradient.</p>
+<p>This is all very good. Indeed, with modern LLMs it is quite easy to write such likelihoods out. <em>However</em>, in the process of doing this optimisation, we have also made the model less readable. It’s hard to see at a glance that this is indeed a multinomial regression model; imagine doing a presentation and having to show this to an audience. This rather defeats the purpose of using a PPL in the first place: if you wanted to just write a bare mathematical expression, you could have done that in a single function without needing the abstraction of a PPL!</p>
+</section>
+<section id="using-batch" class="level2">
+<h2 class="anchored" data-anchor-id="using-batch">Using <code>@batch</code></h2>
+<p>This is where one of Wren’s features comes in: the <code>@batch</code> macro. We can simply annotate our original <code>for</code> loop with the macro, and Wren will attempt to vectorise the likelihood evaluation:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode diff code-with-copy"><code class="sourceCode diff"><span id="cb14-1"> @wren function mnist_batch(X, y, C)</span>
+<span id="cb14-2">     # The rest of the model is unchanged from `mnist_naive`.</span>
+<span id="cb14-3"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">-    for i in 1:N</span></span>
+<span id="cb14-4"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">+    @batch for i in 1:N</span></span>
+<span id="cb14-5">         y[i] ~ Categorical(probabilities[:, i])</span>
+<span id="cb14-6">     end</span>
+<span id="cb14-7"> end</span></code></pre></div></div>
+<div id="16" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>BenchmarkResult
+  ├ model       : mnist_batch
+  ├ backend     : ADTypes.AutoEnzyme(mode=EnzymeCore.ReverseMode{false, false, false, EnzymeCore.FFIABI, false, false}())
+  ├ n_params    : 369
+  ├ lp          : 3.744 ms (25 allocs: 19.282 MiB)
+  ├ lp_and_grad : 11.082 ms (54 allocs: 39.461 MiB)
+  └ grad / lp   : 2.96</code></pre>
+</div>
+</div>
+<p>We see that this allows us to gain the same performance benefits as when we handwrote our likelihood, with no loss in readability!</p>
+<p>In this case, the only gains really come from avoiding materialising intermediate arrays along with vectorisation. However, the <code>@batch</code> macro can also be used to automatically avoid redundant calculations. For example, if we instead had observations of the form <code>y[i] ~ Normal(mu[i], sigma)</code>, the <code>log(sigma)</code> term can be calculated once and reused for all <code>i</code>, instead of being recomputed once per observation. <code>@batch</code> <em>also</em> does such optimisations automatically for you.</p>
+</section>
+<section id="further-acceleration-with-reactant" class="level2">
+<h2 class="anchored" data-anchor-id="further-acceleration-with-reactant">Further acceleration with Reactant</h2>
+<p>Now, the small performance gain of ca. 15% above may seem slightly underwhelming. In fact, this is mainly because the bulk of the model’s work is in the large matrix multiplication <code>W * X'</code>; optimising the likelihood does not help us escape that bottleneck.</p>
+<p>This is where <a href="https://github.com/EnzymeAD/Reactant.jl">Reactant.jl</a> comes in! Reactant is a very powerful tool that takes a Julia function and generates highly optimised machine code which can be run on CPUs, GPUs, or TPUs. Wren provides a high-level interface to Reactant, so that you can use it without worrying too much about the details. On top of that, Wren’s own distributions (in the <code>Wren.Dists</code> submodule) are tested for compatibility with Reactant; this was a specific design goal because Distributions.jl is very much <em>in</em>compatible with Reactant.</p>
+<p>To run a Wren model with Reactant, we just pass the <code>AutoReactant</code> AD type; this must itself wrap an Enzyme AD type, which controls whether the gradient is calculated using forward- or reverse-mode AD within Reactant.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Making models compatible with Reactant
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Although Reactant is very impressive and is being actively improved on a daily basis, there are still a number of cases where Reactant either struggles to compile the model or produces code that is suboptimal. Much care has been put into Wren’s distributions to try to avoid these, but since Wren models may contain arbitrary user-defined code, Wren cannot make that work with Reactant automatically. Therefore you (or your LLM) should still be prepared to do some debugging to use Reactant effectively. For example, in the model above, passing <code>eltype(nonref_logits)</code> to <code>zeros</code> avoids triggering <a href="https://github.com/EnzymeAD/Reactant.jl/issues/3852">a scalar-indexing error</a>.</p>
+</div>
+</div>
+<p>We’ll now time our <code>@batch</code> model with Reactant. This blog post was rendered on a MacBook Pro, and Reactant is currently unable to work with Apple GPUs, so the following benchmark is actually being run on the CPU.</p>
+<div id="20" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Reactant</span></span>
+<span id="cb16-2"></span>
+<span id="cb16-3">Reactant.<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">devices</span>()</span></code></pre></div></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>1-element Vector{Reactant.XLA.PJRT.Device}:
+ Reactant.XLA.PJRT.Device(Ptr{Nothing}(0x00000007d5e91980), "CPU:0 cpu")</code></pre>
+</div>
+</div>
+<div id="22" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1">bench_reactant <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@bmodel</span> model_batch <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">AutoReactant</span>(DEFAULT_AD)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796003628.043092 15666843 cpp_gen_intrinsics.cc:81] Empty bitcode string provided for eigen. Optimizations relying on this IR will be disabled.</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>BenchmarkResult
+  ├ model       : mnist_batch
+  ├ backend     : ADTypes.AutoReactant(mode=ADTypes.AutoEnzyme(mode=EnzymeCore.ReverseMode{false, false, false, EnzymeCore.FFIABI, false, false}()))
+  ├ n_params    : 369
+  ├ lp          : 824.333 μs (21 allocs: 576 bytes)
+  ├ lp_and_grad : 2.479 ms (28 allocs: 3.734 KiB)
+  └ grad / lp   : 3.008</code></pre>
+</div>
+</div>
+<p>We see here that the time for a gradient evaluation has dropped by 4.5x, which is a <em>massive</em> improvement. However, we can do even better! I separately took the above model and ran it on an NVIDIA A100 GPU. The results here are hardcoded because they’re on a different system:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb21-1">julia<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> Reactant.<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">devices</span>()</span>
+<span id="cb21-2"><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>element <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Vector</span>{Reactant.XLA.PJRT.Device}<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span></span>
+<span id="cb21-3"> Reactant.XLA.PJRT.<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Device</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Ptr</span><span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">{Nothing}</span>(<span class="bn" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0x00000000294ff570</span>), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"CUDA:0 NVIDIA A100-SXM4-40GB"</span>)</span>
+<span id="cb21-4"></span>
+<span id="cb21-5">julia<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">@bmodel</span> model_batch <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">AutoReactant</span>(DEFAULT_AD)</span>
+<span id="cb21-6">BenchmarkResult</span>
+<span id="cb21-7">  ├ model       <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> mnist_batch</span>
+<span id="cb21-8">  ├ backend     <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> ADTypes.<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">AutoReactant</span>(mode<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">AutoEnzyme</span>(mode<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ReverseMode</span><span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">{false, false, false, FFIABI, false, false}</span>()))</span>
+<span id="cb21-9">  ├ n_params    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">369</span></span>
+<span id="cb21-10">  ├ lp          <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">379.749</span> μs (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">21</span> allocs<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">576</span> bytes)</span>
+<span id="cb21-11">  ├ lp_and_grad <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">686.908</span> μs (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">28</span> allocs<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.680</span> KiB)</span>
+<span id="cb21-12">  └ grad <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> lp   <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.809</span></span></code></pre></div></div>
+<p>which is a further 3.6x improvement, for very little effort on our part.</p>
+<p>We’ve only been demonstrating single evaluations of the model’s log-density and gradient here. In fact, each of these evaluations includes transferring the model parameters to the GPU, and transferring the results back to the CPU, which adds some non-trivial overhead. In particular, this overhead can actually make small models much slower.</p>
+<p>However, in theory, it should eventually also be possible to use Reactant to accelerate the entire NUTS sampling process so as to (almost) entirely cut out this overhead. While we are not yet at that stage, this is a very exciting prospect for the future!</p>
+</section>
+<section id="static-model-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="static-model-analysis">Static model analysis</h2>
+<p>While much of the post so far has focused on performance, another thing that I mentioned at the very beginning was Wren’s two-stage compilation process. To be precise, Wren first takes the model that you write and generates an intermediate representation: for example, <code>x ~ dist</code> is lowered to a struct that is conceptually like <code>Sample(:x, :dist)</code>. The model itself stores this information and uses it to generate the actual evaluation function which contains calls to <code>rand</code> or <code>logdensityof</code>.</p>
+<p>This is a very powerful feature, as it allows Wren to have full knowledge of the model structure. For example, in principle, this could be used to perform optimisations by simplifying the computation graph, which looks something like this:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    X[/"X"/] --&gt; N["N, D"]
+    C[/"C"/] --&gt; W
+    C --&gt; b
+    N --&gt; W(["W"])
+    N --&gt; b(["b"])
+    W --&gt; nonref["nonref_logits"]
+    b --&gt; nonref
+    X --&gt; nonref
+    N --&gt; ref["ref_logits"]
+    nonref --&gt; logits["logits"]
+    ref --&gt; logits
+    logits --&gt; probs["probabilities"]
+    probs --&gt; y(["y"])
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Wren doesn’t yet have the ability to do such optimisations (implementing this is very non-trivial!), but we can showcase a simpler version of this in the context of <em>derived quantities</em>. Derived quantities are not themselves model parameters, but are instead some other value that we might be interested in tracking as part of our probabilistic model. For example, we might be interested in calculating the accuracy of our predictions on the training data, i.e., the proportion of data points for which the largest probability matches the observed label:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" style="background: #f1f3f5;"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb22-1">accuracy <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(argmax, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">eachcol</span>(probabilities)) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.==</span> y) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> N</span></code></pre></div></div>
+<p>Now, we definitely don’t want to calculate <code>accuracy</code> when evaluating gradients, as it isn’t necessary for the computation. If we were to naively write this as part of the model, it would, however, often be computed during the gradient evaluation.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Can’t Julia optimise this away?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Julia’s compiler can sometimes eliminate unused code if the computation can be <a href="https://docs.julialang.org/en/v1/base/base/#Base.@assume_effects">proven to have no effects</a>, but this is often not guaranteed (as we will shortly see). In particular, if the computation has any chance of throwing an error, Julia will not remove it, since that can cause the error to no longer be thrown.</p>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode diff code-with-copy"><code class="sourceCode diff"><span id="cb23-1"> @wren function mnist_batch_derived(X, y, C)</span>
+<span id="cb23-2">     # The rest of the model is unchanged from `mnist_batch`.</span>
+<span id="cb23-3">     @batch for i in 1:N</span>
+<span id="cb23-4">         y[i] ~ Categorical(probabilities[:, i])</span>
+<span id="cb23-5">     end</span>
+<span id="cb23-6"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">+    accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N</span></span>
+<span id="cb23-7"> end</span></code></pre></div></div>
+<p>We’ll go back to benchmarking this with plain Enzyme (so the gradient benchmark we’re comparing against is <code>mnist_batch</code>’s 11.08 ms):</p>
+<div id="28" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>BenchmarkResult
+  ├ model       : mnist_batch_derived
+  ├ backend     : ADTypes.AutoEnzyme(mode=EnzymeCore.ReverseMode{false, false, false, EnzymeCore.FFIABI, false, false}())
+  ├ n_params    : 369
+  ├ lp          : 4.480 ms (30 allocs: 19.759 MiB)
+  ├ lp_and_grad : 12.966 ms (61 allocs: 40.854 MiB)
+  └ grad / lp   : 2.894</code></pre>
+</div>
+</div>
+<p>This 17% slowdown is very unfortunate, and classically means that you would have to write two models, one for inference and one for postprocessing.</p>
+<p>In Wren, you can label such quantities with the <code>@track</code> macro. This tells Wren to elide these computations unless they are either (1) explicitly requested, or (2) actually needed for the model evaluation (for example, if it’s an intermediate calculation).</p>
+<p>When performing inference with <code>nuts</code>, the <code>@track</code>-ed quantity will be included as part of the resulting chain. This is because at the end of each iteration we rerun the model a single time, during which we calculate these derived quantities and store them in the chain. However, during log-density and gradient evaluations, tracked quantities are omitted by default, meaning that inference is not slowed down by unnecessary calculations. We can see that the gradient time is now back to its normal value:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode diff code-with-copy"><code class="sourceCode diff"><span id="cb25-1"> @wren function mnist_batch_tracked(X, y, C)</span>
+<span id="cb25-2">     # The rest of the model is unchanged from `mnist_batch`.</span>
+<span id="cb25-3">     @batch for i in 1:N</span>
+<span id="cb25-4">         y[i] ~ Categorical(probabilities[:, i])</span>
+<span id="cb25-5">     end</span>
+<span id="cb25-6"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">+    @track accuracy = sum(map(argmax, eachcol(probabilities)) .== y) / N</span></span>
+<span id="cb25-7"> end</span></code></pre></div></div>
+<div id="32" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>BenchmarkResult
+  ├ model       : mnist_batch_tracked
+  ├ backend     : ADTypes.AutoEnzyme(mode=EnzymeCore.ReverseMode{false, false, false, EnzymeCore.FFIABI, false, false}())
+  ├ n_params    : 369
+  ├ lp          : 3.783 ms (25 allocs: 19.282 MiB)
+  ├ lp_and_grad : 11.142 ms (54 allocs: 39.461 MiB)
+  └ grad / lp   : 2.945</code></pre>
+</div>
+</div>
+<p>Wren can do this because it can tell that the symbol <code>accuracy</code> is not used elsewhere in the model, meaning that if it’s not explicitly requested, it can be elided. This allows you to have just a single model which can be used for both inference and postprocessing, without any compromise in performance!</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>It’s worth emphasising that Wren is still very much a fledgling project. There are many features that are still missing, and in particular we have not done many tests on GPUs yet. This means that there is still a great deal of room for improvement, which we are acutely aware of. The best way to help us improve Wren is to try it out, report issues, let us know what’s still missing, and perhaps even contribute to the project!</p>
+<p>Nevertheless, it should be obvious from this post that there is already a lot of functionality that is very usable. On top of that, we’ve put a lot of effort into <a href="https://juliabayes.org/Wren.jl">writing documentation</a> for users. That’s why we think it deserves to be made public! We’re very excited to both see where Wren goes in terms of future technical development, and also to develop it into a welcoming and inclusive community project.</p>
+<p>Why not start by <a href="https://juliabayes.org/Wren.jl/stable/tutorials/defining_models/">writing your very own model in Wren</a>?</p>
+
+
+</section>
+
+ ]]></description>
+  <category>packages</category>
+  <guid>https://juliabayes.org/news/posts/2026-12-01-announcing-wren/</guid>
+  <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>JuliaBayes community meeting recap</title>
+  <dc:creator>Simon Steiger</dc:creator>
+  <link>https://juliabayes.org/news/posts/2026-11-20-community-meeting-1/</link>
+  <description><![CDATA[ 
+
+Skip to main content
+
+
+
+
+<p>On 18 November, we met for the first JuliaBayes community meeting. 🎉</p>
+<p>The meeting was chaired by Peter Thestrup Waade. Roughly 15 people from a wide variety of backgrounds attended the meeting - both package developers and users (!!). There was an agenda to go through, but the main goal was simply to meet each other and take the first steps towards building a community.</p>
+<section id="interim-steering-committee" class="level2">
+<h2 class="anchored" data-anchor-id="interim-steering-committee">Interim steering committee</h2>
+<p>An interim <a href="https://juliabayes.org/about/#steering-committee">steering committee</a> made up of Jessica Cox, Ryan Senne and Simon Steiger was announced. They will approve package transfers, keep an eye on package maintenance, and make decisions if there should be a need. The committee is temporary and will be replaced by an elected committee at the next community meeting, likely in January. Nobody objected.</p>
+</section>
+<section id="draft-statutes" class="level2">
+<h2 class="anchored" data-anchor-id="draft-statutes">Draft statutes</h2>
+<p>Jessica presented the draft rules for the organisation. Here goes an overview:</p>
+<ul>
+<li><strong>Code of conduct.</strong> We are part of the Julia community and follow its standards: treat each other with respect, disagree about code, not people.</li>
+<li><strong>Your package stays yours.</strong> Maintainers keep full control of their packages, including the option to move them out of the organisation again. If you want to bring your package into JuliaBayes, let us know <a href="https://github.com/JuliaBayes/juliabayes.github.io/issues/new?template=bring-package.yml">here</a>.</li>
+<li><strong>Account security.</strong> Use 2FA, make sure only you can log into your account, and ideally sign your commits.</li>
+<li><strong>Contributing.</strong> We loosely follow <a href="https://github.com/SciML/ColPrac">ColPrac</a>: PRs need an approval from someone else before merging. Draft PRs and half-formed ideas are welcome. You are responsible for what you submit, including AI-assisted code. Oliver Schulz shared an <a href="https://github.com/flatppl/flatppl-js/blob/main/AI_POLICY.md">AI policy template</a> that repositories can adopt.</li>
+<li><strong>Getting involved.</strong> If you want to work on a package, ask the maintainers. Feel free to come and talk to us in the <code>#bayes</code> channel on <a href="https://julialang.slack.com/archives/C0BKRUEN6CX">Julia Slack</a>!</li>
+</ul>
+<p>You can find the statutes on <a href="https://github.com/JuliaBayes/community">GitHub</a>.</p>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<ul>
+<li><strong>Who else should know about us?</strong> If you know people or communities that would be interested in JuliaBayes, it would be great if you tell them (or tell us about those communities, for example on Slack).</li>
+<li><strong>The wider ecosystem.</strong> There are many packages outside JuliaBayes that are relevant to Bayesian inference in Julia. We would like to showcase these under a “wider ecosystem” section. Do you think your package fits? Let us know <a href="https://github.com/JuliaBayes/juliabayes.github.io/issues/new?template=bring-package.yml">here</a>.</li>
+<li><a href="https://juliacon.org/2027/"><strong>JuliaCon in Tallinn.</strong></a> There is interest in a joint symposium on Bayesian inference in Julia. Get in touch if you would like to join!</li>
+<li><strong>Funding.</strong> Being a formal organisation makes it easier to apply for money to pay for developers, compute, travel and collaborations. We’re still surveying our options here.</li>
+<li><strong>Collaborations.</strong> We want to avoid reinventing the wheel and collaborate with existing projects wherever possible. Contact us if you have a package you want to collaborate on!</li>
+</ul>
+<p>See you in January!</p>
+
+
+</section>
+
+ ]]></description>
+  <category>news</category>
+  <category>community</category>
+  <guid>https://juliabayes.org/news/posts/2026-11-20-community-meeting-1/</guid>
+  <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

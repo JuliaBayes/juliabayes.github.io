@@ -212,7 +212,7 @@ body.quarto-light .listing-filters {
 
     // The caret of the callouts.
     &::after {
-      @include icon-mask("caret-down-bold");
+      @include icon-mask("caret-down");
       content: "";
       flex: none;
       width: 1rem;

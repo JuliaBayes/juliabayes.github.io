@@ -45,7 +45,7 @@ body.quarto-dark .rss-feed-menu {
 // The caret of the listing filters, in place of Bootstrap's triangle.
 @include media-breakpoint-up(md) {
   .navbar .quarto-navbar-tools .rss-feed-toggle::after {
-    @include icon-mask("caret-down-bold");
+    @include icon-mask("caret-down");
     width: 0.9em;
     height: 0.9em;
     margin-left: 0.15em;

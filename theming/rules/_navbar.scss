@@ -18,11 +18,11 @@ body.nav-fixed {
 // what it switches. It shows the sun in the light theme and the moon in the
 // dark theme, in the navbar link colour.
 .navbar .quarto-color-scheme-toggle:not(.alternate) .bi::before {
-  @include text-icon("sun-bold-duotone");
+  @include text-icon("sun-duotone");
 }
 
 .navbar .quarto-color-scheme-toggle.alternate .bi::before {
-  @include text-icon("moon-bold-duotone");
+  @include text-icon("moon-duotone");
 }
 
 // Quarto's toggle is 22px tall, under the 24px minimum target size.
@@ -33,7 +33,7 @@ body.nav-fixed {
 // Quarto's script draws the loupe as an inline SVG. A mask over the SVG's box
 // takes the place of its path.
 .aa-SubmitIcon {
-  @include icon-mask("magnifying-glass-bold-duotone");
+  @include icon-mask("magnifying-glass-duotone");
   @include icon-fill;
 
   path {

@@ -4,18 +4,23 @@ a code {
   color: var(--bs-code-color);
 }
 
-// Quarto draws the copy button's icon as a background image, and only while the
-// pointer is over the code. The mask follows the theme's text colours, and the
-// icon also shows on keyboard focus.
-main div.code-copy-outer-scaffold:is(:hover, :has(> .code-copy-button:focus-visible)) > .code-copy-button {
+// Quarto draws the copy button's icon as a background image. It sets `content`
+// at all times on pages with `code-copy: true`, and elsewhere only while the
+// pointer is over the code. The base rule leaves `content` to Quarto so that it
+// fits both modes. The ID outweighs Quarto's hover selectors. The mask follows
+// the theme's text colours, and the icon also shows on keyboard focus.
+#quarto-content .code-copy-button {
   > .bi::before {
-    @include icon-mask("copy-bold-duotone");
-    content: "";
+    @include icon-mask("clipboard-duotone");
     display: inline-block;
     width: 1.2rem;
     height: 1.2rem;
-    background-image: none !important;
+    background-image: none;
     @include icon-fill(var(--bs-secondary-color));
+  }
+
+  &:focus-visible > .bi::before {
+    content: "";
   }
 
   @media (forced-colors: none) {
@@ -25,7 +30,7 @@ main div.code-copy-outer-scaffold:is(:hover, :has(> .code-copy-button:focus-visi
   }
 
   &.code-copy-button-checked > .bi::before {
-    @include icon-mask("check-bold");
+    @include icon-mask("check");
   }
 }
 

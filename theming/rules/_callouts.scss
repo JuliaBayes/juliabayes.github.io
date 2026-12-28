@@ -1,9 +1,9 @@
 $callout-styles: (
-  note: ($julia-blue, "info-bold-duotone"),
-  tip: ($julia-green, "lightbulb-bold-duotone"),
-  important: ($julia-red, "megaphone-simple-bold-duotone"),
-  warning: ($okabe-ito-orange, "warning-bold-duotone"),
-  caution: ($julia-purple, "warning-octagon-bold-duotone"),
+  note: ($julia-blue, "info-duotone"),
+  tip: ($julia-green, "lightbulb-duotone"),
+  important: ($julia-red, "megaphone-simple-duotone"),
+  warning: ($okabe-ito-orange, "warning-duotone"),
+  caution: ($julia-purple, "warning-octagon-duotone"),
 );
 
 // A callout has the structure of a landing card: the title sits on the card,
@@ -66,7 +66,7 @@ $callout-styles: (
   }
 
   .callout-toggle::before {
-    @include icon-mask("caret-down-bold");
+    @include icon-mask("caret-down");
     width: 1rem;
     height: 1rem;
     @include icon-fill;

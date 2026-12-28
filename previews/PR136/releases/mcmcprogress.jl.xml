@@ -13,7 +13,24 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/mcmcprogress.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Fri, 04 Dec 2026 21:21:48 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 17:44:59 GMT</lastBuildDate>
+  <item>
+    <title>MCMCProgress.jl v0.3.0</title>
+    <link>https://github.com/JuliaBayes/MCMCProgress.jl/releases/tag/v0.3.0</link>
+    <guid isPermaLink="false">github-release:501242328</guid>
+    <pubDate>Mon, 28 Dec 2026 17:44:38 GMT</pubDate>
+    <category>MCMCProgress.jl</category>
+    <description>&lt;p&gt;Breaking changes MCMCProgress no longer comes with a default display, so omitting backend is now the same as passing backend=(). With that, MCMCProgress.set_backend! has been removed; picking and setting default backends is up to packages…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Breaking changes&lt;/h2&gt;
+&lt;p&gt;MCMCProgress no longer comes with a default display, so omitting &lt;code&gt;backend&lt;/code&gt; is now the same as passing &lt;code&gt;backend=()&lt;/code&gt;.&lt;br&gt;
+With that, &lt;code&gt;MCMCProgress.set_backend!&lt;/code&gt; has been removed; picking and setting default backends is up to packages that use MCMCProgress.&lt;/p&gt;
+&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Set Julia compat in test by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7059273213&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/89&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/89/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/89&quot;&gt;#89&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Drop default backend by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/simonsteiger/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/simonsteiger&quot;&gt;@simonsteiger&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6960976640&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/issues/87&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/MCMCProgress.jl/pull/87/hovercard&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/pull/87&quot;&gt;#87&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/JuliaBayes/MCMCProgress.jl/compare/v0.2.2...v0.3.0&quot;&gt;&lt;tt&gt;v0.2.2...v0.3.0&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
+  </item>
   <item>
     <title>MCMCProgress.jl v0.2.2</title>
     <link>https://github.com/JuliaBayes/MCMCProgress.jl/releases/tag/v0.2.2</link>

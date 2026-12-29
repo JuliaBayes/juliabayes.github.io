@@ -5,7 +5,9 @@ JuliaBayes. Only public repositories get source and issue links.
 
 Add packages outside JuliaBayes to `wider.yml`, with `wider: true` and a
 `repository` URL. They appear under "Wider ecosystem" without release data or
-feeds, and need no entry in `releases.yml`.
+feeds, and need no entry in `releases.yml`. An optional `maintainers` list of
+`{ name, github }` entries (with `github` optional) shows maintainers who are
+not linked through `about/people/`.
 
 Add an object with `"release-package": "PackageName.jl"` to `releases.yml`, then
 run `node src/package-releases.mjs` from the project root. This uses your GitHub

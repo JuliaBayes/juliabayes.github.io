@@ -1,0 +1,27 @@
+// The icon combines two styles of Phosphor Icons 2.1.1: the outline of the
+// bold style on the tint of the duotone style (see theming/icons/LICENSE.txt).
+// In a callout, it takes the callout's colour.
+blockquote.blockquote {
+  position: relative;
+  padding: 0 0 0 1.7rem;
+  border: none;
+  color: inherit;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.15rem;
+    left: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    background-color: var(--accent-color, #{$julia-blue});
+    mask: url("theming/icons/quotes-bold-duotone.svg") center / contain no-repeat;
+    // Phosphor draws closing quotation marks. Upside down, they open the quote.
+    transform: rotate(180deg);
+
+    // Forced colours would otherwise paint the mask in the page background.
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+}

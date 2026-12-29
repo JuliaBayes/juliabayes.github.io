@@ -13,7 +13,25 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases/plaice.jl.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 28 Dec 2026 17:46:59 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 21:51:07 GMT</lastBuildDate>
+  <item>
+    <title>Plaice.jl v0.1.9</title>
+    <link>https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.9</link>
+    <guid isPermaLink="false">github-release:501521347</guid>
+    <pubDate>Mon, 28 Dec 2026 21:51:07 GMT</pubDate>
+    <category>Plaice.jl</category>
+    <description>&lt;p&gt;Allow simplex transforms to be used with Reactant without requiring @allowscalar. (#47) Merged pull requests: Bump JuliaRegistries/TagBot from 1.25.15 to 1.26.1 (#39) (@dependabot[bot]) Bump julia-actions/julia-runtest from 1.12.0 to…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;Plaice v0.1.9&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Plaice.jl/compare/v0.1.8...v0.1.9&quot;&gt;Diff since v0.1.8&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Allow simplex transforms to be used with Reactant without requiring &lt;code&gt;@allowscalar&lt;/code&gt;. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7341706951&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/47&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/47/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/47&quot;&gt;#47&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bump JuliaRegistries/TagBot from 1.25.15 to 1.26.1 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6728798115&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/39&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/39/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/39&quot;&gt;#39&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;organization&quot; data-hovercard-url=&quot;/orgs/dependabot/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/dependabot&quot;&gt;@dependabot&lt;/a&gt;[bot])&lt;/li&gt;
+&lt;li&gt;Bump julia-actions/julia-runtest from 1.12.0 to 1.13.0 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6728800592&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/40&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/40/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/40&quot;&gt;#40&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;organization&quot; data-hovercard-url=&quot;/orgs/dependabot/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/dependabot&quot;&gt;@dependabot&lt;/a&gt;[bot])&lt;/li&gt;
+&lt;li&gt;Disable batched simplex transforms, some repo tidy up (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7339698364&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/46&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/46/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/46&quot;&gt;#46&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Compile simplex transforms without scalar indexing (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7341706951&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Plaice.jl/issues/47&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Plaice.jl/pull/47/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Plaice.jl/pull/47&quot;&gt;#47&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>Plaice.jl v0.1.8</title>
     <link>https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.8</link>

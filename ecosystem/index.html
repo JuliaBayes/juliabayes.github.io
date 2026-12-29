@@ -91,10 +91,10 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description','listing-task','listing-order','listing-logo','listing-status','listing-wider','listing-repository','listing-release-package','listing-release','listing-checked','listing-feed','listing-name','listing-github','listing-role','listing-image','listing-pronouns','listing-affiliation','listing-bio','listing-packages','listing-website','listing-email',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-title','listing-description','listing-task','listing-order','listing-logo','listing-status','listing-wider','listing-repository','listing-maintainers','listing-release-package','listing-release','listing-checked','listing-feed','listing-name','listing-github','listing-role','listing-image','listing-pronouns','listing-affiliation','listing-bio','listing-packages','listing-website','listing-email',{ data: ['index'] },{ data: ['categories'] }],
       page: 25,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-title","listing-description","listing-task","listing-order","listing-logo","listing-status","listing-wider","listing-repository","listing-release-package","listing-release","listing-checked","listing-feed","listing-name","listing-github","listing-role","listing-image","listing-pronouns","listing-affiliation","listing-bio","listing-packages","listing-website","listing-email"],
+      searchColumns: ["listing-title","listing-description","listing-task","listing-order","listing-logo","listing-status","listing-wider","listing-repository","listing-maintainers","listing-release-package","listing-release","listing-checked","listing-feed","listing-name","listing-github","listing-role","listing-image","listing-pronouns","listing-affiliation","listing-bio","listing-packages","listing-website","listing-email"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -653,7 +653,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="ecosystem-meta">
 <p>Status: Registered</p>
 <div class="ecosystem-release">
-<p>Latest release: <a href="https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.8">v0.1.8</a> on <time datetime="2026-12-28">28 Dec 2026</time></p>
+<p>Latest release: <a href="https://github.com/JuliaBayes/Plaice.jl/releases/tag/v0.1.9">v0.1.9</a> on <time datetime="2026-12-28">28 Dec 2026</time></p>
 </div>
 </div>
 </div>
@@ -681,6 +681,26 @@ ul.task-list li input[type="checkbox"] {
 <section id="wider-ecosystem" class="level2 ecosystem-list-heading unnumbered unlisted">
 <h2 class="ecosystem-list-heading unnumbered unlisted anchored" data-anchor-id="wider-ecosystem">Wider ecosystem</h2>
 </section>
+<section id="modelling-1" class="level2 unnumbered unlisted ecosystem-card accent-card accent-blue" data-task="Modelling">
+<h2 class="unnumbered unlisted anchored" data-anchor-id="modelling-1">Modelling</h2>
+<div class="ecosystem-package" data-name="Impulse (Reactant.jl)" data-status="registered">
+<div class="ecosystem-package-text">
+<p><a href="https://enzymead.github.io/Reactant.jl/stable/tutorials/probprog/" class="ecosystem-package-name stretched-link">Impulse (Reactant.jl)</a></p>
+<div class="ecosystem-links">
+<p><a href="https://enzymead.github.io/Reactant.jl/stable/tutorials/probprog/" aria-label="Impulse (Reactant.jl) documentation">Docs</a> <a href="https://github.com/EnzymeAD/Reactant.jl" aria-label="Impulse (Reactant.jl) on GitHub">GitHub</a> <a href="https://github.com/EnzymeAD/Reactant.jl/issues" aria-label="Impulse (Reactant.jl) issues">Issues</a></p>
+</div>
+<div class="ecosystem-description">
+<p>Compiler-augmented probabilistic programming and MCMC inference (MH, HMC, NUTS) built on MLIR, XLA and Enzyme, running on CPU, GPU and TPU.</p>
+</div>
+<div class="ecosystem-meta">
+<div class="ecosystem-maintainers">
+<p>Maintained by: <span id="maintainers-impulse--reactant-jl-"><span class="ecosystem-maintainer"><a href="https://github.com/wsmoses">William Moses</a></span><span class="ecosystem-maintainer"><a href="https://github.com/sbrantq">Brant Qian</a></span></span><button type="button" class="ecosystem-maintainers-more" aria-controls="maintainers-impulse--reactant-jl-" aria-expanded="false" hidden="">Show all</button></p>
+</div>
+<p>Status: Registered</p>
+</div>
+</div>
+</div>
+</section>
 <section id="inference" class="level2 unnumbered unlisted ecosystem-card accent-card accent-blue" data-task="Inference">
 <h2 class="unnumbered unlisted anchored" data-anchor-id="inference">Inference</h2>
 <div class="ecosystem-package" data-name="NeuralEstimators.jl" data-status="registered">
@@ -700,7 +720,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </div>
 <div class="ecosystem-release-note">
-<p>GitHub release and tag data checked 28 Dec 2026.</p>
+<p>GitHub release and tag data checked 29 Dec 2026.</p>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 <nav id="packages-pagination" class="listing-pagination" aria-label="Page Navigation">

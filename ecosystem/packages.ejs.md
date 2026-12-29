@@ -14,9 +14,20 @@ const releaseDate = (date) => new Intl.DateTimeFormat("en-GB", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 }).format(new Date(date));
 
-const maintainersOf = (pkg) =>
-  people
-    .filter((person) => (person.packages ?? []).includes(pkg.title));
+const maintainersOf = (pkg) => {
+  const seen = new Set();
+  return [
+    ...people.filter((person) => (person.packages ?? []).includes(pkg.title)),
+    ...(pkg.maintainers ?? []),
+  ].filter((person) => {
+    const key = person.github
+      ? `github:${person.github.toLowerCase()}`
+      : `name:${person.name.toLowerCase()}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
 
 // A backslash escapes any ASCII punctuation in Pandoc's Markdown.
 const escapeMarkdown = (text) => text.replace(/[!-\/:-@\[-`{-~]/g, "\\$&");
@@ -45,6 +56,14 @@ for (const pkg of packages) {
     throw new Error(
       `${pkg.title} has status "${pkg.status}"; expected one of: ${statuses.join(", ")}`
     );
+  }
+  if (pkg.maintainers !== undefined && !Array.isArray(pkg.maintainers)) {
+    throw new Error(`${pkg.title} has invalid maintainers; expected a list`);
+  }
+  for (const maintainer of pkg.maintainers ?? []) {
+    if (typeof maintainer?.name !== "string" || !maintainer.name.trim()) {
+      throw new Error(`${pkg.title} has a maintainer entry without a name`);
+    }
   }
 }
 
@@ -94,7 +113,7 @@ const sections = [
       </div>
     </details>
   </div>
-  <button type="reset" class="btn">Clear</button>
+  <button type="reset" class="btn accent-button accent-blue">Clear</button>
   <p id="package-count" role="status" aria-live="polite" aria-atomic="true"></p>
 </form>
 

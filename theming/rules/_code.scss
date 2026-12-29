@@ -4,13 +4,48 @@ a code {
   color: var(--bs-code-color);
 }
 
+// Quarto draws the copy button's icon as a background image. It sets `content`
+// at all times on pages with `code-copy: true`, and elsewhere only while the
+// pointer is over the code. The base rule leaves `content` to Quarto so that it
+// fits both modes. The ID outweighs Quarto's hover selectors. The mask follows
+// the theme's text colours, and the icon also shows on keyboard focus.
+#quarto-content .code-copy-button {
+  > .bi::before {
+    @include icon-mask("clipboard-duotone");
+    display: inline-block;
+    width: 1.2rem;
+    height: 1.2rem;
+    background-image: none;
+    @include icon-fill(var(--bs-secondary-color));
+  }
+
+  &:focus-visible > .bi::before {
+    content: "";
+  }
+
+  @media (forced-colors: none) {
+    &:is(:hover, :focus-visible) > .bi::before {
+      background-color: var(--bs-body-color);
+    }
+  }
+
+  &.code-copy-button-checked > .bi::before {
+    @include icon-mask("check");
+  }
+}
+
+main .code-copy-button:focus-visible {
+  outline: 2px solid $julia-blue;
+  border-radius: 0.375rem;
+}
+
 // The output of a code cell sits in a blue-tinted panel, like the author and
 // date on a post. rules/_code-documenter.scss styles the code itself. The
 // bottom margin parts the panel from the prose after it.
 main div.cell-output:has(> pre) {
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
-  background-color: mix($julia-blue, $accent-card-bg, percentage($package-tint-strength));
+  background-color: $blue-panel-bg;
   border: none;
   border-radius: 0.5rem;
 

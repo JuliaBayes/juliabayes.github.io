@@ -9,10 +9,13 @@
 /*-- scss:rules --*/
 
 @import "rules/fonts";
+@import "rules/mixins";
+@import "rules/icons";
 @import "rules/layout";
 @import "rules/navbar";
 @import "rules/feeds";
 @import "rules/listings";
+@import "rules/toc";
 @import "rules/team";
 @import "rules/footer";
 @import "rules/accents";
@@ -21,6 +24,7 @@
 @import "rules/code";
 @import "rules/callouts";
 @import "rules/blockquotes";
+@import "rules/details";
 @import "rules/hero";
 @import "rules/buttons";
 @import "rules/cards";

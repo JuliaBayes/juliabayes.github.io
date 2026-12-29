@@ -1,0 +1,8 @@
+name: William Moses
+github: wsmoses
+role: Member
+order: 10
+image: wsmoses.png
+affiliation: University of Illinois Urbana-Champaign and Google
+bio: Assistant Professor at UIUC and researcher at Google working on compilers, automatic differentiation (Enzyme), MLIR/XLA (Reactant.jl), and compiler-augmented probabilistic programming (Impulse).
+website: https://wsmoses.com

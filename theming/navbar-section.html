@@ -1,0 +1,16 @@
+<!-- Quarto marks a navbar link as current only on the page that it opens. Mark it
+     on the other pages of its section too, such as news posts. -->
+<script>
+  (() => {
+    const folderOf = (link) => new URL(".", link.href).pathname;
+    const home = folderOf(document.querySelector(".navbar-brand"));
+    for (const link of document.querySelectorAll(".navbar-nav .nav-link:not(.active)")) {
+      const section = folderOf(link);
+      // Links to pages at the site root, such as Contact, have no section.
+      if (section === home || !window.location.pathname.startsWith(section)) continue;
+      link.classList.add("active");
+      // "page" would claim that the link opens this very page.
+      link.setAttribute("aria-current", "true");
+    }
+  })();
+</script>

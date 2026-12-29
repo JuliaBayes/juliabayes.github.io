@@ -1,5 +1,19 @@
 # Packages outside JuliaBayes, listed under "Wider ecosystem". Fields match
-# packages.yml, plus `wider: true` and the package's `repository` URL.
+# packages.yml, plus `wider: true`, the package's `repository` URL, and an
+# optional `maintainers` list of `{ name, github }` entries.
+- title: Impulse (Reactant.jl)
+  wider: true
+  path: https://enzymead.github.io/Reactant.jl/stable/tutorials/probprog/
+  repository: https://github.com/EnzymeAD/Reactant.jl
+  description: Compiler-augmented probabilistic programming and MCMC inference (MH, HMC, NUTS) built on MLIR, XLA and Enzyme, running on CPU, GPU and TPU.
+  task: Modelling
+  order: 1
+  status: registered
+  maintainers:
+    - name: William Moses
+      github: wsmoses
+    - name: Brant Qian
+      github: sbrantq
 - title: NeuralEstimators.jl
   wider: true
   path: https://msainsburydale.github.io/NeuralEstimators.jl/dev/

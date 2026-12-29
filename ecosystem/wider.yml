@@ -14,8 +14,6 @@
       github: wsmoses
     - name: Brant Qian
       github: sbrantq
-    - name: Penelope Yong
-      github: penelopeysm
 - title: NeuralEstimators.jl
   wider: true
   path: https://msainsburydale.github.io/NeuralEstimators.jl/dev/

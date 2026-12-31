@@ -13,7 +13,24 @@
     <height>32</height>
   </image>
   <atom:link href="https://juliabayes.org/releases.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 30 Dec 2026 00:20:01 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 22:43:27 GMT</lastBuildDate>
+  <item>
+    <title>WrenCore v0.3.6</title>
+    <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.3.6</link>
+    <guid isPermaLink="false">github-release:504606594</guid>
+    <pubDate>Wed, 30 Dec 2026 22:43:27 GMT</pubDate>
+    <category>WrenCore</category>
+    <description>&lt;p&gt;Diff since WrenCore-v0.3.5 Preserve the type of model arguments when they are copied upon model construction. (#507, #508) Merged pull requests: Use ParallelTestRunner for WrenCore (#501) (@penelopeysm) Reactant (clauded) (#503)…&lt;/p&gt;</description>
+    <content:encoded>&lt;h2&gt;WrenCore WrenCore-v0.3.6&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/JuliaBayes/Wren.jl/compare/WrenCore-v0.3.5...WrenCore-v0.3.6&quot;&gt;Diff since WrenCore-v0.3.5&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Preserve the type of model arguments when they are copied upon model construction. (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7384071381&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/507&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/issues/507/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/issues/507&quot;&gt;#507&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7396058392&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/508&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/508/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/508&quot;&gt;#508&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Merged pull requests:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Use ParallelTestRunner for WrenCore (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7372869524&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/501&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/501/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/501&quot;&gt;#501&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Reactant (clauded) (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7375329510&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/503&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/503/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/503&quot;&gt;#503&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Separate copy functions for model construction and evaluation (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7396058392&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/JuliaBayes/Wren.jl/issues/508&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/JuliaBayes/Wren.jl/pull/508/hovercard&quot; href=&quot;https://github.com/JuliaBayes/Wren.jl/pull/508&quot;&gt;#508&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/penelopeysm/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/penelopeysm&quot;&gt;@penelopeysm&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
+  </item>
   <item>
     <title>WrenCore v0.3.5</title>
     <link>https://github.com/JuliaBayes/Wren.jl/releases/tag/WrenCore-v0.3.5</link>
